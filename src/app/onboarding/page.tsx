@@ -80,7 +80,7 @@ function OnboardingFlow() {
 
   const step1Ready =
     form.email.trim() !== "" && form.password !== "" && form.ageGate;
-  const match = step === 5 ? resolveMatch(form) : null;
+  const match = step === 5 ? resolveMatch(form, paidTier ?? undefined) : null;
 
   function confirmAndMatch() {
     // Persist the intake profile and sign the user in (their email is the

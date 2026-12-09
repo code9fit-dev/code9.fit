@@ -64,7 +64,7 @@ export default function ProgramPage() {
 
           <p className="mx-auto mt-6 max-w-[720px] font-mono text-[10px] text-ink-dim">
             Preview download. In production, package purchase + delivery is
-            handled by Lemon Squeezy.
+            handled by Mollie.
           </p>
         </Container>
       </main>

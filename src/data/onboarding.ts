@@ -1,3 +1,4 @@
+import { coaches, getCoachByName, type Tier } from "./coaches";
 // Onboarding intake options + goal→coach routing.
 // Routing mirrors C9F_Onboarding_Data_Schema_v1.md §4 (the authoritative
 // version — it includes the beginner+home branch the HTML mockup omitted).
@@ -122,7 +123,22 @@ const homeEnvironments: Environment[] = [
  * Resolve the primary coach from intake data, following schema §4 priority:
  * medical flag > beginner-at-home > goal routing.
  */
-export function resolveMatch(state: IntakeState): CoachMatch {
+export function resolveMatch(state: IntakeState, paidTier?: Tier): CoachMatch {
+  const base = routeByGoal(state);
+  if (!paidTier || paidTier === "Free" || base.safety) return base;
+  const current = getCoachByName(base.name);
+  if (current?.tiers.includes(paidTier)) return base;
+  const fallback = coaches.find((c) => c.tiers.includes(paidTier));
+  if (!fallback) return base;
+  return {
+    tag: `CLOSEST MATCH FOR ${paidTier.toUpperCase()}`,
+    name: fallback.name,
+    desc: fallback.desc,
+    bundleNote: base.bundleNote,
+  };
+}
+
+function routeByGoal(state: IntakeState): CoachMatch {
   if (state.medical === "Flagged — see note") {
     return {
       tag: "SAFETY — PRIORITY REVIEW",

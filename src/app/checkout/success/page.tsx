@@ -23,7 +23,7 @@ function SuccessInner() {
   useEffect(() => {
     if (ran.current || !valid) return;
     ran.current = true;
-    // Lemon Squeezy redirects here after a completed checkout — persist the
+    // Mollie redirects here after a completed checkout — persist the
     // unlock to the local store. The webhook is the durable source of truth
     // once the auth + DB phase exists.
     setTier(slug, tierParam as Tier);
@@ -52,8 +52,8 @@ function SuccessInner() {
           You&rsquo;re in.
         </div>
         <p className="mb-4 text-sm text-ink-dim">
-          {coach.name} is now unlocked at the {unlocked} tier. Any purchased
-          document is delivered to your email by Lemon Squeezy.
+          {coach.name} is now unlocked at the {unlocked} tier. Your receipt
+          comes from Mollie.
         </p>
         <Link href={`/coach/${slug}`} className="btn-primary">
           Go to {coach.name}

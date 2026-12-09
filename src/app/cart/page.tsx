@@ -251,7 +251,7 @@ export default function CartPage() {
                 </button>
 
                 <p className="text-xs mt-4 text-center" style={{ color: 'var(--ink-dim)' }}>
-                  Secure checkout by Lemon Squeezy
+                  Secure checkout by Mollie
                 </p>
               </div>
             </div>

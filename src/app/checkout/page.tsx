@@ -13,6 +13,7 @@ function CheckoutInner() {
   const coachSlug = params.get("coach") ?? "";
   const programSlug = params.get("program") ?? "";
   const canceled = params.get("canceled") === "1";
+  const chosenTier = params.get("tier");
   const coach = getCoachBySlug(coachSlug);
   const program = programSlug ? getProgram(programSlug) : null;
   const [busy, setBusy] = useState<Tier | null>(null);
@@ -55,8 +56,7 @@ function CheckoutInner() {
           {programData.focus}
         </p>
         <p className="mb-6 text-sm text-ink-dim">
-          Secure checkout by Lemon Squeezy (tax handled for you). In test mode use
-          card 4242 4242 4242 4242, any future expiry, any CVC.
+          Secure checkout by Mollie. Prices include VAT.
         </p>
 
         {canceled && (
@@ -120,7 +120,7 @@ function CheckoutInner() {
 
   const purchasable = ALL_TIERS.filter(
     (t) => t !== "Free" && coach.tiers.includes(t) && PAYMENT_TIERS[t],
-  );
+  ).sort((a, b) => Number(b === chosenTier) - Number(a === chosenTier));
 
   return (
     <div className="py-8">
@@ -131,10 +131,18 @@ function CheckoutInner() {
         Unlock {coach.name}
       </h1>
       <p className="mb-6 mt-1 text-sm text-ink-dim">
-        Secure checkout by Lemon Squeezy (tax handled for you). In test mode use
-        card 4242 4242 4242 4242, any future expiry, any CVC.
+        Secure checkout by Mollie. Prices include VAT.
       </p>
 
+      {chosenTier && chosenTier !== "Free" && !coach.tiers.includes(chosenTier as Tier) && (
+        <div className="mb-5 rounded border border-line fill-panel px-4 py-3 text-sm text-ink-dim">
+          {coach.name} doesn&rsquo;t offer {chosenTier}. Choose one of the options below, or{" "}
+          <Link href="/onboarding" className="text-accent underline">
+            start onboarding again
+          </Link>{" "}
+          to be matched with a coach who does.
+        </div>
+      )}
       {canceled && (
         <div className="mb-5 rounded border border-line fill-panel px-4 py-3 text-sm text-ink-dim">
           Checkout canceled — no charge was made.
@@ -149,10 +157,14 @@ function CheckoutInner() {
       <div className="space-y-3">
         {purchasable.map((tier) => {
           const cfg = PAYMENT_TIERS[tier]!;
+          const comingSoon = tier === "Subscription";
+          const chosen = tier === chosenTier;
           return (
             <div
               key={tier}
-              className="fill-panel flex items-center justify-between rounded border border-line p-5"
+              className={`fill-panel flex items-center justify-between rounded border p-5 ${
+                chosen ? "border-accent" : "border-line"
+              }`}
             >
               <div>
                 <div className="font-display font-semibold">{tier}</div>
@@ -161,13 +173,19 @@ function CheckoutInner() {
                   {formatPrice(cfg)}
                 </div>
               </div>
-              <button
-                className="btn-primary disabled:opacity-40"
-                onClick={() => pay(tier)}
-                disabled={busy !== null}
-              >
-                {busy === tier ? "…" : "Pay"}
-              </button>
+              {comingSoon ? (
+                <span className="rounded border border-line px-4 py-2 text-sm text-ink-dim">
+                  Coming soon
+                </span>
+              ) : (
+                <button
+                  className="btn-primary disabled:opacity-40"
+                  onClick={() => pay(tier)}
+                  disabled={busy !== null}
+                >
+                  {busy === tier ? "…" : "Pay"}
+                </button>
+              )}
             </div>
           );
         })}

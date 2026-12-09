@@ -2,10 +2,8 @@ import type { Tier } from "@/data/coaches";
 
 export interface PaidTierConfig {
   amount: number; // in cents (EUR) — for our own price display only
-  mode: "payment" | "subscription"; // display hint; the LS variant is source of truth
+  mode: "payment" | "subscription"; // display hint
   blurb: string;
-  /** env var holding this tier's Lemon Squeezy variant id. */
-  variantEnv: string;
 }
 
 /** Purchasable tiers only — Free is never checked out. Amounts mirror the landing pricing. */
@@ -14,19 +12,16 @@ export const PAYMENT_TIERS: Partial<Record<Tier, PaidTierConfig>> = {
     amount: 5500,
     mode: "payment",
     blurb: "A complete structured program from your coach. Yours to keep.",
-    variantEnv: "LEMONSQUEEZY_VARIANT_ONE_TIME",
   },
   Subscription: {
     amount: 2100,
     mode: "subscription",
     blurb: "Your coach adapts weekly as you log progress.",
-    variantEnv: "LEMONSQUEEZY_VARIANT_SUBSCRIPTION",
   },
   Premium: {
     amount: 8900,
     mode: "payment",
     blurb: "Everything in Subscription, plus a human coach reviewing your plan.",
-    variantEnv: "LEMONSQUEEZY_VARIANT_PREMIUM",
   },
 };
 
@@ -39,8 +34,3 @@ export function formatPrice(cfg: PaidTierConfig): string {
   return cfg.mode === "subscription" ? `€${eur} / month` : `€${eur} one-time`;
 }
 
-/** Server-only: the Lemon Squeezy variant id configured for a tier. */
-export function variantIdFor(tier: Tier): string | undefined {
-  const cfg = PAYMENT_TIERS[tier];
-  return cfg ? process.env[cfg.variantEnv] : undefined;
-}
