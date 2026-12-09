@@ -1,6 +1,8 @@
 import { getCoachBySlug, type Tier } from "@/data/coaches";
 import { PAYMENT_TIERS } from "@/lib/payments/tiers";
 import { createMolliePayment } from "@/lib/payments/mollie";
+import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { attachMolliePayment, createPendingPurchase, type PurchaseTier } from "@/lib/purchases";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,6 +32,19 @@ export async function POST(req: Request) {
     );
   }
 
+  const supabase = await getSupabaseServerClient();
+  if (!supabase) {
+    return Response.json({ error: "Accounts aren't configured yet." }, { status: 503 });
+  }
+  const { data: userData } = await supabase.auth.getUser();
+  const user = userData.user;
+  if (!user) {
+    return Response.json(
+      { error: "Sign in to continue to payment.", needsLogin: true },
+      { status: 401 },
+    );
+  }
+
   const origin = req.headers.get("origin") ?? new URL(req.url).origin;
   let description: string;
   let redirectUrl: string;
@@ -53,6 +68,15 @@ export async function POST(req: Request) {
     return Response.json({ error: "Invalid checkout request." }, { status: 400 });
   }
 
+  const purchaseId = await createPendingPurchase({
+    userId: user.id,
+    tier: tier as PurchaseTier,
+    coachSlug: coachSlug ?? null,
+    programSlug: programSlug ?? null,
+    amountCents: cfg.amount,
+  });
+  if (purchaseId) metadata.purchaseId = purchaseId;
+
   const isPublic = /^https:\/\//.test(origin) && !/localhost|127\.0\.0\.1/.test(origin);
   const result = await createMolliePayment({
     amountCents: cfg.amount,
@@ -62,5 +86,9 @@ export async function POST(req: Request) {
     metadata,
   });
   if ("error" in result) return Response.json({ error: result.error }, { status: result.status });
+  if (purchaseId) {
+    const paymentId = result.paymentId;
+    if (paymentId) await attachMolliePayment(purchaseId, paymentId);
+  }
   return Response.json({ url: result.url });
 }

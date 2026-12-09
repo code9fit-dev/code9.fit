@@ -8,7 +8,7 @@ export interface MollieCreate {
   metadata: Record<string, string>;
 }
 
-export async function createMolliePayment(input: MollieCreate): Promise<{ url: string } | { error: string; status: number }> {
+export async function createMolliePayment(input: MollieCreate): Promise<{ url: string; paymentId: string } | { error: string; status: number }> {
   const key = process.env.MOLLIE_API_KEY;
   if (!key) return { error: "Mollie isn't configured. Set MOLLIE_API_KEY.", status: 501 };
 
@@ -27,7 +27,7 @@ export async function createMolliePayment(input: MollieCreate): Promise<{ url: s
   if (!res.ok) return { error: data?.detail ?? "Mollie rejected the payment.", status: 502 };
   const url = data?._links?.checkout?.href;
   if (!url) return { error: "Mollie did not return a checkout URL.", status: 502 };
-  return { url };
+  return { url, paymentId: String(data.id) };
 }
 
 export async function getMolliePayment(id: string) {
