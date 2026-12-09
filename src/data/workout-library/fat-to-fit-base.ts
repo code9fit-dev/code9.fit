@@ -4,7 +4,7 @@ import type { Program } from "./types";
 export const fatToFitBase: Program = {
   meta: {
     id: "fat-to-fit-base",
-    title: "Drop that A: Fat-to-Fit (BASE)",
+    title: "Fat-to-Fit Commit (Gym)",
     weeks: 9,
     level: "beginner",
     goals: ["fat-loss", "general-fitness"],

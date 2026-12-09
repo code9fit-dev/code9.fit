@@ -5,8 +5,8 @@ const WU = "10-15 min dynamic stretching or light cardio";
 /** Refined from ImpactShredz "9 Week Lean Bulk 2.0". Higher-volume 6-day template. */
 export const leanBulk9Week2: Program = {
   meta: {
-    id: "lean-bulk-9week-2",
-    title: "9-Week Lean Bulk 2.0",
+    id: "lean-bulk-2",
+    title: "Lean Bulk 2.0",
     weeks: 9,
     level: "advanced",
     goals: ["muscle-gain"],

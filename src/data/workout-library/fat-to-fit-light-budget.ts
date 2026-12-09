@@ -5,8 +5,8 @@ const WU = "Incline walk, 10 minutes";
 /** Refined from ImpactShredz "Fat-to-Fit (L.Bud)" — low-budget / minimal equipment. */
 export const fatToFitLowBudget: Program = {
   meta: {
-    id: "fat-to-fit-lowbudget",
-    title: "Fat-to-Fit (L.Bud — Bodyweight)",
+    id: "fat-to-fit-light-budget",
+    title: "Fat-to-Fit Commit (Home)",
     weeks: 9,
     level: "beginner",
     goals: ["fat-loss", "general-fitness"],

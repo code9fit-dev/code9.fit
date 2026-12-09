@@ -5,8 +5,8 @@ const WU = "10 min cardio";
 /** Refined from ImpactShredz "9 Week Lean Bulk". Single weekly template, progressed week to week. */
 export const leanBulk9Week: Program = {
   meta: {
-    id: "lean-bulk-9week",
-    title: "9-Week Lean Bulk",
+    id: "lean-bulk",
+    title: "Lean Bulk",
     weeks: 9,
     level: "intermediate",
     goals: ["muscle-gain"],

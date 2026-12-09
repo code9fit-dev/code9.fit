@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your cart · Code9 Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c9-cream:#F5F1EA;--c9-line:#E3DDD2;--c9-gold:#B8915A;--c9-gold-d:#94703F;--c9-gold-soft:#F2EADD;--c9-ink:#13201C;--c9-muted:#5C605B;--c9-white:#fff}
+body{margin:0;background:var(--c9-cream)}
+.c9{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--c9-muted);font-size:16px;line-height:1.6;min-height:100vh;
+  background:var(--c9-cream);background-image:linear-gradient(var(--c9-line) 1px,transparent 1px),linear-gradient(90deg,var(--c9-line) 1px,transparent 1px);background-size:96px 96px;background-attachment:fixed}
+.c9 *{box-sizing:border-box}
+.c9 h1,.c9 h2{font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);margin:0;letter-spacing:-.01em}
+.c9 .bar{background:rgba(253,252,249,.94);border-bottom:1px solid var(--c9-line)}
+.c9 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.c9 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1160px}
+.c9 .logo{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:22px;color:var(--c9-ink);text-decoration:none}
+.c9 .logo b{color:var(--c9-gold)}
+.c9 .back{font-size:14px;color:var(--c9-gold-d);text-decoration:none;font-weight:600}
+.c9 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--c9-gold)}
+.c9 main.wrap{padding:56px 20px 80px}
+.c9 h1{font-size:clamp(34px,5vw,48px);margin:12px 0 26px}
+.c9 .box{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px;overflow:hidden}
+.c9 .line{display:flex;justify-content:space-between;gap:18px;padding:22px 24px;align-items:flex-start}
+.c9 .line h2{font-size:19px;line-height:1.3}
+.c9 .line .d{font-size:14px;margin-top:4px}
+.c9 .tag{display:inline-block;background:var(--c9-gold);color:var(--c9-ink);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-bottom:8px}
+.c9 .rate{font-size:14px;text-align:right;white-space:nowrap;padding-top:2px}
+.c9 .total{display:flex;justify-content:space-between;align-items:baseline;padding:20px 24px;border-top:1px solid var(--c9-line);background:#FBF9F5}
+.c9 .total span{font-weight:600;color:var(--c9-ink)}
+.c9 .total b{font-family:"Space Grotesk",Arial,sans-serif;font-size:34px;color:var(--c9-ink)}
+.c9 .total small{font-size:13px;font-weight:400;color:var(--c9-muted);display:block;text-align:right}
+.c9 .go{display:block;margin-top:20px;text-align:center;background:var(--c9-ink);color:var(--c9-cream);text-decoration:none;font-weight:600;padding:15px;border-radius:12px}
+.c9 .go:hover{background:#000}
+.c9 .fine{font-size:13px;margin-top:14px;text-align:center}
+.c9 .err{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px;padding:24px}
+.c9 .err a{color:var(--c9-gold-d);font-weight:600}
+</style>
+</head>
+<body>
+<div class="c9">
+<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a><a class="back" id="back" href="code9-pricing.html">← Change plan</a></div></header>
+<main class="wrap">
+  <div class="eyebrow">Your cart</div>
+  <h1>Almost there.</h1>
+  <div id="out"></div>
+</main>
+</div>
+
+<script src="code9-catalogue.js"></script>
+<script>
+(function(){
+  var C = window.C9_CONFIG || {}, q = new URLSearchParams(location.search);
+  var tier = (q.get('tier') || '').toLowerCase(), id = q.get('program'), cat = window.C9_CATALOGUE || {};
+  var finder = C.finderUrl || 'code9-find-your-program.html';
+  var eur = function(c){ return '€' + (c % 100 ? (c/100).toFixed(2).replace('.', ',') : String(c/100)); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
+  var out = document.getElementById('out');
+  document.getElementById('back').href = 'code9-pricing.html' + (id ? '?program=' + encodeURIComponent(id) : '');
+
+  function error(msg){
+    out.innerHTML = '<div class="err"><p>' + esc(msg) + '</p><p><a href="' + finder + '">Find your program →</a> · <a href="code9-pricing.html">See plans</a></p></div>';
+  }
+
+  function show(L){
+    var weeks = L.tier === 'premium' ? 9 : ((id && cat[id] && cat[id].weeks) || 9), rate = '', totalNote = '';
+    if (L.tier === 'premium')      { rate = eur(Math.round(L.cents / weeks)) + ' / week × ' + weeks + ' weeks'; totalNote = 'one payment, incl. BTW'; }
+    else if (L.tier === 'one-time'){ rate = ''; totalNote = 'one payment, incl. BTW'; }
+    else if (L.tier === 'subscription'){ rate = ''; totalNote = 'per month, incl. BTW · cancel anytime'; }
+    else                           { rate = ''; totalNote = ''; }
+    // The total is the ONLY place the full amount appears.
+    out.innerHTML =
+      '<div class="box"><div class="line"><div>' +
+        (L.stage === 'founding' ? '<span class="tag">OG 33 price</span>' : '') +
+        '<h2>' + esc(L.title) + '</h2><div class="d">' + esc(L.detail) + '</div></div>' +
+        '<div class="rate">' + esc(rate) + '</div></div>' +
+      '<div class="total"><span>' + (L.billing === 'monthly' ? 'Today' : 'Total') + '</span><div><b>' + eur(L.cents) + '</b>' + (totalNote ? '<small>' + totalNote + '</small>' : '') + '</div></div></div>' +
+      '<a class="go" id="go" href="#">' + (L.billing === 'free' ? 'Start free' : 'Continue to checkout') + '</a>' +
+      '<p class="fine">You can change your plan or program before you pay.</p>';
+    // Same tier names the existing /onboarding links use (Free, One-Time, Subscription, Premium).
+    var label = {free:'Free', 'one-time':'One-Time', subscription:'Subscription', premium:'Premium'}[L.tier];
+    var p = new URLSearchParams({tier: label}); if (L.programId) p.set('program', L.programId);
+    var base = L.billing === 'free' ? (C.freeUrl || '/onboarding') : (C.checkoutUrl || '/onboarding');
+    document.getElementById('go').href = base + (base.indexOf('?') < 0 ? '?' : '&') + p;
+  }
+
+  // Preview without the server (open the file directly): ?tier=premium&program=peachy-pump&preview_sold=12
+  function preview(){
+    var P = id ? cat[id] : null, name = P ? ' · ' + P.name : '';
+    if (id && !P) return error('We couldn’t find that program.');
+    if (tier === 'free') return show({tier:'free', programId:id, title:'Code9 Free' + name, detail:'1-day preview · no card needed', cents:0, billing:'free'});
+    if (tier === 'one-time') { if (!P) return error('Pick a program first.');
+      return show({tier:'one-time', programId:id, title:'Code9 One-Time' + name, detail:P.weeks + ' weeks · yours to keep · one payment', cents: P.weeks === 4 ? 3400 : 5500, billing:'once'}); }
+    if (tier === 'subscription') return show({tier:'subscription', programId:id, title:'Code9 Subscription' + name, detail:'Billed monthly · cancel anytime', cents:2100, billing:'monthly'});
+    if (tier === 'premium') { var sold = parseInt(q.get('preview_sold') || '0', 10) || 0, og = sold < 33;
+      return show({tier:'premium', programId:id, title:'Code9 Premium' + name, detail:(og ? 'OG 33 · ' : '') + '9 weeks · one payment', cents: og ? 8900 : 14400, billing:'once', stage: og ? 'founding' : 'standard'}); }
+    error('Choose a plan first.');
+  }
+
+  if (location.protocol === 'file:' || q.has('preview_sold')) return preview();
+  fetch('/api/c9/cart?' + new URLSearchParams({tier: tier, program: id || ''}), {cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ j && j.line ? show(j.line) : error((j && j.error) || 'Something went wrong. Please try again.'); })
+    .catch(function(){ error('Something went wrong. Please try again.'); });
+})();
+</script>
+</body>
+</html>

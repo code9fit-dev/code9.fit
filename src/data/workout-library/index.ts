@@ -6,18 +6,18 @@
 
 import type { Equipment, Goal, Level, Program } from "./types";
 // Fat-to-Fit Series
-import { fatToFitLowBudget } from "./fat-to-fit-lowbudget";
+import { fatToFitLowBudget } from "./fat-to-fit-light-budget";
 import { fatToFitBase } from "./fat-to-fit-base";
 import { fatToFitFoundationsHome } from "./fat-to-fit-foundations-home";
 import { fatToFitFoundationsGym } from "./fat-to-fit-foundations-gym";
 import { fatToFitMomentumHome } from "./fat-to-fit-momentum-home";
 import { fatToFitMomentumGym } from "./fat-to-fit-momentum-gym";
 import { intermediateFatLoss9Week } from "./intermediate-fat-loss-9week";
-import { fatToFitFunctional } from "./fat-to-fit-functional";
-import { fatToFitMetcon } from "./fat-to-fit-metcon";
+import { fatToFitFunctional } from "./fat-to-fit-intermediate";
+import { fatToFitMetcon } from "./fat-to-fit-advanced-metcon";
 // Hybrid Series
 import { hybridIntroFocus } from "./hybrid-intro-focus";
-import { hybridFocusBase } from "./hybrid-focus-base";
+import { hybridFocusBase } from "./hybrid-base";
 import { hybridFocusIntermediate } from "./hybrid-focus-intermediate";
 import { hybridBase4Day } from "./hybrid-base-4day";
 import { hybridBase6Day } from "./hybrid-base-6day";
@@ -27,8 +27,8 @@ import { hybridRace } from "./hybrid-race";
 import { hybridExplosive } from "./hybrid-explosive";
 import { hybridSport } from "./hybrid-sport";
 // Lean Bulk Series
-import { leanBulk9Week } from "./lean-bulk-9week";
-import { leanBulk9Week2 } from "./lean-bulk-9week-2";
+import { leanBulk9Week } from "./lean-bulk";
+import { leanBulk9Week2 } from "./lean-bulk-2";
 // Peachy Series
 import { peachyPump } from "./peachy-pump";
 import { peachyProgression } from "./peachy-progression";
@@ -51,6 +51,11 @@ import { fourDayMobility } from "./four-day-mobility";
 
 export * from "./types";
 
+import { bodyweightStarter } from "./bodyweight-starter";
+import { essentials } from "./essentials";
+import { machineStarter } from "./machine-starter";
+import { peachyHome } from "./peachy-home";
+import { strong40 } from "./strong-40";
 export const library: Program[] = [
   // 3-day/week series (C9F) — one per training-goal category
   threeDayFatLoss,
@@ -95,6 +100,11 @@ export const library: Program[] = [
   peachyProgression3Day,
   peachyProgression4Day,
   peachyProgression5Day,
+  bodyweightStarter,
+  essentials,
+  machineStarter,
+  peachyHome,
+  strong40,
 ];
 
 export function getProgram(id: string): Program | undefined {

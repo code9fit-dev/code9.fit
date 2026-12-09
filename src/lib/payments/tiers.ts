@@ -11,20 +11,20 @@ export interface PaidTierConfig {
 /** Purchasable tiers only — Free is never checked out. Amounts mirror the landing pricing. */
 export const PAYMENT_TIERS: Partial<Record<Tier, PaidTierConfig>> = {
   "One-Time": {
-    amount: 4400,
+    amount: 5500,
     mode: "payment",
     blurb: "A complete structured program from your coach. Yours to keep.",
     variantEnv: "LEMONSQUEEZY_VARIANT_ONE_TIME",
   },
   Subscription: {
-    amount: 1900,
+    amount: 2100,
     mode: "subscription",
     blurb: "Your coach adapts weekly as you log progress.",
     variantEnv: "LEMONSQUEEZY_VARIANT_SUBSCRIPTION",
   },
   Premium: {
-    amount: 7900,
-    mode: "subscription",
+    amount: 8900,
+    mode: "payment",
     blurb: "Everything in Subscription, plus a human coach reviewing your plan.",
     variantEnv: "LEMONSQUEEZY_VARIANT_PREMIUM",
   },

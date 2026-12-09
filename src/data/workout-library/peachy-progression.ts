@@ -4,7 +4,7 @@ import type { Program } from "./types";
 export const peachyProgression: Program = {
   meta: {
     id: "peachy-progression",
-    title: "Peachy Progression",
+    title: "Peachy Progression · 6 days",
     weeks: 9,
     level: "intermediate",
     goals: ["muscle-gain", "general-fitness"],

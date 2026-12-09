@@ -18,22 +18,22 @@ export const tiers: Tier[] = [
   {
     name: "One-Time",
     desc: "A complete structured program from your chosen coach. Yours to keep.",
-    value: "€44 / one-time",
+    value: "€55 / one-time · 4-week starters €34",
   },
   {
     name: "Subscription",
     desc: "Your coach adapts weekly as you log progress — the system gets sharper the longer you use it.",
-    value: "€19 / month · stack up to 3 coaches",
+    value: "€21 / month",
     featured: true,
   },
   {
     name: "Premium",
     desc: "Everything in Subscription, plus a real coach reviewing your plan before it reaches you.",
-    value: "€79 / 3 weeks · €200 per 9 weeks",
+    value: "€89 one payment · 9 weeks, then €144",
   },
 ];
 
 export const valueCompare = {
   before: "Private coach: ~€320/mo",
-  after: "C9F Premium: €79 / 3 weeks",
+  after: "C9F Premium: €9,89 / week",
 };

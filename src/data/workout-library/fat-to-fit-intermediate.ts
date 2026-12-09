@@ -5,8 +5,8 @@ const WU = "10 min treadmill, incline 10%, speed 6 km/hr";
 /** Refined from ImpactShredz "Fat-to-Fit (Int. Functional)". */
 export const fatToFitFunctional: Program = {
   meta: {
-    id: "fat-to-fit-functional",
-    title: "Fat-to-Fit (Intermediate — Functional)",
+    id: "fat-to-fit-intermediate",
+    title: "Fat-to-Fit Functional",
     weeks: 9,
     level: "intermediate",
     goals: ["fat-loss", "performance"],

@@ -7,7 +7,7 @@ import type { Program } from "./types";
 export const hybridBase4Day: Program = {
   meta: {
     id: "hybrid-base-4day",
-    title: "Hybrid Base (4-day)",
+    title: "Hybrid Base · 4 days",
     weeks: 9,
     level: "beginner",
     goals: ["performance", "muscle-gain"],

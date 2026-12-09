@@ -5,8 +5,8 @@ const WU = "10 min light cardio + dynamic stretches";
 /** Refined from ImpactShredz "Hybrid Focus (BASE)". */
 export const hybridFocusBase: Program = {
   meta: {
-    id: "hybrid-focus-base",
-    title: "Hybrid Focus (BASE)",
+    id: "hybrid-base",
+    title: "Hybrid Base · 5 days",
     weeks: 9,
     level: "beginner",
     goals: ["performance", "recomposition"],
