@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms · Code9 Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c9-cream:#F5F1EA;--c9-line:#E3DDD2;--c9-gold:#B8915A;--c9-gold-d:#94703F;--c9-gold-soft:#F2EADD;--c9-ink:#13201C;--c9-muted:#5C605B;--c9-white:#fff}
+body{margin:0;background:var(--c9-cream)}
+.c9{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--c9-muted);font-size:16px;line-height:1.6;min-height:100vh;
+  background:var(--c9-cream);background-image:linear-gradient(var(--c9-line) 1px,transparent 1px),linear-gradient(90deg,var(--c9-line) 1px,transparent 1px);background-size:96px 96px;background-attachment:fixed}
+.c9 *{box-sizing:border-box}
+.c9 h1,.c9 h2{font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);margin:0;letter-spacing:-.01em}
+.c9 .bar{background:rgba(253,252,249,.94);border-bottom:1px solid var(--c9-line)}
+.c9 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.c9 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1160px}
+.c9 .logo{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:22px;color:var(--c9-ink);text-decoration:none}
+.c9 .logo b{color:var(--c9-gold)}
+.c9 .back{font-size:14px;color:var(--c9-gold-d);text-decoration:none;font-weight:600}
+.c9 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--c9-gold)}
+.c9 main.wrap{padding:56px 20px 80px}
+.c9 h1{font-size:clamp(34px,5vw,48px);margin:12px 0 26px}
+.c9 .box{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px;overflow:hidden}
+.c9 .line{display:flex;justify-content:space-between;gap:18px;padding:22px 24px;align-items:flex-start}
+.c9 .line h2{font-size:19px;line-height:1.3}
+.c9 .line .d{font-size:14px;margin-top:4px}
+.c9 .tag{display:inline-block;background:var(--c9-gold);color:var(--c9-ink);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-bottom:8px}
+.c9 .rate{font-size:14px;text-align:right;white-space:nowrap;padding-top:2px}
+.c9 .total{display:flex;justify-content:space-between;align-items:baseline;padding:20px 24px;border-top:1px solid var(--c9-line);background:#FBF9F5}
+.c9 .total span{font-weight:600;color:var(--c9-ink)}
+.c9 .total b{font-family:"Space Grotesk",Arial,sans-serif;font-size:34px;color:var(--c9-ink)}
+.c9 .total small{font-size:13px;font-weight:400;color:var(--c9-muted);display:block;text-align:right}
+.c9 .code{margin-top:14px;background:var(--c9-white);border:1px solid var(--c9-line);border-radius:14px;padding:14px 18px;font-size:14.5px}
+.c9 .code.ok{display:flex;justify-content:space-between;align-items:center;border-color:var(--c9-gold);color:var(--c9-ink);font-weight:600}
+.c9 .lnk{background:none;border:0;padding:6px 0;font:inherit;font-weight:600;color:var(--c9-gold-d);cursor:pointer;min-height:44px}
+.c9 .chead{margin:0 0 10px;font-weight:600;color:var(--c9-ink)}
+.c9 .crow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.c9 .crow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.c9 .crow input{flex:1 1 200px;min-height:44px;padding:0 14px;border:1px solid #CFC7B8;border-radius:10px;font:inherit;color:var(--c9-ink);background:#fff;text-transform:none}
+.c9 .crow button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:600;cursor:pointer}
+.c9 .opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px}
+.c9 .cmsg{margin:10px 0 0;font-size:13.5px;color:#8A2E1E}
+.c9 .cmsg.good{color:var(--c9-muted)}
+.c9 .was{display:block;text-align:right;font-size:15px;color:#7A7F7B;margin-bottom:-4px}
+.c9 .go{display:block;margin-top:20px;text-align:center;background:var(--c9-ink);color:var(--c9-cream);text-decoration:none;font-weight:600;padding:15px;border-radius:12px}
+.c9 .go:hover{background:#000}
+.c9 .fine{font-size:13px;margin-top:14px;text-align:center}
+.c9 .err{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px;padding:24px}
+.c9 .err a{color:var(--c9-gold-d);font-weight:600}
+.c9 .consent{margin-top:16px;display:grid;gap:10px;font-size:14px;color:var(--c9-ink)}
+.c9 .consent label{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.c9 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--c9-ink);flex:none}
+.c9 .consent a{color:var(--c9-gold-d);font-weight:600}
+.c9 button.go{width:100%;border:0;font:inherit;font-weight:600;cursor:pointer}
+.c9 button.go:disabled{opacity:.6;cursor:wait}
+
+.c9 main.wrap{max-width:760px}
+.c9 .doc{background:#fff;border:1px solid var(--c9-line);border-radius:18px;padding:28px 30px;color:#2B312D}
+.c9 .doc h2{font-size:21px;margin:30px 0 8px}
+.c9 .doc h2:first-child{margin-top:0}
+.c9 .doc h3{font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);font-size:16px;margin:18px 0 4px}
+.c9 .doc p,.c9 .doc li{font-size:15.5px}
+.c9 .doc ul{padding-left:20px}
+.c9 .doc a{color:var(--c9-gold-d);font-weight:600}
+.c9 .doc .key{background:var(--c9-gold-soft);border-left:4px solid var(--c9-gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0}
+.c9 .doc table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.c9 .doc td,.c9 .doc th{text-align:left;padding:9px 8px;border-top:1px solid var(--c9-line);vertical-align:top}
+.c9 .doc th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c9-gold-d);border-top:0}
+.c9 .upd{font-size:14px;margin:-14px 0 22px}
+.c9 .toc{font-size:14px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.c9 .toc a{color:var(--c9-gold-d);text-decoration:none;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="c9">
+<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a><a class="back" href="code9-find-your-program.html">All programs</a></div></header>
+<main class="wrap">
+  <div class="eyebrow">Terms</div>
+  <h1>Terms &amp; conditions.</h1>
+  <p class="upd">Last updated: 10 December 2026</p>
+  <nav class="toc"><a href="#t1">Who we are</a><a href="#t2">Plans</a><a href="#t3">Health & safety</a><a href="#t4">Your responsibility</a><a href="#t5">Liability</a><a href="#t6">Payment</a><a href="#t7">Withdrawal</a><a href="#t8">Subscription</a><a href="#t9">Copyright</a><a href="#t10">Complaints</a></nav>
+  <article class="doc">
+
+<div class="key"><b>The short version.</b> Code9 programs are training <b>guidelines</b>, not medical advice. Check with your doctor before you start if you have any doubt about your health. Train with good technique, progress step by step, and listen to your body: stop when something hurts. You decide how hard you train, and you are responsible for training safely.</div>
+
+<h2 id="t1">1. Who we are</h2>
+<p>Code9 Fitness ("Code9", "we") is a trade name of <b>IAMM</b>, registered with the Dutch Chamber of Commerce (KvK) under number <b>84374306</b>, Surinamestraat 38-1, 1058 GK Amsterdam, the Netherlands. Email: <a href="mailto:code9.fit@proton.me">code9.fit@proton.me</a> · phone: +31 6 42 22 55 44.</p>
+<p>These terms apply to every use of code9.fit and every Code9 purchase. By creating an account or buying a plan, you agree to them. You must be 18 or older to buy a plan (16–17 only with permission from a parent or guardian).</p>
+
+<h2 id="t2">2. What you get</h2>
+<table><tr><th>Plan</th><th>What it includes</th></tr>
+<tr><td>Free</td><td>A 1-day preview of a program.</td></tr>
+<tr><td>One-Time (and the 4-week Starters)</td><td>One program, online and as a personal PDF, to follow on your own. No coaching, no AI coach.</td></tr>
+<tr><td>Subscription</td><td>All 9-week programs online, with your chosen coaching stack (1–3 Code9 coaches) and progress tracking, while your monthly payment runs.</td></tr>
+<tr><td>Premium</td><td>One 9-week program online for 9 weeks plus the Reset week, tracked with your coach, with check-ins at weeks 3, 6 and 9. Afterwards the program stays available to you to follow on your own.</td></tr></table>
+<p>The "Code9 coaches", the Fuel check and the written feedback in the app are partly <b>automated</b> (software and AI). Your human coach is Michael Möller. Neither the automated coaching nor your coach is a doctor, physiotherapist or dietitian.</p>
+
+<h2 id="t3">3. Health &amp; safety — please read</h2>
+<p>Exercise carries a risk of injury and, rarely, serious health problems. By using Code9 you confirm that:</p>
+<ul>
+<li>You are in good enough health to exercise, or you have checked with your doctor (huisarts) that you can.</li>
+<li><b>You will ask a doctor before you start</b> if any of these apply to you: a heart or blood-pressure condition, chest pain, dizziness or fainting, diabetes, asthma, epilepsy, a recent operation or injury, joint or back problems, pregnancy or the first months after giving birth, medication that affects your heart rate or balance, or you are over 40 and haven't exercised for a long time.</li>
+<li>You will tell us (and your doctor) about any change in your health during the program.</li>
+</ul>
+<p>All Code9 programs, exercises, weights, reps, rest times, walking speeds and inclines, nutrition guidance and coach or AI feedback are <b>general recommendations</b>, not a prescription for you personally. They do not replace advice from a doctor, physiotherapist or registered dietitian. Nutrition guidance is not meant for people with an eating disorder, a medical diet, or during pregnancy without their own professional's approval.</p>
+
+<h2 id="t4">4. Your responsibility while training</h2>
+<p>Every Code9 program progresses step by step, phase by phase. How much you lift, how fast you go and when you push is <b>your decision</b>. You agree to:</p>
+<ul>
+<li><b>Listen to your body.</b> Stop at once if you feel pain (other than normal muscle effort), dizziness, chest pain, shortness of breath that doesn't settle, or anything that doesn't feel right — and get medical help if needed.</li>
+<li>Warm up, learn the technique first, and use weights you can control. Form before weight, always.</li>
+<li>Only use equipment you know how to use safely, follow your gym's rules, and train in a safe space (enough room, a stable surface, no obstacles). At home you are responsible for your own equipment and surroundings.</li>
+<li>Choose an easier version, lighter weight or extra rest whenever you need it. Skipping or repeating a session is always better than training through pain or exhaustion.</li>
+<li>Not train while ill, injured, under the influence of alcohol or drugs, or when your doctor has advised against it.</li>
+</ul>
+
+<h2 id="t5">5. Liability</h2>
+<p>We put care into every program, but we cannot see you train. Therefore, as far as the law allows:</p>
+<ul>
+<li>We are not liable for injury, health problems or other damage that result from not following sections 3 and 4 — for example training with poor technique, too much weight, through pain, against medical advice, or with unsafe equipment or surroundings.</li>
+<li>We are not liable for indirect damage, such as lost income, or for results you did or did not achieve.</li>
+<li>If we are liable for anything else, our liability is limited to the amount you paid us in the 12 months before the damage occurred.</li>
+</ul>
+<p>These limits do not apply to damage caused by our intent or gross negligence, and nothing in these terms limits rights you have under mandatory Dutch or EU consumer law — including liability for death or personal injury that the law does not allow us to exclude.</p>
+
+<h2 id="t6">6. Prices and payment</h2>
+<p>All prices are in euros and include VAT (BTW). Payments are handled by Mollie B.V.; we never see your card or bank details. Launch prices (such as the OG 33 Premium price) and student prices are only valid as shown at checkout and can change for new purchases. The C9STUDY student code can be used once per verified student email.</p>
+
+<h2 id="t7">7. Right of withdrawal (14 days)</h2>
+<p>Code9 programs are digital content that you get right away. At checkout you ask us to start immediately and confirm that you then <b>give up your 14-day right of withdrawal</b> for that content (article 6:230p Dutch Civil Code). If something is wrong with what you bought, email us and we will fix it or find a fair solution.</p>
+
+<h2 id="t8">8. Subscription and cancelling</h2>
+<p>The Subscription runs per month and is collected automatically through Mollie (for example by SEPA direct debit or card). <b>You can cancel any time</b> on your account page. Cancelling stops all future payments; you keep access until the end of the month you already paid for. Months already started are not refunded. If we change the Subscription price, we tell you by email at least 30 days before; you can cancel before the new price applies.</p>
+
+<h2 id="t9">9. Copyright and fair use</h2>
+<p>All programs, texts, PDFs, exercise demos and designs are © Michael Moller - Code9Fitness. Your purchase gives you a personal licence to use them for your own training. Sharing your login, sharing, copying or reselling the PDFs (which carry your email address) or the programs, or using them to coach others, is not allowed. If that happens we may close the account without refund.</p>
+<p>We may update programs to improve them. We aim to keep the site and app available, offline included, but cannot guarantee it is never interrupted.</p>
+
+<h2 id="t10">10. Complaints, law and changes</h2>
+<p>Not happy? Email <a href="mailto:code9.fit@proton.me">code9.fit@proton.me</a>. We reply within 14 days. If we can't solve it together, you can go to the competent court; Dutch law applies, without taking away the protection of the law of the country where you live.</p>
+<p>We may change these terms. For an existing Subscription we tell you at least 30 days before a change that affects you, and you may cancel before it applies. The version on this page is the current one.</p>
+
+  </article>
+  <p class="fine">Code9 Fitness is a trade name of IAMM · KvK 84374306 · Surinamestraat 38-1, 1058 GK Amsterdam · <a href="code9-terms.html" style="color:#94703F">Terms</a> · <a href="code9-privacy.html" style="color:#94703F">Privacy</a> · code9.fit@proton.me</p>
+</main>
+</div>
+</body>
+</html>

@@ -68,6 +68,10 @@ body{margin:0;background:var(--c9-cream)}
 .c9 .pick b{color:var(--c9-ink)}
 .c9 .pick a{color:var(--c9-gold-d);font-weight:600;text-decoration:none}
 .c9 .pick.on{border-color:var(--c9-gold)}
+.c9 .stack{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:4px;background:var(--c9-cream);border:1px solid var(--c9-line);border-radius:12px;padding:4px;margin-top:14px}
+.c9 .stack button{min-height:38px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13.5px;font-weight:600;color:var(--c9-ink);cursor:pointer}
+.c9 .stack button[aria-checked="true"]{background:var(--c9-ink);color:var(--c9-cream)}
+.c9 .btn.off{opacity:.45;pointer-events:none}
 .c9 .note{margin:22px 0 0;font-size:13.5px;text-align:center}
 
 .c9 .ladder{margin:84px 0 0;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
@@ -91,12 +95,13 @@ body{margin:0;background:var(--c9-cream)}
 .c9 details[open] summary:after{content:"–"}
 .c9 details p{margin:10px 0 0;font-size:15px}
 .c9 footer{margin-top:90px;border-top:1px solid var(--c9-line);padding:26px 0 40px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tier .desc .wt{display:block;color:#B8915A;font-family:"Space Grotesk",sans-serif;font-weight:700;margin-bottom:2px}
 </style>
 </head>
 <body>
 <div class="c9">
 <header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a>
-<nav aria-label="Sections"><a href="code9-find-your-program.html">Programs</a><a href="/coach/precision-nutrition-planner">Nutrition</a><a class="on" href="code9-pricing.html">Pricing</a></nav></div></header>
+<nav aria-label="Sections"><a href="code9-find-your-program.html">Programs</a><a href="code9-nutrition.html">Nutrition</a><a class="on" href="code9-pricing.html">Pricing</a><a id="c9acct" href="code9-login.html">Log in</a></nav></div></header>
 
 <main class="wrap">
 <section class="hero">
@@ -120,28 +125,31 @@ body{margin:0;background:var(--c9-cream)}
 
   <article class="tier">
     <h3>One-Time</h3>
-    <p class="desc" id="oDesc">A complete 9-week program from your chosen coach. Yours to keep.</p>
+    <p class="desc" id="oDesc">A complete 9-week program, online and as a PDF to keep. Self-guided: you train it on your own.</p>
     <div class="price" id="oPrice">€55</div><div class="sub" id="oSub">one payment</div>
-    <ul><li id="oLen">Full 9-week program</li><li>Online session tracker</li><li>PDF download</li></ul>
+    <ul><li id="oLen">Full 9-week program online</li><li>PDF download, yours to keep</li><li>Self-guided: no AI or coach check-ins</li></ul>
     <a class="btn" data-tier="one-time" href="/onboarding?tier=One-Time">Choose One-Time</a>
   </article>
 
   <article class="tier">
     <h3>Subscription</h3>
-    <p class="desc">Your coach adapts weekly as you log progress. The system gets sharper the longer you use it.</p>
-    <div class="price">€21 <small>/ month</small></div><div class="sub">from</div>
-    <ul><li>Adaptive AI coaching</li><li>Weekly plan adjustments</li><li>Shared history across coaches</li></ul>
+    <p class="desc"><b class="wt">We track with you.</b> Build your coaching stack: pick 1, 2 or 3 Code9 coaches. They adapt your plan as you log.</p>
+    <div class="price" id="sPrice">€21 <small>/ month</small></div><div class="sub" id="sSub">1 coach</div>
+    <div class="stack" role="radiogroup" aria-label="Number of coaches">
+      <button type="button" role="radio" aria-checked="true" data-c="1">1 coach</button><button type="button" role="radio" aria-checked="false" data-c="2">2</button><button type="button" role="radio" aria-checked="false" data-c="3">3</button>
+    </div>
+    <ul><li>Online program, tracked live</li><li>Adaptive AI coaching, weekly adjustments</li><li>Log at the gym, even offline: it syncs when you’re back online</li></ul>
     <a class="btn" data-tier="subscription" href="/onboarding?tier=Subscription">Choose Subscription</a>
   </article>
 
   <article class="tier pro" id="premium">
     <span class="flag" id="pFlag">OG 33 price</span>
     <h3>Premium</h3>
-    <p class="desc">Everything in Subscription, plus a real coach reviewing your plan before it reaches you.</p>
+    <p class="desc"><b class="wt">We track with you, every set.</b> Everything in Subscription, plus a real coach reviewing your plan before it reaches you.</p>
     <div class="price"><span id="pTotal">€9,89</span><span class="was" id="pWas">€16</span> <small>/ week*</small></div>
     <div class="sub" id="pSub">*Premium = 9 weeks · €89 in one payment</div>
     <div id="pSpots" class="spots" hidden><span id="pSpotsTxt">33 OG spots</span><div class="meter"><i id="pMeter"></i></div></div>
-    <ul><li>All Code9 coaches working as one</li><li>Human review of your plan</li><li>Full 9-week program and PDF download</li></ul>
+    <ul><li>All Code9 coaches working as one</li><li>Human review at every phase</li><li>Every set you log, seen by your coach (offline too)</li></ul>
     <a class="btn" data-tier="premium" href="/onboarding?tier=Premium">Join the OG 33</a>
   </article>
 </section>
@@ -165,11 +173,14 @@ body{margin:0;background:var(--c9-cream)}
   <h2>Before you join</h2>
   <details><summary>Is it paid weekly, or once?</summary><p>Once. Premium is 9 weeks, paid in one payment at checkout (the total is shown under the price). The weekly price is that total spread over the 9 weeks, so you can compare it with what you spend each week.</p></details>
   <details><summary>What happens when the OG 33 spots are gone?</summary><p>Premium moves to €16 a week. The OG 33 keep the price they joined at for their first 9 weeks.</p></details>
+  <details><summary>What is the coaching stack?</summary><p>With Subscription you choose how many Code9 coaches you want: 1 coach is €21 a month, 2 coaches €34, 3 coaches €55. You pick which coaches when you start. Want every coach working as one, plus a real coach reviewing your plan? That’s Premium.</p></details>
   <details><summary>What's the difference between Subscription and Premium?</summary><p>Subscription adapts your plan with AI coaching. Premium adds a real coach who reviews your plan before it reaches you, and all Code9 coaches work together as one team.</p></details>
-  <details><summary>Can I download my program?</summary><p>Yes. One-Time and Premium include the full program as a PDF download.</p></details>
+  <details><summary>Can I download my program?</summary><p>The PDF comes with One-Time and the 4-week Starters: yours to keep, self-guided. Subscription and Premium stay online, because that’s how we track with you: every set you log reaches your AI coach (and on Premium, your coach) straight away, so your plan adjusts while you train, not weeks later.</p></details>
+  <details><summary>No signal at the gym?</summary><p>No problem. Once you’ve logged in on your phone, your program works offline. Log your sets as usual; they sync by themselves as soon as you’re back online.</p></details>
+  <details><summary>Upgrading from One-Time?</summary><p>Bring your progress with you: import your filled-in PDF once on your program page and your logged sessions carry over to your tracker.</p></details>
 </section>
 
-<footer><span>CODE9 FITNESS</span><span>© Michael Moller · Code9Fitness</span></footer>
+<footer><span>CODE9 FITNESS</span><span>© Michael Moller · Code9Fitness · <a href="code9-terms.html">Terms</a> · <a href="code9-privacy.html">Privacy</a></span></footer>
 </main>
 </div>
 
@@ -181,7 +192,18 @@ body{margin:0;background:var(--c9-cream)}
   var C = window.C9_CONFIG || {}, cart = C.cartUrl || 'code9-cart.html', finder = C.finderUrl || 'code9-find-your-program.html';
   var q = new URLSearchParams(location.search), id = q.get('program'), cat = window.C9_CATALOGUE || {}, prog = id && cat[id];
   if (id && !prog) id = null;
-  var link = function(tier){ var u = new URLSearchParams({tier: tier}); if (id) u.set('program', id); return cart + (cart.indexOf('?') < 0 ? '?' : '&') + u; };
+  var coaches = 1, STACK = {1: 21, 2: 34, 3: 55};
+  var link = function(tier){ var u = new URLSearchParams({tier: tier}); if (id) u.set('program', id); if (tier === 'subscription') u.set('coaches', coaches); return cart + (cart.indexOf('?') < 0 ? '?' : '&') + u; };
+  /* Coaching stack picker: 1 · 2 · 3 coaches = €21 · €34 · €55 a month (Fibonacci) */
+  var sb = document.querySelector('.stack');
+  if (sb) sb.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b) return;
+    coaches = +b.dataset.c;
+    sb.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    document.getElementById('sPrice').innerHTML = '€' + STACK[coaches] + ' <small>/ month</small>';
+    document.getElementById('sSub').textContent = coaches === 1 ? '1 coach' : coaches + ' coaches · stack';
+    var a = document.querySelector('[data-tier="subscription"]'); if (a && a.href.indexOf('code9-cart') > -1) a.href = link('subscription');
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-tier]'), function(a){
     var t = a.getAttribute('data-tier');
     if (t === 'one-time' && !id) { a.href = finder + '?next=one-time'; a.textContent = 'Pick a program first'; return; }
@@ -193,8 +215,13 @@ body{margin:0;background:var(--c9-cream)}
     document.querySelector('#pickTxt b').textContent = prog.name + (prog.weeks === 4 ? ' (4 weeks)' : '');
     var pl = document.getElementById('pickLink'); pl.textContent = 'Change'; pl.href = finder;
     if (prog.weeks === 4) { document.getElementById('oPrice').textContent = '€34'; document.getElementById('oSub').textContent = 'one payment · 4-week Starter';
-      document.getElementById('oDesc').textContent = 'The complete 4-week Starter, built to get you ready for your first 9-week program. Yours to keep.';
-      document.getElementById('oLen').textContent = 'Full 4-week program'; }
+      document.getElementById('oDesc').textContent = 'The complete 4-week Starter, online and as a PDF to keep, built to get you ready for your first 9-week program.';
+      document.getElementById('oLen').textContent = 'Full 4-week program online';
+      // Starters are One-Time programs only: no Subscription / Premium for them
+      ['subscription', 'premium'].forEach(function(tr){ var b = document.querySelector('[data-tier="' + tr + '"]'); if (!b) return;
+        b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.classList.add('off'); b.textContent = 'Not for Starters'; });
+      var n = document.createElement('p'); n.className = 'note'; n.textContent = 'The 4-week Starters are One-Time programs (€34): self-guided, no AI or coach check-ins. Subscription and Premium start with the 9-week programs.';
+      document.querySelector('.tiers').insertAdjacentElement('afterend', n); }
   }
 })();
 </script>
@@ -213,7 +240,7 @@ body{margin:0;background:var(--c9-cream)}
     if (p.nextCents) $('pWas').textContent = eur(Math.round(p.nextCents / p.weeks));
     $('pSub').textContent = '*Premium = ' + p.weeks + ' weeks · ' + eur(p.cents) + ' in one payment';
     $('pFlag').hidden = !founding;
-    document.querySelector('#premium .btn').textContent = founding ? 'Join the OG 33' : 'Choose Premium';
+    var pb = document.querySelector('#premium .btn'); if (!pb.classList.contains('off')) pb.textContent = founding ? 'Join the OG 33' : 'Choose Premium';
 
     // Spots counter: only shown when the server sends a real number.
     if (founding && typeof p.spotsLeft === 'number') {
@@ -251,5 +278,7 @@ body{margin:0;background:var(--c9-cream)}
     .catch(function(){});
 })();
 </script>
+<script>/* c9me */(function(){ if(location.protocol === 'file:') return; fetch('/api/c9/me', {credentials:'same-origin', cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ var a = document.getElementById('c9acct'); if(a && j.loggedIn){ a.textContent = 'My account'; a.href = 'code9-account.html'; } }).catch(function(){}); })();</script>
+<script>(function(){var p=new URLSearchParams(location.search).get('program');if(!p)return;document.querySelectorAll('a[data-tier][href^="/onboarding"]').forEach(function(a){a.href=a.getAttribute('href')+'&program='+encodeURIComponent(p)})})();</script>
 </body>
 </html>

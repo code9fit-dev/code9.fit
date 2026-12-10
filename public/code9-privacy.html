@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · Code9 Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c9-cream:#F5F1EA;--c9-line:#E3DDD2;--c9-gold:#B8915A;--c9-gold-d:#94703F;--c9-gold-soft:#F2EADD;--c9-ink:#13201C;--c9-muted:#5C605B;--c9-white:#fff}
+body{margin:0;background:var(--c9-cream)}
+.c9{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--c9-muted);font-size:16px;line-height:1.6;min-height:100vh;
+  background:var(--c9-cream);background-image:linear-gradient(var(--c9-line) 1px,transparent 1px),linear-gradient(90deg,var(--c9-line) 1px,transparent 1px);background-size:96px 96px;background-attachment:fixed}
+.c9 *{box-sizing:border-box}
+.c9 h1,.c9 h2{font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);margin:0;letter-spacing:-.01em}
+.c9 .bar{background:rgba(253,252,249,.94);border-bottom:1px solid var(--c9-line)}
+.c9 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.c9 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1160px}
+.c9 .logo{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:22px;color:var(--c9-ink);text-decoration:none}
+.c9 .logo b{color:var(--c9-gold)}
+.c9 .back{font-size:14px;color:var(--c9-gold-d);text-decoration:none;font-weight:600}
+.c9 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--c9-gold)}
+.c9 main.wrap{padding:56px 20px 80px}
+.c9 h1{font-size:clamp(34px,5vw,48px);margin:12px 0 26px}
+.c9 .box{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px;overflow:hidden}
+.c9 .line{display:flex;justify-content:space-between;gap:18px;padding:22px 24px;align-items:flex-start}
+.c9 .line h2{font-size:19px;line-height:1.3}
+.c9 .line .d{font-size:14px;margin-top:4px}
+.c9 .tag{display:inline-block;background:var(--c9-gold);color:var(--c9-ink);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-bottom:8px}
+.c9 .rate{font-size:14px;text-align:right;white-space:nowrap;padding-top:2px}
+.c9 .total{display:flex;justify-content:space-between;align-items:baseline;padding:20px 24px;border-top:1px solid var(--c9-line);background:#FBF9F5}
+.c9 .total span{font-weight:600;color:var(--c9-ink)}
+.c9 .total b{font-family:"Space Grotesk",Arial,sans-serif;font-size:34px;color:var(--c9-ink)}
+.c9 .total small{font-size:13px;font-weight:400;color:var(--c9-muted);display:block;text-align:right}
+.c9 .code{margin-top:14px;background:var(--c9-white);border:1px solid var(--c9-line);border-radius:14px;padding:14px 18px;font-size:14.5px}
+.c9 .code.ok{display:flex;justify-content:space-between;align-items:center;border-color:var(--c9-gold);color:var(--c9-ink);font-weight:600}
+.c9 .lnk{background:none;border:0;padding:6px 0;font:inherit;font-weight:600;color:var(--c9-gold-d);cursor:pointer;min-height:44px}
+.c9 .chead{margin:0 0 10px;font-weight:600;color:var(--c9-ink)}
+.c9 .crow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.c9 .crow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.c9 .crow input{flex:1 1 200px;min-height:44px;padding:0 14px;border:1px solid #CFC7B8;border-radius:10px;font:inherit;color:var(--c9-ink);background:#fff;text-transform:none}
+.c9 .crow button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:600;cursor:pointer}
+.c9 .opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px}
+.c9 .cmsg{margin:10px 0 0;font-size:13.5px;color:#8A2E1E}
+.c9 .cmsg.good{color:var(--c9-muted)}
+.c9 .was{display:block;text-align:right;font-size:15px;color:#7A7F7B;margin-bottom:-4px}
+.c9 .go{display:block;margin-top:20px;text-align:center;background:var(--c9-ink);color:var(--c9-cream);text-decoration:none;font-weight:600;padding:15px;border-radius:12px}
+.c9 .go:hover{background:#000}
+.c9 .fine{font-size:13px;margin-top:14px;text-align:center}
+.c9 .err{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px;padding:24px}
+.c9 .err a{color:var(--c9-gold-d);font-weight:600}
+.c9 .consent{margin-top:16px;display:grid;gap:10px;font-size:14px;color:var(--c9-ink)}
+.c9 .consent label{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.c9 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--c9-ink);flex:none}
+.c9 .consent a{color:var(--c9-gold-d);font-weight:600}
+.c9 button.go{width:100%;border:0;font:inherit;font-weight:600;cursor:pointer}
+.c9 button.go:disabled{opacity:.6;cursor:wait}
+
+.c9 main.wrap{max-width:760px}
+.c9 .doc{background:#fff;border:1px solid var(--c9-line);border-radius:18px;padding:28px 30px;color:#2B312D}
+.c9 .doc h2{font-size:21px;margin:30px 0 8px}
+.c9 .doc h2:first-child{margin-top:0}
+.c9 .doc h3{font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);font-size:16px;margin:18px 0 4px}
+.c9 .doc p,.c9 .doc li{font-size:15.5px}
+.c9 .doc ul{padding-left:20px}
+.c9 .doc a{color:var(--c9-gold-d);font-weight:600}
+.c9 .doc .key{background:var(--c9-gold-soft);border-left:4px solid var(--c9-gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0}
+.c9 .doc table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.c9 .doc td,.c9 .doc th{text-align:left;padding:9px 8px;border-top:1px solid var(--c9-line);vertical-align:top}
+.c9 .doc th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c9-gold-d);border-top:0}
+.c9 .upd{font-size:14px;margin:-14px 0 22px}
+.c9 .toc{font-size:14px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.c9 .toc a{color:var(--c9-gold-d);text-decoration:none;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="c9">
+<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a><a class="back" href="code9-find-your-program.html">All programs</a></div></header>
+<main class="wrap">
+  <div class="eyebrow">Privacy</div>
+  <h1>Privacy policy.</h1>
+  <p class="upd">Last updated: 10 December 2026</p>
+  <nav class="toc"><a href="#p1">Who</a><a href="#p2">What we collect</a><a href="#p3">Why</a><a href="#p4">Health data</a><a href="#p5">AI</a><a href="#p6">Who else</a><a href="#p7">How long</a><a href="#p8">Your rights</a><a href="#p9">Cookies</a></nav>
+  <article class="doc">
+
+<div class="key"><b>The short version.</b> We only collect what we need to give you your program and coach you. We never sell your data and we don't use advertising trackers. Your training logs count as health data: we only track them on Subscription and Premium, with your explicit permission, and you can ask us to delete them at any time.</div>
+
+<h2 id="p1">1. Who is responsible</h2>
+<p>IAMM, trading as Code9 Fitness, KvK 84374306, Surinamestraat 38-1, 1058 GK Amsterdam, the Netherlands, is the controller of your personal data. Questions or requests: <a href="mailto:code9.fit@proton.me">code9.fit@proton.me</a>.</p>
+
+<h2 id="p2">2. What we collect</h2>
+<ul>
+<li><b>Account:</b> your email address and the times you log in. We send login codes by email; we never store passwords.</li>
+<li><b>Purchases:</b> what you bought, the price, the date and the payment status. Mollie processes your payment details; we don't receive your card or bank number.</li>
+<li><b>Student check:</b> your student email address, only to verify the student code.</li>
+<li><b>Training data (Subscription and Premium only):</b> completed sessions, sets, weights, effort scores, your notes, your answers to the Fuel check (food, sleep, energy) and the week 3/6/9 check-in.</li>
+<li><b>On your own device:</b> your tracker and progress are saved in your browser so the program works offline. On a One-Time plan this stays on your device and is not sent to us.</li>
+</ul>
+
+<h2 id="p3">3. Why we use it (legal basis)</h2>
+<table><tr><th>Purpose</th><th>Legal basis</th></tr>
+<tr><td>Your account, access to what you bought, payments, service emails</td><td>Performing our agreement with you</td></tr>
+<tr><td>Tracking your training and coaching you (Subscription, Premium)</td><td>Your explicit consent (art. 9(2)(a) GDPR)</td></tr>
+<tr><td>Bookkeeping and tax records</td><td>Legal obligation</td></tr>
+<tr><td>Preventing misuse (limits on login codes, PDF watermark)</td><td>Our legitimate interest</td></tr>
+<tr><td>Student offers by email (only if you tick the box)</td><td>Your consent — unsubscribe any time</td></tr></table>
+
+<h2 id="p4">4. Health data</h2>
+<p>Training logs, effort, notes about how you feel and nutrition answers can say something about your health, so they are a special category of personal data. We only process them when you choose a coached plan (Subscription or Premium) and give your explicit consent at checkout. You can withdraw that consent at any time by emailing us; we then stop tracking and delete your training data, and your plan continues as self-guided. Please don't write medical details in your notes that you don't want your coach to see.</p>
+
+<h2 id="p5">5. AI coaching</h2>
+<p>To write your check-in reports and coach replies, we send your training data (without your name, but with your sessions and notes) to Anthropic's Claude AI. Under its commercial terms, Anthropic does not use this data to train its models. The AI only drafts feedback; it makes no decisions about you with legal or similar effects, and your human coach reviews the check-in reports.</p>
+
+<h2 id="p6">6. Who else processes your data</h2>
+<table><tr><th>Provider</th><th>For</th><th>Location</th></tr>
+<tr><td>Vercel</td><td>Hosting the website</td><td>EU/US</td></tr>
+<tr><td>Upstash</td><td>Database (account, purchases, training data)</td><td>EU (Frankfurt)</td></tr>
+<tr><td>Mollie</td><td>Payments</td><td>Netherlands</td></tr>
+<tr><td>Resend</td><td>Sending emails (login codes, receipts)</td><td>EU/US</td></tr>
+<tr><td>Anthropic</td><td>AI coaching (Subscription, Premium)</td><td>US</td></tr>
+<tr><td>Proton</td><td>Our email inbox</td><td>Switzerland</td></tr></table>
+<p>All providers process your data only on our instructions. Where data goes outside the EU, this happens under the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+
+<h2 id="p7">7. How long we keep it</h2>
+<ul>
+<li>Login codes: 13 minutes.</li>
+<li>Account and training data: while your account is active, then deleted 24 months after your last activity — or earlier if you ask.</li>
+<li>Purchase and payment records: 7 years (Dutch tax law).</li>
+</ul>
+
+<h2 id="p8">8. Your rights</h2>
+<p>You can ask to see, correct, delete or receive a copy of your data, object to its use, restrict it, and withdraw consent at any time. Email <a href="mailto:code9.fit@proton.me">code9.fit@proton.me</a> from the email address of your account; we answer within one month. If you're not satisfied, you can complain to the Dutch Data Protection Authority (<a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>).</p>
+<p>We protect your data with encrypted connections, login by one-time code, signed session cookies and access limited to us.</p>
+
+<h2 id="p9">9. Cookies and storage</h2>
+<p>We only use cookies and browser storage that are needed for the site to work: keeping you logged in, your cart and student check, and saving your program and tracker so they work offline. We do not use advertising or tracking cookies, so you won't see a cookie banner. If that ever changes, we will ask your permission first.</p>
+<p>Code9 is not meant for children under 16.</p>
+
+  </article>
+  <p class="fine">Code9 Fitness is a trade name of IAMM · KvK 84374306 · Surinamestraat 38-1, 1058 GK Amsterdam · <a href="code9-terms.html" style="color:#94703F">Terms</a> · <a href="code9-privacy.html" style="color:#94703F">Privacy</a> · code9.fit@proton.me</p>
+</main>
+</div>
+</body>
+</html>

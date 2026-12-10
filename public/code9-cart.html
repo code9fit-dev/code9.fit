@@ -33,11 +33,29 @@ body{margin:0;background:var(--c9-cream)}
 .c9 .total span{font-weight:600;color:var(--c9-ink)}
 .c9 .total b{font-family:"Space Grotesk",Arial,sans-serif;font-size:34px;color:var(--c9-ink)}
 .c9 .total small{font-size:13px;font-weight:400;color:var(--c9-muted);display:block;text-align:right}
+.c9 .code{margin-top:14px;background:var(--c9-white);border:1px solid var(--c9-line);border-radius:14px;padding:14px 18px;font-size:14.5px}
+.c9 .code.ok{display:flex;justify-content:space-between;align-items:center;border-color:var(--c9-gold);color:var(--c9-ink);font-weight:600}
+.c9 .lnk{background:none;border:0;padding:6px 0;font:inherit;font-weight:600;color:var(--c9-gold-d);cursor:pointer;min-height:44px}
+.c9 .chead{margin:0 0 10px;font-weight:600;color:var(--c9-ink)}
+.c9 .crow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.c9 .crow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.c9 .crow input{flex:1 1 200px;min-height:44px;padding:0 14px;border:1px solid #CFC7B8;border-radius:10px;font:inherit;color:var(--c9-ink);background:#fff;text-transform:none}
+.c9 .crow button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:600;cursor:pointer}
+.c9 .opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px}
+.c9 .cmsg{margin:10px 0 0;font-size:13.5px;color:#8A2E1E}
+.c9 .cmsg.good{color:var(--c9-muted)}
+.c9 .was{display:block;text-align:right;font-size:15px;color:#7A7F7B;margin-bottom:-4px}
 .c9 .go{display:block;margin-top:20px;text-align:center;background:var(--c9-ink);color:var(--c9-cream);text-decoration:none;font-weight:600;padding:15px;border-radius:12px}
 .c9 .go:hover{background:#000}
 .c9 .fine{font-size:13px;margin-top:14px;text-align:center}
 .c9 .err{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px;padding:24px}
 .c9 .err a{color:var(--c9-gold-d);font-weight:600}
+.c9 .consent{margin-top:16px;display:grid;gap:10px;font-size:14px;color:var(--c9-ink)}
+.c9 .consent label{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.c9 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--c9-ink);flex:none}
+.c9 .consent a{color:var(--c9-gold-d);font-weight:600}
+.c9 button.go{width:100%;border:0;font:inherit;font-weight:600;cursor:pointer}
+.c9 button.go:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -56,55 +74,151 @@ body{margin:0;background:var(--c9-cream)}
   var C = window.C9_CONFIG || {}, q = new URLSearchParams(location.search);
   var tier = (q.get('tier') || '').toLowerCase(), id = q.get('program'), cat = window.C9_CATALOGUE || {};
   var finder = C.finderUrl || 'code9-find-your-program.html';
+  var PREVIEW = location.protocol === 'file:' || q.has('preview_sold');
   var eur = function(c){ return '€' + (c % 100 ? (c/100).toFixed(2).replace('.', ',') : String(c/100)); };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
-  var out = document.getElementById('out');
-  document.getElementById('back').href = 'code9-pricing.html' + (id ? '?program=' + encodeURIComponent(id) : '');
+  var $ = function(i){ return document.getElementById(i); };
+  var out = $('out');
+  $('back').href = 'code9-pricing.html' + (id ? '?program=' + encodeURIComponent(id) : '');
+
+  // Code state: step = closed | enter | email | digits ; msg = {text, ok}
+  var S = { code: (q.get('code') || '').toUpperCase(), step: q.get('code') ? 'enter' : 'closed', msg: null, line: null, email: '' , pv: false };
 
   function error(msg){
     out.innerHTML = '<div class="err"><p>' + esc(msg) + '</p><p><a href="' + finder + '">Find your program →</a> · <a href="code9-pricing.html">See plans</a></p></div>';
   }
 
+  function codePanel(L){
+    if (L.billing === 'free') return '';
+    if (L.discount) return '<div class="code ok"><span>' + esc(L.discount.code) + ' · ' + esc(L.discount.label) + '</span><button type="button" class="lnk" id="cRemove">Remove</button></div>';
+    var m = S.msg ? '<p class="cmsg' + (S.msg.ok ? ' good' : '') + '" role="status">' + esc(S.msg.text) + '</p>' : '';
+    if (S.step === 'closed') return '<div class="code"><button type="button" class="lnk" id="cOpen">Have a code?</button></div>';
+    if (S.step === 'enter') return '<div class="code"><form id="cForm" class="crow"><label for="cIn">Code</label><input id="cIn" autocomplete="off" value="' + esc(S.code) + '" placeholder="Enter code"><button type="submit">Apply</button></form>' + m + '</div>';
+    if (S.step === 'email') return '<div class="code"><p class="chead">Student code: confirm your student email</p><form id="eForm" class="crow"><label for="eIn">Student email</label><input id="eIn" type="email" autocomplete="email" value="' + esc(S.email) + '" placeholder="name@student.uva.nl"><button type="submit">Send code</button></form>' + m + '</div>';
+    return '<div class="code"><p class="chead">We emailed a 6-digit code to ' + esc(S.email) + '</p><form id="dForm" class="crow"><label for="dIn">6-digit code</label><input id="dIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button type="submit">Confirm</button></form>' +
+      '<label class="opt"><input type="checkbox" id="dOpt"> Send me student offers from Code9 by email</label>' + m + '</div>';
+  }
+
   function show(L){
+    S.line = L;
     var weeks = L.tier === 'premium' ? 9 : ((id && cat[id] && cat[id].weeks) || 9), rate = '', totalNote = '';
     if (L.tier === 'premium')      { rate = eur(Math.round(L.cents / weeks)) + ' / week × ' + weeks + ' weeks'; totalNote = 'one payment, incl. BTW'; }
-    else if (L.tier === 'one-time'){ rate = ''; totalNote = 'one payment, incl. BTW'; }
-    else if (L.tier === 'subscription'){ rate = ''; totalNote = 'per month, incl. BTW · cancel anytime'; }
-    else                           { rate = ''; totalNote = ''; }
+    else if (L.tier === 'one-time'){ totalNote = 'one payment, incl. BTW'; }
+    else if (L.tier === 'subscription'){ totalNote = 'per month, incl. BTW · cancel anytime'; }
+    var was = L.listCents ? '<s class="was">' + eur(L.listCents) + '</s>' : '';
     // The total is the ONLY place the full amount appears.
     out.innerHTML =
       '<div class="box"><div class="line"><div>' +
-        (L.stage === 'founding' ? '<span class="tag">OG 33 price</span>' : '') +
+        (L.discount ? '<span class="tag">Student price</span>' : (L.stage === 'founding' ? '<span class="tag">OG 33 price</span>' : '')) +
         '<h2>' + esc(L.title) + '</h2><div class="d">' + esc(L.detail) + '</div></div>' +
         '<div class="rate">' + esc(rate) + '</div></div>' +
-      '<div class="total"><span>' + (L.billing === 'monthly' ? 'Today' : 'Total') + '</span><div><b>' + eur(L.cents) + '</b>' + (totalNote ? '<small>' + totalNote + '</small>' : '') + '</div></div></div>' +
-      '<a class="go" id="go" href="#">' + (L.billing === 'free' ? 'Start free' : 'Continue to checkout') + '</a>' +
-      '<p class="fine">You can change your plan or program before you pay.</p>';
-    // Same tier names the existing /onboarding links use (Free, One-Time, Subscription, Premium).
-    var label = {free:'Free', 'one-time':'One-Time', subscription:'Subscription', premium:'Premium'}[L.tier];
-    var p = new URLSearchParams({tier: label}); if (L.programId) p.set('program', L.programId);
-    var base = L.billing === 'free' ? (C.freeUrl || '/onboarding') : (C.checkoutUrl || '/onboarding');
-    document.getElementById('go').href = base + (base.indexOf('?') < 0 ? '?' : '&') + p;
+      '<div class="total"><span>' + (L.billing === 'monthly' ? 'Today' : 'Total') + '</span><div>' + was + '<b>' + eur(L.cents) + '</b>' + (totalNote ? '<small>' + totalNote + '</small>' : '') + '</div></div></div>' +
+      codePanel(L) +
+      (L.billing === 'free' ? '' :
+        '<div class="consent"><label><input type="checkbox" id="kT"> <span>I agree to the <a href="' + (C.termsUrl || '/code9-terms.html') + '" target="_blank">terms</a> and the <a href="' + (C.privacyUrl || '/code9-privacy.html') + '" target="_blank">privacy policy</a>.</span></label>' +
+        '<label><input type="checkbox" id="kW"> <span>Start my program right away. I understand that I then give up my 14-day right of withdrawal for this digital content.</span></label>' +
+        '<label><input type="checkbox" id="kH"> <span>I’ve read the <a href="' + (C.termsUrl || '/code9-terms.html') + '#t3" target="_blank">health &amp; safety</a> section: I’m fit to train (or have checked with my doctor), and I’ll train with good technique and listen to my body.</span></label>' +
+        (L.tier === 'subscription' || L.tier === 'premium' ? '<label><input type="checkbox" id="kD"> <span>Code9 may store my training logs, effort, notes and Fuel check answers (health data) to coach me. I can withdraw this any time.</span></label>' : '') + '</div>') +
+      (S.msg2 ? '<p class="cmsg" role="alert">' + esc(S.msg2) + '</p>' : '') +
+      '<button type="button" class="go" id="go">' + (L.billing === 'free' ? 'Start free' : ME && ME.loggedIn ? 'Pay securely with Mollie' : 'Log in to continue') + '</button>' +
+      '<p class="fine">' + (L.billing !== 'free' && ME && ME.loggedIn ? 'Logged in as ' + esc(ME.email) + ' · iDEAL, card and more · ' : '') + 'You can change your plan or program before you pay.</p>';
+    $('go').onclick = function(){ checkout(L); };
+    wire();
   }
 
-  // Preview without the server (open the file directly): ?tier=premium&program=peachy-pump&preview_sold=12
-  function preview(){
+  function wire(){
+    var o = $('cOpen'); if (o) o.onclick = function(){ S.step = 'enter'; S.msg = null; show(S.line); $('cIn').focus(); };
+    var r = $('cRemove'); if (r) r.onclick = function(){ S.code = ''; S.step = 'closed'; S.msg = null; load(); };
+    var cf = $('cForm'); if (cf) cf.onsubmit = function(e){ e.preventDefault(); S.code = $('cIn').value.trim().toUpperCase(); if (!S.code) return; load(); };
+    var ef = $('eForm'); if (ef) ef.onsubmit = function(e){ e.preventDefault(); S.email = $('eIn').value.trim(); post('/api/c9/student/start', {email: S.email}, function(){ S.step = 'digits'; S.msg = null; show(S.line); $('dIn').focus(); }); };
+    var df = $('dForm'); if (df) df.onsubmit = function(e){ e.preventDefault(); post('/api/c9/student/verify', {code: $('dIn').value, offers: $('dOpt').checked}, function(){ S.msg = null; load(); }); };
+  }
+
+  /* ---------- login + Mollie checkout ---------- */
+  var ME = null;
+  function here(){ var p = new URLSearchParams(location.search); if (S.code) p.set('code', S.code); return location.pathname + '?' + p; }
+  function checkout(L){
+    S.msg2 = null;
+    if (PREVIEW) { S.msg2 = 'Preview: in the live site this goes to Mollie.'; return show(L); }
+    if (L.billing === 'free') { var F = {'fat-to-fit-base':'fat-to-fit', 'fat-to-fit-advanced-metcon':'fat-to-fit-advanced'}; location.href = L.programId && cat[L.programId] ? 'code9-' + (F[L.programId] || L.programId) + '.html' : finder; return; }
+    if (!ME || !ME.loggedIn) { location.href = (C.loginUrl || '/code9-login.html') + '?next=' + encodeURIComponent(here()); return; }
+    var needD = L.tier === 'subscription' || L.tier === 'premium';
+    if (!$('kT').checked || !$('kW').checked || !$('kH').checked || (needD && !$('kD').checked)) { S.msg2 = 'Please tick all the boxes to continue.'; return show(L); }
+    var b = $('go'); b.disabled = true; b.textContent = 'Opening Mollie…';
+    fetch('/api/c9/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin',
+      body: JSON.stringify({tier: L.tier, program: L.programId, coaches: L.coaches, code: L.discount ? L.discount.code : null, consent:{terms:true, waiver:true, health:true, data: needD}})})
+      .then(function(r){ return r.json().then(function(j){ return {ok: r.ok, s: r.status, j: j}; }); })
+      .then(function(x){
+        if (x.ok && x.j.checkoutUrl) { location.href = x.j.checkoutUrl; return; }
+        if (x.ok && x.j.redirect) { location.href = x.j.redirect; return; }
+        if (x.s === 401) { location.href = (C.loginUrl || '/code9-login.html') + '?next=' + encodeURIComponent(here()); return; }
+        S.msg2 = x.j.error || 'Something went wrong. Please try again.'; show(L); })
+      .catch(function(){ S.msg2 = 'Something went wrong. Please try again.'; show(L); });
+  }
+
+  function post(url, body, done){
+    if (PREVIEW) return previewPost(url, body, done);
+    fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), credentials:'same-origin'})
+      .then(function(r){ return r.json().then(function(j){ return {ok: r.ok, j: j}; }); })
+      .then(function(x){ if (x.ok) done(); else { S.msg = {text: x.j.error || 'Something went wrong.'}; show(S.line); } })
+      .catch(function(){ S.msg = {text: 'Something went wrong. Please try again.'}; show(S.line); });
+  }
+
+  function handle(j){
+    if (!j || !j.line) return error((j && j.error) || 'Something went wrong. Please try again.');
+    var c = j.code;
+    if (c) {
+      if (c.status === 'applied') { S.step = 'closed'; S.msg = null; }
+      else if (c.status === 'needs_student') { S.step = 'email'; S.msg = null; }
+      else { S.step = 'enter'; S.msg = {text: c.message, ok: c.status === 'no_change'}; }
+    }
+    show(j.line);
+  }
+
+  function load(){
+    if (PREVIEW) return handle(previewCart());
+    var p = {tier: tier, program: id || ''}; if (q.get('coaches')) p.coaches = q.get('coaches'); if (S.code) p.code = S.code;
+    fetch('/api/c9/cart?' + new URLSearchParams(p), {cache:'no-store', credentials:'same-origin'})
+      .then(function(r){ return r.json(); }).then(handle)
+      .catch(function(){ error('Something went wrong. Please try again.'); });
+  }
+
+  /* ---------- Preview without the server: open the file directly.
+     ?tier=one-time&program=peachy-pump  → code C9STUDY → any student email → digits 123456 ---------- */
+  function previewLine(){
     var P = id ? cat[id] : null, name = P ? ' · ' + P.name : '';
-    if (id && !P) return error('We couldn’t find that program.');
-    if (tier === 'free') return show({tier:'free', programId:id, title:'Code9 Free' + name, detail:'1-day preview · no card needed', cents:0, billing:'free'});
-    if (tier === 'one-time') { if (!P) return error('Pick a program first.');
-      return show({tier:'one-time', programId:id, title:'Code9 One-Time' + name, detail:P.weeks + ' weeks · yours to keep · one payment', cents: P.weeks === 4 ? 3400 : 5500, billing:'once'}); }
-    if (tier === 'subscription') return show({tier:'subscription', programId:id, title:'Code9 Subscription' + name, detail:'Billed monthly · cancel anytime', cents:2100, billing:'monthly'});
+    if (id && !P) return {error: 'We couldn’t find that program.'};
+    if (tier === 'free') return {tier:'free', programId:id, title:'Code9 Free' + name, detail:'1-day preview · no card needed', cents:0, billing:'free'};
+    if (tier === 'one-time') { if (!P) return {error: 'Pick a program first.'};
+      return {tier:'one-time', programId:id, title:'Code9 One-Time' + name, detail:P.weeks + ' weeks · online + PDF to keep · self-guided · one payment', cents: P.weeks === 4 ? 3400 : 5500, billing:'once'}; }
+    if (tier === 'subscription') { var n = parseInt(q.get('coaches') || '1', 10); if ([1,2,3].indexOf(n) < 0) return {error: 'Pick 1, 2 or 3 coaches.'};
+      return {tier:'subscription', programId:id, coaches:n, title:'Code9 Subscription · ' + (n === 1 ? '1 coach' : n + ' coaches') + name, detail:'Coaching stack · we track with you online · billed monthly · cancel anytime', cents:{1:2100,2:3400,3:5500}[n], billing:'monthly'}; }
     if (tier === 'premium') { var sold = parseInt(q.get('preview_sold') || '0', 10) || 0, og = sold < 33;
-      return show({tier:'premium', programId:id, title:'Code9 Premium' + name, detail:(og ? 'OG 33 · ' : '') + '9 weeks · one payment', cents: og ? 8900 : 14400, billing:'once', stage: og ? 'founding' : 'standard'}); }
-    error('Choose a plan first.');
+      return {tier:'premium', programId:id, title:'Code9 Premium' + name, detail:(og ? 'OG 33 · ' : '') + '9 weeks · we track with you, every set · one payment', cents: og ? 8900 : 14400, billing:'once', stage: og ? 'founding' : 'standard'}; }
+    return {error: 'Choose a plan first.'};
+  }
+  function previewCart(){
+    var L = previewLine(); if (L.error) return {error: L.error};
+    if (!S.code) return {line: L};
+    if (S.code !== 'C9STUDY') return {line: L, code: {status:'invalid', message:'That code isn’t valid.'}};
+    if (!S.pv) return {line: L, code: {status:'needs_student', message:''}};
+    var FIB = [1300,2100,3400,5500,8900,14400,23300], i = FIB.indexOf(L.cents), floor = L.tier === 'premium' ? 8900 : 0;
+    var c = i > 0 ? Math.max(FIB[i-1], floor) : L.cents;
+    if (L.billing === 'free' || c === L.cents) return {line: L, code: {status:'no_change', message: L.billing === 'free' ? 'Free is already free.' : 'Premium is already at its lowest price during the OG 33.'}};
+    L.listCents = L.cents; L.cents = c; L.discount = {code:'C9STUDY', label:'Student price'};
+    return {line: L, code: {status:'applied', message:'Student price applied.'}};
+  }
+  function previewPost(url, body, done){
+    if (/start$/.test(url)) {
+      if (!/^[^\s@]+@((student|students|st|umail)\.[a-z0-9.-]+|hva\.nl|wur\.nl|hotelschool\.nl|[a-z0-9.-]+\.edu)$/i.test(body.email)) { S.msg = {text:'Please use your student email (for example name@student.uva.nl).'}; return show(S.line); }
+      return done();
+    }
+    if (String(body.code).replace(/\D/g,'') !== '123456') { S.msg = {text:'That code is wrong or has expired. (Preview: use 123456)'}; return show(S.line); }
+    S.pv = true; done();
   }
 
-  if (location.protocol === 'file:' || q.has('preview_sold')) return preview();
-  fetch('/api/c9/cart?' + new URLSearchParams({tier: tier, program: id || ''}), {cache:'no-store'})
-    .then(function(r){ return r.json(); })
-    .then(function(j){ j && j.line ? show(j.line) : error((j && j.error) || 'Something went wrong. Please try again.'); })
-    .catch(function(){ error('Something went wrong. Please try again.'); });
+  if (PREVIEW) load();
+  else fetch('/api/c9/me', {credentials:'same-origin', cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ ME = j; }).catch(function(){}).then(load);
 })();
 </script>
 </body>

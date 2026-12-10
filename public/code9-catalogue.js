@@ -24,6 +24,7 @@ window.C9_CATALOGUE = {
   "peachy-progression-4day": {name: "Peachy Progression · 4 days", series: "Peachy", weeks: 9},
   "peachy-progression-5day": {name: "Peachy Progression · 5 days", series: "Peachy", weeks: 9},
   "peachy-progression": {name: "Peachy Progression · 6 days", series: "Peachy", weeks: 9},
+  "peachy-sculpt": {name: "Peachy Sculpt", series: "Peachy", weeks: 9},
   "lean-bulk": {name: "Lean Bulk", series: "Lean Bulk", weeks: 9},
   "lean-bulk-2": {name: "Lean Bulk 2.0", series: "Lean Bulk", weeks: 9},
   "essentials": {name: "Code9 Essentials", series: "Life fit", weeks: 9},

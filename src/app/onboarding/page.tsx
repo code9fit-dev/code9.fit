@@ -37,6 +37,7 @@ const REQUIRED_STEP3 = [
 function OnboardingFlow() {
   const searchParams = useSearchParams();
   const tierParam = searchParams.get("tier");
+  const programParam = searchParams.get("program");
   // The paid tier the user chose from pricing (if any) — drives the payment
   // hand-off at the end of onboarding.
   const paidTier: Tier | null =
@@ -450,7 +451,9 @@ function OnboardingFlow() {
             <Link
               href={
                 paidTier
-                  ? `/checkout?coach=${slugify(match.name)}&tier=${encodeURIComponent(paidTier)}`
+                  ? programParam
+                    ? `/code9-cart.html?tier=${encodeURIComponent(paidTier)}&program=${encodeURIComponent(programParam)}`
+                    : `/code9-find-your-program.html?tier=${encodeURIComponent(paidTier)}`
                   : `/coach/${slugify(match.name)}`
               }
               className="btn-primary flex-1 text-center"

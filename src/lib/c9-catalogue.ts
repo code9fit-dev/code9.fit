@@ -1,4 +1,4 @@
-/** Every Code9 program a client can buy (28). ids match src/c9-programs/index.ts. */
+/** Every Code9 program a client can buy (29). ids match src/c9-programs/index.ts. */
 export type C9Program = { id: string; name: string; series: string; weeks: 4 | 9 };
 
 export const CATALOGUE: C9Program[] = [
@@ -30,6 +30,7 @@ export const CATALOGUE: C9Program[] = [
   { id: "peachy-progression-4day", name: "Peachy Progression · 4 days", series: "Peachy", weeks: 9 },
   { id: "peachy-progression-5day", name: "Peachy Progression · 5 days", series: "Peachy", weeks: 9 },
   { id: "peachy-progression", name: "Peachy Progression · 6 days", series: "Peachy", weeks: 9 },
+  { id: "peachy-sculpt", name: "Peachy Sculpt", series: "Peachy", weeks: 9 },
   // Lean Bulk
   { id: "lean-bulk", name: "Lean Bulk", series: "Lean Bulk", weeks: 9 },
   { id: "lean-bulk-2", name: "Lean Bulk 2.0", series: "Lean Bulk", weeks: 9 },
