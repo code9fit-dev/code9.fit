@@ -205,7 +205,7 @@ export default function DashboardPage() {
               Connect with a coach to get a personalized training plan and start your journey.
             </p>
             <Link
-              href="/coach/lifestyle-recovery-coach"
+              href="/coach/recovery-resilience-coach"
               className="mt-4 inline-block rounded px-4 py-2 text-sm font-semibold hover:opacity-90"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >

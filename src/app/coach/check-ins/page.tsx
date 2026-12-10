@@ -68,7 +68,7 @@ export default function CoachCheckInsPage() {
             >
               Templates (Free)
             </a>
-            <Link href="/coach" className="rounded bg-stone-200 px-4 py-2 text-sm font-semibold hover:bg-stone-300">
+            <Link href="/onboarding" className="rounded bg-stone-200 px-4 py-2 text-sm font-semibold hover:bg-stone-300">
               Back to Coach
             </Link>
           </div>
