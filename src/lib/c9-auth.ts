@@ -31,14 +31,12 @@ export function checkAdmin(email: string, password: string): boolean {
   const okEmail = admins().includes(String(email || '').trim().toLowerCase());
   const stored = process.env.C9_ADMIN_PASSWORD_HASH || '';
   const [algo, salt, hash] = stored.split('$');
-  let okPass = false;
+  if (!okEmail || !stored) return false;
   if (algo === 'scrypt' && salt && hash) {
     const got = scryptSync(String(password || ''), Buffer.from(salt, 'base64url'), 64).toString('base64url');
-    okPass = same(got, hash);
-  } else if (!stored && process.env.C9_ADMIN_PASSWORD) {
-    okPass = same(String(password || ''), process.env.C9_ADMIN_PASSWORD); // fallback; prefer the hash
+    return same(got, hash);
   }
-  return okEmail && okPass;
+  return same(String(password || ''), stored);
 }
 
 export function makeSession(email: string): string {
