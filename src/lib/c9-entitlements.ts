@@ -48,6 +48,12 @@ export async function planFor(clientId: string, programId: string, oneTimeOnly: 
   return null;
 }
 
+/** Premium (Michael's personal coaching) for this program — the only plan that gets coach-picked focus sessions. */
+export async function isPremium(clientId: string, programId: string): Promise<boolean> {
+  const g = (await grants(clientId))[programId];
+  return !!(g && g.kind === 'premium' && g.until && new Date(g.until).getTime() > Date.now());
+}
+
 /* ---------- Premium OG 33 counter ---------- */
 export async function premiumCount(): Promise<number> { return Number((await redis(['GET', 'c9:premium-sold'])) || 0); }
 export async function premiumIncrement(): Promise<number> { return Number(await redis(['INCR', 'c9:premium-sold'])); }

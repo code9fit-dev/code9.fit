@@ -5,6 +5,8 @@ import 'server-only';
 import { redis, setJSON, getJSON, once, hgetall } from './c9-store';
 import { type Client, sendMail, mailShell } from './c9-client';
 import { findProgram } from './c9-catalogue';
+import { markDone, focusSummary } from './c9-focus';
+import { isPremium } from './c9-entitlements';
 
 const MODEL = () => process.env.C9_AI_MODEL || 'claude-sonnet-5-5';
 const admin = () => (process.env.C9_ADMIN_EMAIL || 'code9.fit@proton.me').split(',')[0].trim();
@@ -50,6 +52,10 @@ export async function storeEvent(c: Client, ev: any, origin: string): Promise<{ 
     await writeReport(c, programId, block, ev, origin);
     return { ok: true, note: 'report written' };
   }
+  if (type === 'focus_done') {
+    await markDone(c.id, programId, { week: ev.week, day: ev.day, focus: ev.focus, effort: ev.effort, notes: String(ev.notes || '').slice(0, 300) });
+    return { ok: true };
+  }
   if (type === 'fuel_check' || type === 'fuel_answer') {
     await redis(['HSET', `c9:fuel:${c.id}:${programId}`, eventId, JSON.stringify({ ...ev, receivedAt: now })]);
     return { ok: true };
@@ -60,7 +66,8 @@ export async function storeEvent(c: Client, ev: any, origin: string): Promise<{ 
 /* ---------- week 3 / 6 / 9 coach report ---------- */
 const REPORT_SYSTEM = `You are the analyst behind Code9 Fitness, writing for Michael, the human coach (not the client).
 Write a concise check-in report from the block data: what the client did, how it went, and what Michael should do next.
-Structure, with these exact headings: Summary · Adherence · Strength & progress · Effort & recovery · Nutrition · Client notes · Flags · Next block.
+Structure, with these exact headings: Summary · Adherence · Strength & progress · Effort & recovery · Nutrition · Client notes · Flags · Focus suggestion · Next block.
+Focus suggestion: Premium clients only — if focusSystem is empty, write "Not Premium — no focus sessions." Otherwise the data includes the Focus system's coach-only suggestion (already checked for recovery). Say in 1–2 lines whether you agree, based on the client's notes, effort and adherence — or say none this block. This section is for Michael only.
 Rules: max 280 words. Use the numbers in the data; never invent numbers. Plain, direct, warm-professional English.
 Flags = anything that needs Michael personally (pain, injury words, very low adherence, effort constantly 9-10 or below 5, big weight changes, mood).
 You do not diagnose: for pain or medical topics, flag it for Michael and suggest a GP/physio check. Output plain text, no markdown symbols.`;
@@ -72,11 +79,13 @@ async function writeReport(c: Client, programId: string, block: number, data: an
     .filter((s: any) => s && s.week >= block * 3 - 2 && s.week <= block * 3)
     .map((s: any) => ({ week: s.week, day: s.day, workout: s.workout, effort: s.effort, setsDone: s.setsDone, setsPlanned: s.setsPlanned, notes: s.notes,
       lifts: (s.exercises || []).slice(0, 10).map((e: any) => ({ name: e.name, done: (e.sets || []).filter((x: any) => x.done).length, values: (e.sets || []).map((x: any) => x.value).filter(Boolean) })) }));
-  const input = JSON.stringify({ client: c.email, program: P?.name, weeks, block, pageReport: data, sessions }).slice(0, 24000);
+  const premium = await isPremium(c.id, programId);
+  const focus = !premium ? '' : block < 3 ? await focusSummary(c.id, programId).catch(() => '') : 'Block 3 ends the program: no focus sessions (test week and Reset).';
+  const input = JSON.stringify({ client: c.email, program: P?.name, weeks, block, focusSystem: focus, pageReport: data, sessions }).slice(0, 24000);
   const ai = await claude(REPORT_SYSTEM, `Block ${block} (weeks ${weeks}) of ${P?.name}. Data:\n${input}`, 900);
   const t = data?.training || {};
   const fallback = `Summary: block ${block} (weeks ${weeks}) of ${P?.name}. Sessions done: ${t.done ?? sessions.length} of ${t.planned ?? '?'}. Average effort: ${t.avgEffort ?? '?'}.\n(Automatic summary: add ANTHROPIC_API_KEY for the written coach report.)`;
-  const text = ai || fallback;
+  const text = ai || (fallback + (focus ? '\n' + focus : ''));
   const rep = { clientId: c.id, email: c.email, programId, program: P?.name, block, weeks, text, ai: !!ai, createdAt: new Date().toISOString(), data };
   await setJSON(repKey(c.id, programId, block), rep);
   await redis(['SADD', 'c9:reports:' + c.id, `${programId}:${block}`]);

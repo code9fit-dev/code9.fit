@@ -7,7 +7,7 @@
 <title>Clients · Code9 Fitness</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--c9-cream:#F5F1EA;--c9-line:#E3DDD2;--c9-gold:#B8915A;--c9-gold-d:#94703F;--c9-gold-soft:#F2EADD;--c9-ink:#13201C;--c9-muted:#5C605B;--c9-white:#fff}
 body{margin:0;background:var(--c9-cream)}
@@ -18,7 +18,7 @@ body{margin:0;background:var(--c9-cream)}
 .c9 .bar{background:rgba(253,252,249,.94);border-bottom:1px solid var(--c9-line)}
 .c9 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 .c9 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1160px}
-.c9 .logo{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:22px;color:var(--c9-ink);text-decoration:none}
+.c9 .logo{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:22px;color:var(--c9-ink);text-decoration:none}
 .c9 .logo b{color:var(--c9-gold)}
 .c9 .back{font-size:14px;color:var(--c9-gold-d);text-decoration:none;font-weight:600}
 .c9 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--c9-gold)}
@@ -72,6 +72,9 @@ body{margin:0;background:var(--c9-cream)}
 .c9 table{width:100%;border-collapse:collapse;font-size:14px}
 .c9 td,.c9 th{text-align:left;padding:10px 8px;border-top:1px solid var(--c9-line);vertical-align:top;color:var(--c9-ink)}
 .c9 th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c9-gold-d);border-top:0}
+.fxrow td{background:#FBF7EF}.fxp{margin:4px 0 14px}.fxp h3{font-size:17px;margin:4px 0 8px}.fxt td,.fxt th{vertical-align:top}.fxa{min-height:36px!important;padding:0 14px!important}
+.fxflag{color:#8A3B2E;font-weight:600;margin:4px 0}.fxhold{background:#F2EADD;border-radius:10px;padding:8px 12px}.fxai{background:#EEF3EF;border-radius:10px;padding:8px 12px}
+.fxchip{display:inline-block;background:#fff;border:1px solid #E3DDD2;border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}.fxo{min-height:34px!important;padding:0 12px!important;margin-top:6px}
 </style>
 </head>
 <body>
@@ -84,7 +87,7 @@ body{margin:0;background:var(--c9-cream)}
   <div class="card"><h2>Give access by hand</h2><p class="muted">For clients who paid another way, OG 33 you onboard yourself, or testers.</p>
     <form id="g" class="crow"><label for="ge">Email</label><input id="ge" type="email" placeholder="client@email.com" required>
       <label for="gp">Program</label><select id="gp" style="min-height:44px;border-radius:10px;border:1px solid #CFC7B8;padding:0 10px"></select>
-      <label for="gk">Plan</label><select id="gk" style="min-height:44px;border-radius:10px;border:1px solid #CFC7B8;padding:0 10px"><option value="online">Online (Premium-style, 70 days)</option><option value="onetime">One-Time (self-guided)</option><option value="remove">Remove access</option></select>
+      <label for="gk">Plan</label><select id="gk" style="min-height:44px;border-radius:10px;border:1px solid #CFC7B8;padding:0 10px"><option value="online">Online · tracked, no focus sessions (70 days)</option><option value="premium">Premium · with Michael + focus sessions (70 days)</option><option value="onetime">One-Time (self-guided)</option><option value="remove">Remove access</option></select>
       <button type="submit">Save</button></form><p class="cmsg" id="gm" hidden></p></div>
   <div id="out"><div class="card"><p class="muted">Loading…</p></div></div>
 </main>
@@ -103,14 +106,52 @@ function load(){ api('/api/c9/admin/clients').then(function(j){
   if (j.__s === 401) { $('out').innerHTML = '<div class="card"><p>Log in as admin first: <a class="lnk" href="code9-admin.html">Admin login</a></p></div>'; return; }
   var C = j.clients || [];
   var h = '<div class="card"><h2>' + C.length + ' clients</h2><p class="muted">Premium paid online: ' + (j.premiumPaid || 0) + ' (OG 33 spots left: ' + Math.max(0, 33 - (j.premiumPaid || 0)) + ', plus any you counted in C9_PREMIUM_SOLD)</p>' +
-    '<table><tr><th>Client</th><th>Plan</th><th>Last active</th><th>Reports</th></tr>' + C.map(function(c){
+    '<p class="muted">Focus sessions (Premium clients only): open a client’s <b>Focus</b> panel — the system reads their logs and notes and suggests a focus on a day that doesn’t steal recovery. <label><input type="checkbox" id="fxai"> add an AI note</label></p>' + '<table><tr><th>Client</th><th>Plan</th><th>Last active</th><th>Reports</th></tr>' + C.map(function(c){
       var plans = Object.keys(c.programs || {}).map(function(p){ var g = c.programs[p]; return esc((cat[p] || {}).name || p) + ' · ' + esc(g.kind); });
       if (c.subscription) plans.unshift('Subscription ' + (c.subscription.active ? '✓' : '✗') + ' · ' + c.subscription.coaches + ' coach' + (c.subscription.coaches > 1 ? 'es' : ''));
       var reps = (c.reports || []).map(function(r){ return '<details><summary>' + esc(r.program) + ' · weeks ' + esc(r.weeks) + '</summary><pre class="rep">' + esc(r.text) + '</pre></details>'; }).join('');
-      return '<tr><td>' + esc(c.email) + '<br><small>' + esc(c.lastProgram || '') + '</small></td><td>' + (plans.join('<br>') || '–') + '</td><td>' + fmt(c.lastActive || c.lastSeen) + '</td><td>' + (reps || '–') + '</td></tr>'; }).join('') + '</table></div>';
-  $('out').innerHTML = h; }); }
+      return '<tr><td>' + esc(c.email) + '<br><small>' + esc(c.lastProgram || '') + '</small><br><button type="button" class="fxo" data-c="' + esc(c.id) + '">Focus</button></td><td>' + (plans.join('<br>') || '–') + '</td><td>' + fmt(c.lastActive || c.lastSeen) + '</td><td>' + (reps || '–') + '</td></tr><tr class="fxrow" id="fxr-' + esc(c.id) + '" hidden><td colspan="4"><div id="fx-' + esc(c.id) + '"></div></td></tr>'; }).join('') + '</table></div>';
+  $('out').innerHTML = h; var cb = $('fxai'); if (cb) { cb.checked = !!FX.ai; cb.onchange = function(){ FX.ai = cb.checked; }; } }); }
 $('g').onsubmit = function(e){ e.preventDefault(); var m = $('gm');
   api('/api/c9/admin/grant', {email: $('ge').value, program: $('gp').value, plan: $('gk').value}).then(function(j){ m.hidden = false; m.textContent = j.__ok ? 'Saved.' : (j.error || 'Something went wrong.'); m.className = 'cmsg' + (j.__ok ? ' good' : ''); load(); }); };
+/* ---------- Focus Sessions (coach only — the client only sees what you assign) ---------- */
+var FX = {};
+function dayName(w, d){ return 'Week ' + w + ' · Day ' + d; }
+function focusPanel(id){ var el = $('fx-' + id); if (!el) return; el.innerHTML = '<p class="muted">Reading the client’s logs…</p>';
+  api('/api/c9/admin/focus?client=' + encodeURIComponent(id) + (FX.ai ? '&ai=1' : '')).then(function(j){
+    if (!j.__ok) { el.innerHTML = '<p class="muted">' + esc(j.error || 'Could not load.') + '</p>'; return; }
+    if (!(j.programs || []).length) { el.innerHTML = '<p class="muted">No active Premium plan — focus sessions are a Premium feature.</p>'; return; }
+    var lib = j.library || [];
+    el.innerHTML = j.programs.map(function(p){ var r = p.recommendation || {};
+      var h = '<div class="fxp"><h3>' + esc(p.program) + ' <small class="muted">· level ' + r.level + (r.position ? ' · last logged ' + dayName(r.position.week, r.position.day) : '') + '</small></h3>';
+      (r.flags || []).forEach(function(f){ h += '<p class="fxflag">⚠ ' + esc(f) + '</p>'; });
+      if (r.hold) h += '<p class="fxhold"><b>Hold:</b> ' + esc(r.hold) + ' <small>(You can still assign by hand.)</small></p>';
+      if (p.ai) h += '<p class="fxai"><b>AI note:</b> ' + esc(p.ai) + '</p>';
+      h += '<table class="fxt"><tr><th>Focus</th><th>Why</th><th>Best day</th><th></th></tr>' + (r.picks || []).slice(0, 4).map(function(k){
+        return '<tr><td><b>' + k.name + '</b><br><small>L' + k.level + ' · ~' + k.minutes + ' min · score ' + k.score + '</small></td><td><small>' + k.reasons.map(esc).join('<br>') + '</small></td><td>'
+          + (k.slot ? dayName(k.slot.week, k.slot.day) + '<br><small>' + esc(k.slot.reason) + '</small>' : '<small>No safe day in the next 10 days' + (k.blocked.length ? ':<br>' + k.blocked.map(esc).join('<br>') : '') + '</small>') + '</td><td>'
+          + (k.slot ? '<button type="button" class="fxa" data-c="' + id + '" data-p="' + p.programId + '" data-f="' + k.focus + '" data-l="' + k.level + '" data-w="' + k.slot.week + '" data-d="' + k.slot.day + '">Assign</button>' : '') + '</td></tr>'; }).join('') + '</table>';
+      h += '<form class="crow fxm" data-c="' + id + '" data-p="' + p.programId + '"><label>Focus</label><select name="f">' + lib.map(function(f){ return '<option value="' + f.id + '">' + f.name + '</option>'; }).join('') + '</select>'
+        + '<label>Level</label><select name="l"><option>1</option><option>2</option><option>3</option></select><label>Week</label><span class="muted">Week</span><input name="w" type="number" min="1" max="8" value="' + (r.position ? Math.min(8, r.position.week + (r.position.day >= 7 ? 1 : 0)) || 1 : 1) + '" style="width:70px">'
+        + '<label>Day</label><span class="muted">Day</span><input name="d" type="number" min="1" max="7" value="' + (r.position ? (r.position.day % 7) + 1 : 1) + '" style="width:60px"><input name="n" placeholder="Note to the client (optional)" style="flex:1;min-width:180px"><button type="submit">Assign</button></form>';
+      h += '<p class="muted" style="margin-top:10px"><b>Assigned:</b> ' + ((p.assigned || []).length ? p.assigned.map(function(a){ var dn = (p.done || []).indexOf('w' + a.week + '-d' + a.day) >= 0;
+        return '<span class="fxchip">' + dayName(a.week, a.day) + ' · ' + esc((lib.filter(function(f){ return f.id === a.focus; })[0] || {}).name || a.focus).replace(/&amp;/g, '&') + ' L' + a.level + (dn ? ' ✓' : '') + ' <a href="#" class="fxr" data-c="' + id + '" data-p="' + p.programId + '" data-w="' + a.week + '" data-d="' + a.day + '">remove</a></span>'; }).join(' ') : 'none yet') + '</p>';
+      return h + '<p class="cmsg" hidden></p></div>'; }).join('');
+  }); }
+function fxSend(el, body){ var m = el.closest('.fxp').querySelector('.cmsg');
+  api('/api/c9/admin/focus', body).then(function(j){
+    if (j.__s === 409 && j.canForce && confirm(j.error + '\n\nAssign anyway?')) { body.force = true; return fxSend(el, body); }
+    m.hidden = false; m.className = 'cmsg' + (j.__ok ? ' good' : ''); m.textContent = j.__ok ? (j.warning || (body.remove ? 'Removed.' : 'Assigned — the client sees it on that day.')) : (j.error || 'Something went wrong.');
+    if (j.__ok) setTimeout(function(){ focusPanel(body.client); }, 700); }); }
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (t.classList.contains('fxo')) { var id = t.dataset.c, row = $('fxr-' + id); row.hidden = !row.hidden; if (!row.hidden) focusPanel(id); }
+  if (t.classList.contains('fxa')) fxSend(t, {client: t.dataset.c, program: t.dataset.p, focus: t.dataset.f, level: +t.dataset.l, week: +t.dataset.w, day: +t.dataset.d});
+  if (t.classList.contains('fxr')) { e.preventDefault(); fxSend(t, {client: t.dataset.c, program: t.dataset.p, week: +t.dataset.w, day: +t.dataset.d, remove: true}); }
+});
+document.addEventListener('submit', function(e){ var f = e.target; if (!f.classList.contains('fxm')) return; e.preventDefault();
+  fxSend(f, {client: f.dataset.c, program: f.dataset.p, focus: f.f.value, level: +f.l.value, week: +f.w.value, day: +f.d.value, note: f.n.value}); });
+
 load();
 
 </script>

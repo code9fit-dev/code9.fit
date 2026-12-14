@@ -72,7 +72,8 @@ export async function sendMail(to: string | string[], subject: string, html: str
   return !!r && r.ok;
 }
 export const mailShell = (eyebrow: string, body: string) => `<div style="font-family:Arial,sans-serif;color:#13201C;max-width:520px;line-height:1.5">
-<p style="letter-spacing:.2em;font-size:12px;color:#94703F;text-transform:uppercase;margin:0 0 12px">Code9 Fitness · ${eyebrow}</p>${body}
+<p style="font-family:Manrope,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.01em;color:#13201C;margin:0 0 10px">CODE<span style="color:#B8915A">9</span> FITNESS</p>
+<p style="letter-spacing:.2em;font-size:12px;color:#94703F;text-transform:uppercase;margin:0 0 12px">${eyebrow}</p>${body}
 <p style="font-size:12px;color:#6B6A62;margin-top:24px">© Michael Moller - Code9Fitness</p></div>`;
 export async function sendLoginEmail(email: string, code: string) {
   return sendMail(email, `${code} is your Code9 login code`, mailShell('log in',

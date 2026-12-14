@@ -6,8 +6,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminFrom, programPlan, pdfLicense, ONE_TIME_ONLY } from '../../../../lib/c9-auth';
 import { clientFrom } from '../../../../lib/c9-client';
-import { getSub, subActive, grants } from '../../../../lib/c9-entitlements';
+import { getSub, subActive, grants, isPremium } from '../../../../lib/c9-entitlements';
 import { PROGRAMS } from '../../../../c9-programs';
+import { clientFocus } from '../../../../lib/c9-focus';
 
 export const dynamic = 'force-dynamic';
 const json = (body: unknown) => NextResponse.json(body, { headers: { 'Cache-Control': 'private, no-store' } });
@@ -26,9 +27,9 @@ export async function GET(req: NextRequest) {
   if (load && plan) {
     const p = ONE_TIME_ONLY.has(id) ? 'onetime' : plan;
     let tier = 'onetime';
-    if (p === 'online' && c) tier = subActive(await getSub(c.id)) ? 'subscription' : ((await grants(c.id))[id]?.kind === 'premium' ? 'premium' : 'subscription');
+    if (p === 'online' && c) tier = (await isPremium(c.id, id)) ? 'premium' : 'subscription';
     return json({ role: 'member', plan: p, program: (await load()).default, pdf: !!(await pdfLicense(req, id)),
-      config: { ...LINKS, loggedIn: true, tier, clientId: c?.id || null, ...(p === 'online' ? { webhookUrl: '/api/c9/sessions', coachUrl: '/api/c9/coach' } : {}) } });
+      config: { ...LINKS, loggedIn: true, tier, clientId: c?.id || null, ...(p === 'online' ? { webhookUrl: '/api/c9/sessions', coachUrl: '/api/c9/coach', ...(tier === 'premium' && c ? { focus: await clientFocus(c.id, id) } : {}) } : {}) } });
   }
   return json({ role: 'preview', config: { ...LINKS, loggedIn: !!c } });
 }

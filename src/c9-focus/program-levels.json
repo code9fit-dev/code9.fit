@@ -1,0 +1,146 @@
+{
+"fat-to-fit-foundations-home": {
+"level": 1,
+"series": "ftf"
+},
+"fat-to-fit-foundations-gym": {
+"level": 1,
+"series": "ftf"
+},
+"fat-to-fit-momentum-home": {
+"level": 2,
+"series": "ftf"
+},
+"fat-to-fit-momentum-gym": {
+"level": 2,
+"series": "ftf"
+},
+"fat-to-fit-base": {
+"level": 3,
+"series": "ftf"
+},
+"fat-to-fit-light-budget": {
+"level": 3,
+"series": "ftf"
+},
+"fat-to-fit-lean-three": {
+"level": 3,
+"series": "ftf"
+},
+"fat-to-fit-intermediate": {
+"level": 4,
+"series": "ftf"
+},
+"fat-to-fit-advanced-metcon": {
+"level": 5,
+"series": "ftf"
+},
+"hybrid-base-4day": {
+"level": 1,
+"series": "hyb"
+},
+"hybrid-base": {
+"level": 1,
+"series": "hyb"
+},
+"hybrid-base-6day": {
+"level": 2,
+"series": "hyb"
+},
+"hybrid-performance": {
+"level": 2,
+"series": "hyb"
+},
+"hybrid-athlete": {
+"level": 3,
+"series": "hyb"
+},
+"hybrid-race": {
+"level": 3,
+"series": "hyb"
+},
+"hybrid-explosive": {
+"level": 3,
+"series": "hyb"
+},
+"hybrid-sport": {
+"level": 4,
+"series": "hyb"
+},
+"peachy-pump": {
+"level": 1,
+"series": "pk"
+},
+"peachy-home": {
+"level": 1,
+"series": "pk"
+},
+"peachy-progression-3day": {
+"level": 2,
+"series": "pk"
+},
+"peachy-progression-4day": {
+"level": 2,
+"series": "pk"
+},
+"peachy-progression-5day": {
+"level": 2,
+"series": "pk"
+},
+"peachy-progression": {
+"level": 3,
+"series": "pk"
+},
+"peachy-sculpt": {
+"level": 3,
+"series": "pk"
+},
+"lean-bulk": {
+"level": 1,
+"series": "lb"
+},
+"machine-starter": {
+"level": 1,
+"series": "st"
+},
+"essentials": {
+"level": 2,
+"series": "es"
+},
+"strong-40": {
+"level": 2,
+"series": "s40"
+},
+"bodyweight-starter": {
+"level": 1,
+"series": "st"
+},
+"lean-bulk-2": {
+"level": 2,
+"series": "lb"
+},
+"build-full-body": {
+"level": 1,
+"series": "bd"
+},
+"build-ppl-3": {
+"level": 2,
+"series": "bd"
+},
+"build-home-db": {
+"level": 2,
+"series": "bd"
+},
+"build-upper-lower": {
+"level": 3,
+"series": "bd"
+},
+"build-athletic": {
+"level": 3,
+"series": "bd"
+},
+"build-ppl-6": {
+"level": 4,
+"series": "bd"
+}
+}

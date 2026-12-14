@@ -1,0 +1,638 @@
+{
+"Ab Wheel Rollouts": [
+"core"
+],
+"Air Bike Intervals": [
+"cond"
+],
+"Arnold Press": [
+"push_v"
+],
+"B-Stance Hip Thrusts": [
+"glute",
+"ham"
+],
+"Barbell Hip Thrust": [
+"glute",
+"ham"
+],
+"Bulgarian Split Squats": [
+"quad",
+"glute"
+],
+"Cable Face Pulls": [
+"rear"
+],
+"Cable Kickbacks": [
+"glute"
+],
+"Cable Lateral Raises": [
+"delt"
+],
+"Dead Bug": [
+"core"
+],
+"Dumbbell Bench Press": [
+"push_h"
+],
+"Dumbbell Lateral Raises": [
+"delt"
+],
+"Dumbbell Shoulder Press": [
+"push_v"
+],
+"Dumbbell Walking Lunges": [
+"quad",
+"glute"
+],
+"Easy Bike Warm-Up": [
+"cond"
+],
+"Easy Run or Ride": [
+"cond"
+],
+"Easy Warm-Up": [
+"cond"
+],
+"High Box Step-Ups": [
+"quad"
+],
+"Incline Dumbbell Press": [
+"push_h"
+],
+"Incline Treadmill Walk": [
+"cond"
+],
+"Kettlebell Swings": [
+"hinge",
+"glute",
+"ham"
+],
+"Lat Pulldown": [
+"pull_v",
+"bi"
+],
+"Plank": [
+"core"
+],
+"Pull-Ups or Lat Pulldown": [
+"pull_v",
+"bi"
+],
+"Push-Ups": [
+"push_h"
+],
+"Romanian Deadlifts": [
+"hinge",
+"ham",
+"glute"
+],
+"Rope Tricep Pushdowns": [
+"tri"
+],
+"Seated Band Abductions": [
+"glute"
+],
+"Seated Cable Row": [
+"pull_h"
+],
+"Single-Arm Dumbbell Rows": [
+"pull_h"
+],
+"Sled Push": [
+"cond"
+],
+"Squat or Hack Squat": [
+"quad",
+"glute"
+],
+"Walking Lunges": [
+"quad",
+"glute"
+],
+"45° Hyperextensions": [
+"back_ext"
+],
+"Curtsy Lunges": [
+"quad"
+],
+"Dumbbell Single-Leg Deadlifts": [
+"hinge",
+"ham",
+"glute"
+],
+"Frog Pumps": [
+"glute"
+],
+"Hanging Knee Raises": [
+"core"
+],
+"Hip Thrusts": [
+"glute",
+"ham"
+],
+"Incline Dumbbell Curls": [
+"bi"
+],
+"Side Plank": [
+"core"
+],
+"Side Plank Hip Lifts": [
+"core"
+],
+"Band Bicep Curls": [
+"bi"
+],
+"Dumbbell Romanian Deadlifts": [
+"hinge",
+"ham",
+"glute"
+],
+"Incline Walk": [
+"cond"
+],
+"Jump Squats": [
+"quad"
+],
+"Mountain Climbers": [
+"core"
+],
+"Resistance Band Face Pulls": [
+"rear"
+],
+"Resistance Band Pull-Aparts": [
+"rear"
+],
+"Resistance Band Rows": [
+"pull_h"
+],
+"Step-Ups": [
+"quad"
+],
+"Sumo Squats": [
+"quad"
+],
+"Tricep Extensions": [
+"tri"
+],
+"A-Skips": [
+"cond"
+],
+"Acceleration Sprints (20 m)": [
+"cond"
+],
+"Back Squats": [
+"quad",
+"glute"
+],
+"Barbell Rows": [
+"pull_h",
+"back_ext",
+"bi"
+],
+"Bench Press": [
+"push_h",
+"tri"
+],
+"Box Jumps": [
+"quad"
+],
+"Deadlifts": [
+"hinge",
+"glute",
+"back_ext"
+],
+"Farmer Carry": [
+"core"
+],
+"Hanging Leg Raises": [
+"core"
+],
+"Incline Bench Press": [
+"push_h"
+],
+"Lateral Lunges": [
+"quad"
+],
+"Medicine Ball Slams": [
+"core"
+],
+"Power Cleans": [
+"hinge"
+],
+"Pull-Ups": [
+"pull_v",
+"bi"
+],
+"Push Press": [
+"push_v"
+],
+"Sprint Repeats (100 m)": [
+"cond"
+],
+"Sprint Repeats (200 m)": [
+"cond"
+],
+"Weighted Pull-Ups": [
+"pull_v",
+"bi"
+],
+"200 m Row": [
+"cond"
+],
+"Front Squats": [
+"quad",
+"glute"
+],
+"Incline Walk Warm-Up": [
+"cond"
+],
+"Overhead Press": [
+"push_v",
+"tri",
+"delt"
+],
+"Plank with Shoulder Taps": [
+"core"
+],
+"Renegade Rows": [
+"pull_h"
+],
+"Rowing Intervals": [
+"cond"
+],
+"Thrusters": [
+"quad"
+],
+"Broad Jumps": [
+"quad"
+],
+"Flying Sprints (30 m)": [
+"cond"
+],
+"Single-Leg Deadlifts": [
+"hinge",
+"ham",
+"glute"
+],
+"Easy Jog": [
+"cond"
+],
+"Fartlek Run": [
+"cond"
+],
+"Goblet Squats": [
+"quad"
+],
+"Hill Sprints": [
+"cond"
+],
+"Pull-Ups or Assisted Pull-Ups": [
+"pull_v",
+"bi"
+],
+"Seated Leg Curl": [
+"ham"
+],
+"Sprint Intervals": [
+"cond"
+],
+"Steady Run": [
+"cond"
+],
+"Steady Run or Swim": [
+"cond"
+],
+"Band Shoulder Press": [
+"push_v"
+],
+"Bird Dog": [
+"core"
+],
+"Bodyweight Squats": [
+"quad"
+],
+"Calf Raises": [
+"calf"
+],
+"Chair Squats": [
+"quad"
+],
+"Glute Bridges": [
+"glute"
+],
+"Incline Push-Ups": [
+"push_h"
+],
+"Knee Push-Ups": [
+"push_h"
+],
+"Single-Leg Glute Bridges": [
+"glute"
+],
+"Split Squats": [
+"quad"
+],
+"Leg Press": [
+"quad"
+],
+"Dumbbell Step-Ups": [
+"quad"
+],
+"Air Bike Sprints": [
+"cond"
+],
+"Leg Extensions": [
+"quad"
+],
+"Abductor": [
+"glute"
+],
+"Adductor": [
+"glute"
+],
+"Chest Press": [
+"push_h"
+],
+"Dumbbell Biceps Curl": [
+"bi"
+],
+"Dumbbell Goblet Squat": [
+"quad"
+],
+"Dumbbell Lateral Raise": [
+"delt"
+],
+"Dumbbell Overhead Triceps Extension": [
+"tri"
+],
+"Dumbbell Romanian Deadlift": [
+"hinge",
+"ham",
+"glute"
+],
+"Lat Pulldown or Low Row": [
+"pull_v",
+"bi"
+],
+"Leg Extension": [
+"quad"
+],
+"Linear Leg Press": [
+"quad"
+],
+"Low Row or Lat Pulldown": [
+"pull_v",
+"bi"
+],
+"One-Arm Dumbbell Row": [
+"pull_h"
+],
+"Prone Leg Curl": [
+"ham"
+],
+"Shoulder Press": [
+"push_v"
+],
+"Long Run": [
+"cond"
+],
+"Tempo Run": [
+"cond"
+],
+"Interval Repeats (1,000 m)": [
+"cond"
+],
+"Interval Repeats (800 m)": [
+"cond"
+],
+"Seated Calf Raises": [
+"calf"
+],
+"Barbell Curls": [
+"bi"
+],
+"Cable Crunch": [
+"core"
+],
+"Chest Press Machine": [
+"push_h"
+],
+"Dumbbell Curls": [
+"bi"
+],
+"Dumbbell Lunges": [
+"quad",
+"glute"
+],
+"Hollow Hold": [
+"core"
+],
+"Overhead Tricep Extension": [
+"tri"
+],
+"Seated Hip Abduction": [
+"glute"
+],
+"Suitcase Deadlift": [
+"hinge"
+],
+"Superman": [
+"core"
+],
+"Leg Curls": [
+"ham"
+],
+"Warm-Up Cardio": [
+"cond"
+],
+"Burpees": [
+"cond"
+],
+"Rowing Machine": [
+"cond"
+],
+"Wall Balls": [
+"quad"
+],
+"Barbell Back Squat": [
+"quad",
+"glute"
+],
+"Romanian Deadlift": [
+"hinge",
+"ham",
+"glute"
+],
+"Tricep Pushdowns": [
+"tri"
+],
+"400 m Run": [
+"cond"
+],
+"500 m Row": [
+"cond"
+],
+"Mile Repeats": [
+"cond"
+],
+"Sled Push or Farmer Carry": [
+"cond"
+],
+"Threshold Run": [
+"cond"
+],
+"Chair Dips": [
+"tri",
+"push_h"
+],
+"Decline Push-Ups": [
+"push_h"
+],
+"Inverted Rows": [
+"pull_h"
+],
+"Jump Rope": [
+"cond"
+],
+"Leg Raises": [
+"core"
+],
+"Russian Twists": [
+"core"
+],
+"High Knees": [
+"cond"
+],
+"Farmer's Carry": [
+"core"
+],
+"Kettlebell Deadlifts": [
+"hinge"
+],
+"Wall Push-Ups": [
+"push_h"
+],
+"Barbell Bench Press": [
+"push_h",
+"tri"
+],
+"Bent-Over Rows": [
+"pull_h"
+],
+"Cable Tricep Pushdown": [
+"tri"
+],
+"Dumbbell Chest Flys": [
+"push_h"
+],
+"Dumbbell Hammer Curls": [
+"bi"
+],
+"Hamstring Curls": [
+"ham"
+],
+"Overhead Shoulder Press": [
+"push_v",
+"tri",
+"delt"
+],
+"Goblet Squat": [
+"quad"
+],
+"Seated Dumbbell Shoulder Press": [
+"push_v"
+],
+"Back Squat": [
+"quad",
+"glute"
+],
+"Standing Calf Raises": [
+"calf"
+],
+"Skull Crushers": [
+"tri"
+],
+"Dumbbell Flyes": [
+"push_h"
+],
+"Deadlift": [
+"hinge",
+"glute",
+"back_ext"
+],
+"Weighted Dips": [
+"tri"
+],
+"Incline Barbell Bench": [
+"push_h"
+],
+"Dumbbell Shrugs": [
+"rear"
+],
+"Front Squat": [
+"quad",
+"glute"
+],
+"Cossack Squats": [
+"quad"
+],
+"Cable Woodchop": [
+"core"
+],
+"Side Plank Rotations": [
+"core"
+],
+"Single-Arm Dumbbell Snatch": [
+"hinge"
+],
+"Turkish Get-Up": [
+"core"
+],
+"Battle Ropes": [
+"cond"
+],
+"Single-Leg Glute Bridge": [
+"glute"
+],
+"Dumbbell Hip Thrust": [
+"glute",
+"ham"
+],
+"Sumo Squat": [
+"quad"
+],
+"Single-Leg Romanian Deadlift": [
+"hinge",
+"ham",
+"glute"
+],
+"Sled Pull": [
+"pull_h"
+],
+"Sandbag Lunges": [
+"quad",
+"glute"
+],
+"SkiErg": [
+"cond"
+],
+"Burpee Broad Jumps": [
+"cond"
+],
+"1 km Run": [
+"cond"
+],
+"Rowing": [
+"cond"
+],
+"Strides": [
+"cond"
+],
+"Easy Run": [
+"cond"
+],
+"Dumbbell Thrusters": [
+"quad"
+]
+}

@@ -8,6 +8,7 @@ window.C9_CATALOGUE = {
   "fat-to-fit-momentum-home": {name: "Fat-to-Fit Momentum (Home)", series: "Fat-to-Fit", weeks: 9},
   "fat-to-fit-base": {name: "Fat-to-Fit Commit (Gym)", series: "Fat-to-Fit", weeks: 9},
   "fat-to-fit-light-budget": {name: "Fat-to-Fit Commit (Home)", series: "Fat-to-Fit", weeks: 9},
+  "fat-to-fit-lean-three": {name: "Fat-to-Fit Lean Three", series: "Fat-to-Fit", weeks: 9},
   "fat-to-fit-intermediate": {name: "Fat-to-Fit Functional", series: "Fat-to-Fit", weeks: 9},
   "fat-to-fit-advanced-metcon": {name: "Fat-to-Fit MetCon", series: "Fat-to-Fit", weeks: 9},
   "hybrid-base-4day": {name: "Hybrid Base · 4 days", series: "Hybrid", weeks: 9},
@@ -27,6 +28,12 @@ window.C9_CATALOGUE = {
   "peachy-sculpt": {name: "Peachy Sculpt", series: "Peachy", weeks: 9},
   "lean-bulk": {name: "Lean Bulk", series: "Lean Bulk", weeks: 9},
   "lean-bulk-2": {name: "Lean Bulk 2.0", series: "Lean Bulk", weeks: 9},
+  "build-full-body": {name: "Full Body ×3", series: "Build", weeks: 9},
+  "build-ppl-3": {name: "Push · Pull · Legs ×3", series: "Build", weeks: 9},
+  "build-home-db": {name: "Home Dumbbell Build", series: "Build", weeks: 9},
+  "build-upper-lower": {name: "Upper · Lower ×4", series: "Build", weeks: 9},
+  "build-athletic": {name: "Athletic Build", series: "Build", weeks: 9},
+  "build-ppl-6": {name: "Push · Pull · Legs ×6", series: "Build", weeks: 9},
   "essentials": {name: "Code9 Essentials", series: "Life fit", weeks: 9},
   "strong-40": {name: "Strong 40+", series: "Life fit", weeks: 9}
 };

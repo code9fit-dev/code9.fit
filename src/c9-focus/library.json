@@ -1,0 +1,865 @@
+{
+ "version": 1,
+ "focuses": [
+  {
+   "id": "posterior",
+   "name": "Posterior Chain",
+   "groups": [
+    "hinge",
+    "glute",
+    "ham",
+    "back_ext"
+   ],
+   "why": "Hamstrings, glutes and lower back: stronger hinges, safer deadlifts, better posture.",
+   "signals": "lower back|hamstring|deadlift|rdl|hinge|posterior|back (?:hurt|ache|tight)|round(?:ing|ed) back|stiff legs?",
+   "levels": {
+    "1": {
+     "min": 20,
+     "ex": [
+      [
+       "Glute Bridge",
+       "Pause 2 s at the top",
+       3,
+       "12",
+       "reps",
+       false,
+       "bridge"
+      ],
+      [
+       "Dumbbell Romanian Deadlift",
+       "Light, slow, feel the hamstrings",
+       3,
+       "10",
+       "reps",
+       false,
+       "dbRdl"
+      ],
+      [
+       "Back Extension",
+       "Bodyweight, squeeze glutes at the top",
+       2,
+       "12",
+       "reps",
+       false,
+       "hyperext"
+      ],
+      [
+       "Bird Dog",
+       "Slow, hips level · each side",
+       2,
+       "8",
+       "reps",
+       true,
+       "birddog"
+      ]
+     ]
+    },
+    "2": {
+     "min": 25,
+     "ex": [
+      [
+       "Romanian Deadlifts",
+       "Moderate weight, 3 s down",
+       3,
+       "10",
+       "reps",
+       false,
+       "rdl"
+      ],
+      [
+       "Barbell Hip Thrust",
+       "Pause at lockout",
+       3,
+       "10",
+       "reps",
+       false,
+       "hipThrust"
+      ],
+      [
+       "Seated Leg Curl",
+       "3 s on the way back",
+       3,
+       "12",
+       "reps",
+       false,
+       "seatedLegCurl"
+      ],
+      [
+       "Back Extension",
+       "Hold a plate when easy",
+       2,
+       "12",
+       "reps",
+       false,
+       "hyperext"
+      ]
+     ]
+    },
+    "3": {
+     "min": 30,
+     "ex": [
+      [
+       "Single-Leg Romanian Deadlift",
+       "Dumbbell in the opposite hand · each leg",
+       3,
+       "8",
+       "reps",
+       true,
+       "sLegDeadlift"
+      ],
+      [
+       "Kettlebell Swings",
+       "Heavy, snap the hips",
+       4,
+       "15",
+       "reps",
+       false,
+       "kbSwing"
+      ],
+      [
+       "Barbell Hip Thrust",
+       "Heavy, 2 s pause",
+       3,
+       "8",
+       "reps",
+       false,
+       "hipThrust"
+      ],
+      [
+       "Back Extension",
+       "Weighted, slow",
+       3,
+       "10",
+       "reps",
+       false,
+       "hyperext"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "glutes",
+   "name": "Glutes",
+   "groups": [
+    "glute"
+   ],
+   "why": "Extra glute volume for shape, hip stability and knee health.",
+   "signals": "glute|butt|booty|hips? (?:weak|drop)|knees? (?:cave|caving|in)|shape",
+   "levels": {
+    "1": {
+     "min": 15,
+     "ex": [
+      [
+       "Glute Bridge",
+       "Pause 2 s at the top",
+       3,
+       "15",
+       "reps",
+       false,
+       "bridge"
+      ],
+      [
+       "Band Abductions",
+       "Slow, feel the side of the hip",
+       3,
+       "20",
+       "reps",
+       false,
+       "bandAbduction"
+      ],
+      [
+       "Frog Pumps",
+       "Fast squeeze, slow down",
+       2,
+       "20",
+       "reps",
+       false,
+       "frogPump"
+      ]
+     ]
+    },
+    "2": {
+     "min": 20,
+     "ex": [
+      [
+       "Barbell Hip Thrust",
+       "Pause at lockout",
+       3,
+       "12",
+       "reps",
+       false,
+       "hipThrust"
+      ],
+      [
+       "Cable Kickbacks",
+       "No lower-back arch · each leg",
+       3,
+       "12",
+       "reps",
+       true,
+       "cableKickback"
+      ],
+      [
+       "Band Abductions",
+       "Last set to burnout",
+       3,
+       "20",
+       "reps",
+       false,
+       "bandAbduction"
+      ]
+     ]
+    },
+    "3": {
+     "min": 25,
+     "ex": [
+      [
+       "Barbell Hip Thrust",
+       "Heavy, 2 s pause",
+       4,
+       "8",
+       "reps",
+       false,
+       "hipThrust"
+      ],
+      [
+       "Curtsy Lunges",
+       "Dumbbells · each leg",
+       3,
+       "10",
+       "reps",
+       true,
+       "curtsyLunge"
+      ],
+      [
+       "Cable Kickbacks",
+       "Each leg",
+       3,
+       "12",
+       "reps",
+       true,
+       "cableKickback"
+      ],
+      [
+       "Frog Pumps",
+       "Burnout",
+       2,
+       "30",
+       "reps",
+       false,
+       "frogPump"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "core",
+   "name": "Core &amp; Rotation",
+   "groups": [
+    "core"
+   ],
+   "why": "A core that braces and rotates: stronger lifts, better balance, a healthier back.",
+   "signals": "\\bcore\\b|abs?\\b|balance|wobbl|unstable|twist|rotat|brace|side plank",
+   "levels": {
+    "1": {
+     "min": 15,
+     "ex": [
+      [
+       "Dead Bug",
+       "Lower back stays down · each side",
+       3,
+       "8",
+       "reps",
+       true,
+       "deadBug"
+      ],
+      [
+       "Bird Dog",
+       "Slow · each side",
+       2,
+       "8",
+       "reps",
+       true,
+       "birddog"
+      ],
+      [
+       "Side Plank",
+       "Each side",
+       2,
+       "25",
+       "s",
+       true,
+       "sidePlank"
+      ],
+      [
+       "Plank",
+       "Squeeze glutes",
+       2,
+       "30",
+       "s",
+       false,
+       "plank"
+      ]
+     ]
+    },
+    "2": {
+     "min": 20,
+     "ex": [
+      [
+       "Cable Woodchop",
+       "Rotate from hips and upper back · each side",
+       3,
+       "10",
+       "reps",
+       true,
+       "woodchop"
+      ],
+      [
+       "Hanging Knee Raises",
+       "No swinging",
+       3,
+       "10",
+       "reps",
+       false,
+       "hangKneeTuck"
+      ],
+      [
+       "Side Plank",
+       "Each side",
+       3,
+       "35",
+       "s",
+       true,
+       "sidePlank"
+      ],
+      [
+       "Dead Bug",
+       "Hold a light plate · each side",
+       2,
+       "10",
+       "reps",
+       true,
+       "deadBug"
+      ]
+     ]
+    },
+    "3": {
+     "min": 25,
+     "ex": [
+      [
+       "Ab Wheel Rollouts",
+       "Neutral lower back",
+       3,
+       "10",
+       "reps",
+       false,
+       "abWheel"
+      ],
+      [
+       "Hanging Leg Raises",
+       "Legs straight",
+       3,
+       "10",
+       "reps",
+       false,
+       "hangLegRaise"
+      ],
+      [
+       "Side Plank Rotations",
+       "Each side",
+       3,
+       "10",
+       "reps",
+       true,
+       "sidePlankRot"
+      ],
+      [
+       "Suitcase Carry",
+       "One heavy dumbbell, stay level · each side",
+       3,
+       "30",
+       "s",
+       true,
+       "farmerWalk"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "shoulders",
+   "name": "Shoulders &amp; Posture",
+   "groups": [
+    "rear",
+    "delt"
+   ],
+   "why": "Rear delts and upper back for healthy shoulders and an upright posture.",
+   "signals": "shoulder|posture|neck|desk|rounded|hunch|upper back|pinch",
+   "levels": {
+    "1": {
+     "min": 15,
+     "ex": [
+      [
+       "Band Pull-Aparts",
+       "Squeeze the shoulder blades",
+       3,
+       "15",
+       "reps",
+       false,
+       "bandPullApart"
+      ],
+      [
+       "Superman",
+       "Lift chest and legs, hold 2 s",
+       2,
+       "10",
+       "reps",
+       false,
+       "superman"
+      ],
+      [
+       "Dead Hang",
+       "Shoulders gently down",
+       3,
+       "20",
+       "s",
+       false,
+       "deadHang"
+      ]
+     ]
+    },
+    "2": {
+     "min": 20,
+     "ex": [
+      [
+       "Cable Face Pulls",
+       "Pull to the eyes, thumbs back",
+       3,
+       "15",
+       "reps",
+       false,
+       "facePull"
+      ],
+      [
+       "Dumbbell Lateral Raises",
+       "Light, slow",
+       3,
+       "15",
+       "reps",
+       false,
+       "lateralRaise"
+      ],
+      [
+       "Single-Arm Dumbbell Rows",
+       "Pause at the hip · each arm",
+       3,
+       "10",
+       "reps",
+       true,
+       "dbRow"
+      ],
+      [
+       "Band Pull-Aparts",
+       "Finisher",
+       2,
+       "20",
+       "reps",
+       false,
+       "bandPullApart"
+      ]
+     ]
+    },
+    "3": {
+     "min": 25,
+     "ex": [
+      [
+       "Cable Face Pulls",
+       "Pause 1 s",
+       4,
+       "15",
+       "reps",
+       false,
+       "facePull"
+      ],
+      [
+       "Inverted Rows",
+       "Body straight, chest to the bar",
+       3,
+       "10",
+       "reps",
+       false,
+       "invertedRow"
+      ],
+      [
+       "Dumbbell Lateral Raises",
+       "Drop set on the last set",
+       3,
+       "15",
+       "reps",
+       false,
+       "lateralRaise"
+      ],
+      [
+       "Dead Hang",
+       "Hang ladder level",
+       3,
+       "45",
+       "s",
+       false,
+       "deadHang"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "arms",
+   "name": "Arms",
+   "groups": [
+    "bi",
+    "tri"
+   ],
+   "why": "Direct biceps and triceps work — size, elbow health and stronger presses and pulls.",
+   "signals": "\\barms?\\b|bicep|tricep|elbow|lockout|grip",
+   "levels": {
+    "1": {
+     "min": 15,
+     "ex": [
+      [
+       "Dumbbell Curls",
+       "No swinging",
+       3,
+       "12",
+       "reps",
+       false,
+       "curl"
+      ],
+      [
+       "Rope Tricep Pushdowns",
+       "Elbows pinned",
+       3,
+       "12",
+       "reps",
+       false,
+       "tricepPushdown"
+      ]
+     ]
+    },
+    "2": {
+     "min": 20,
+     "ex": [
+      [
+       "Barbell Curls",
+       "Strict",
+       3,
+       "10",
+       "reps",
+       false,
+       "bbCurl"
+      ],
+      [
+       "Overhead Tricep Extension",
+       "Full stretch",
+       3,
+       "12",
+       "reps",
+       false,
+       "tricepExt"
+      ],
+      [
+       "Dumbbell Curls",
+       "Hammer grip",
+       2,
+       "12",
+       "reps",
+       false,
+       "curl"
+      ],
+      [
+       "Rope Tricep Pushdowns",
+       "Burnout",
+       2,
+       "15",
+       "reps",
+       false,
+       "tricepPushdown"
+      ]
+     ]
+    },
+    "3": {
+     "min": 25,
+     "ex": [
+      [
+       "Dips",
+       "Add weight when easy",
+       3,
+       "10",
+       "reps",
+       false,
+       "dips"
+      ],
+      [
+       "Barbell Curls",
+       "Heavy, strict",
+       3,
+       "8",
+       "reps",
+       false,
+       "bbCurl"
+      ],
+      [
+       "Skull Crushers",
+       "Elbows still",
+       3,
+       "10",
+       "reps",
+       false,
+       "skullCrusher"
+      ],
+      [
+       "Dumbbell Curls",
+       "Incline, full stretch",
+       3,
+       "12",
+       "reps",
+       false,
+       "curl"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "engine",
+   "name": "Engine",
+   "groups": [
+    "cond"
+   ],
+   "why": "Fitness and fat-burning capacity without beating up the legs.",
+   "signals": "gassed|winded|out of breath|breathless|cardio|stamina|endurance|tired quickly|conditioning|fat loss|weight (?:not|isn)",
+   "levels": {
+    "1": {
+     "min": 20,
+     "ex": [
+      [
+       "Incline Treadmill Walk",
+       "Incline 9 to max · speed 3–5 km/h",
+       1,
+       "20",
+       "min",
+       false,
+       "warmup"
+      ]
+     ]
+    },
+    "2": {
+     "min": 20,
+     "ex": [
+      [
+       "Easy Bike Warm-Up",
+       "Easy pace",
+       1,
+       "5",
+       "min",
+       false,
+       "bike"
+      ],
+      [
+       "Air Bike Sprints",
+       "20 s hard · 40 s easy",
+       8,
+       "20",
+       "s",
+       false,
+       "bike"
+      ],
+      [
+       "Incline Treadmill Walk",
+       "Cool down",
+       1,
+       "8",
+       "min",
+       false,
+       "warmup"
+      ]
+     ]
+    },
+    "3": {
+     "min": 25,
+     "ex": [
+      [
+       "Rowing Intervals",
+       "500 m hard · 90 s easy",
+       4,
+       "500",
+       "m",
+       false,
+       "rower"
+      ],
+      [
+       "Sled Push",
+       "Heavy, 60 s rest",
+       4,
+       "20",
+       "m",
+       false,
+       "sledPush"
+      ],
+      [
+       "Incline Treadmill Walk",
+       "Cool down",
+       1,
+       "8",
+       "min",
+       false,
+       "warmup"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "mobility",
+   "name": "Mobility &amp; Recovery",
+   "groups": [],
+   "why": "Range of motion and recovery — fits on any day, even next to hard sessions.",
+   "signals": "tight|stiff|mobility|range|depth|sore|achy|recover|flexib|can.?t reach|knees? hurt|hips? (?:tight|hurt)",
+   "levels": {
+    "1": {
+     "min": 12,
+     "ex": [
+      [
+       "Torso Swings",
+       "Loose and easy",
+       1,
+       "20",
+       "reps",
+       false,
+       "torsoSwing"
+      ],
+      [
+       "Cossack Squats",
+       "Only as deep as feels good · each side",
+       2,
+       "5",
+       "reps",
+       true,
+       "lateralLunge"
+      ],
+      [
+       "90/90 Hip Switches",
+       "Slow",
+       2,
+       "6",
+       "reps",
+       false,
+       "ninetyNinety"
+      ],
+      [
+       "Hip Flexor Stretch",
+       "Each side",
+       2,
+       "30",
+       "s",
+       true,
+       "hipFlexor"
+      ]
+     ]
+    },
+    "2": {
+     "min": 15,
+     "ex": [
+      [
+       "Lunge into World’s Greatest Stretch",
+       "Each side",
+       2,
+       "4",
+       "reps",
+       true,
+       "spiralLunge"
+      ],
+      [
+       "90/90 Hip Switches",
+       "Arms forward when easy",
+       2,
+       "8",
+       "reps",
+       false,
+       "ninetyNinety"
+      ],
+      [
+       "Scorpions",
+       "Each side",
+       2,
+       "5",
+       "reps",
+       true,
+       "scorpion"
+      ],
+      [
+       "Dead Hang",
+       "Breathe slowly",
+       2,
+       "30",
+       "s",
+       false,
+       "deadHang"
+      ]
+     ]
+    },
+    "3": {
+     "min": 20,
+     "ex": [
+      [
+       "Weighted Cossack Squats",
+       "Hold a light plate · each side",
+       3,
+       "6",
+       "reps",
+       true,
+       "lateralLunge"
+      ],
+      [
+       "Lunge into World’s Greatest Stretch",
+       "Each side",
+       2,
+       "5",
+       "reps",
+       true,
+       "spiralLunge"
+      ],
+      [
+       "Scorpions",
+       "Each side",
+       2,
+       "6",
+       "reps",
+       true,
+       "scorpion"
+      ],
+      [
+       "Forward Fold Reach",
+       "Long exhale",
+       2,
+       "30",
+       "s",
+       false,
+       "foldReach"
+      ],
+      [
+       "Dead Hang",
+       "Hang ladder level",
+       2,
+       "45",
+       "s",
+       false,
+       "deadHang"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

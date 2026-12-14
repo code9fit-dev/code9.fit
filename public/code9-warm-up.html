@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Warm-Up — Code9 Fitness</title>
+<meta name="description" content="The Code9 Warm-Up: a free, easy 8-minute flow — torso swings, cossack squats, world’s greatest stretch, 90/90s, scorpions and a dead hang — with original Code9 demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* All styles are scoped to .c9 so this block can be embedded in an existing site */
+:root{
+  --c9-cream:#F5F1EA; --c9-cream-2:#F9F6F0; --c9-line:#E3DDD2; --c9-gold:#B8915A; --c9-gold-d:#94703F; --c9-gold-soft:#F2EADD;
+  --c9-ink:#13201C; --c9-ink-2:#1E2E29; --c9-muted:#5C605B; --c9-white:#fff;
+  --c9-green:#3C6B52; --c9-amber:#B5812F; --c9-plum:#7A5C78;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--c9-cream)}
+.c9{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--c9-muted);font-size:16px;line-height:1.65;background:var(--c9-cream);
+  background-image:linear-gradient(var(--c9-line) 1px,transparent 1px),linear-gradient(90deg,var(--c9-line) 1px,transparent 1px);
+  background-size:96px 96px;background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.c9 *{box-sizing:border-box}
+.c9 h1,.c9 h2,.c9 h3,.c9 h4{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;color:var(--c9-ink);margin:0;letter-spacing:-.01em}
+.c9 p{margin:0 0 .8em}
+.c9 strong{color:var(--c9-ink);font-weight:600}
+.c9 a{color:inherit}
+.c9 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.c9 .wrap{padding:0 16px}}
+
+/* header */
+.c9 .bar{position:sticky;top:0;z-index:20;background:rgba(253,252,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--c9-line)}
+.c9 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.c9 .logo{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:22px;color:var(--c9-ink);text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.c9 .logo b{color:var(--c9-gold)}
+.c9 nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.c9 nav::-webkit-scrollbar{display:none}
+.c9 nav a{font-size:13px;font-weight:500;color:var(--c9-ink);text-decoration:none;padding:7px 12px;border-radius:99px;white-space:nowrap;transition:background .2s}
+.c9 nav a:hover,.c9 nav a.on{background:var(--c9-gold-soft);color:var(--c9-gold-d)}
+@media (max-width:820px){.c9 nav{display:none}}
+
+/* shared */
+.c9 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--c9-gold)}
+.c9 .card{background:var(--c9-white);border:1px solid var(--c9-line);border-radius:18px}
+.c9 section.block{padding:88px 0 0}
+.c9 .shead{display:flex;align-items:flex-end;gap:22px;margin-bottom:14px}
+
+
+.c9 .hero{padding:64px 0 8px}
+.c9 .hero h1{font-size:clamp(40px,6vw,64px);line-height:1;margin:14px 0 14px;letter-spacing:-.02em}
+.c9 .hero p{font-size:18px;max-width:640px}
+.c9 .facts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.c9 .facts span{background:#fff;border:1px solid var(--c9-line);border-radius:99px;padding:6px 14px;font-size:13.5px;color:var(--c9-ink)}
+.c9 .go{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:0;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;margin-top:22px}
+.c9 .go:hover{background:var(--c9-ink-2)}
+.c9 .flow{display:grid;gap:14px;padding:34px 0 10px;counter-reset:st}
+.c9 .st{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:16px;align-items:center}
+@media (max-width:640px){.c9 .st{grid-template-columns:1fr}}
+.c9 .st .g{aspect-ratio:1/1;border-radius:12px;background:var(--c9-cream-2);position:relative;overflow:hidden}
+.c9 .st .g .c9-anim,.c9 .st .g svg{position:absolute;inset:0;width:100%;height:100%}
+.c9 .st .n{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c9-gold-d)}
+.c9 .st h3{font-size:22px;margin:4px 0 6px}
+.c9 .st .dose{display:inline-block;background:var(--c9-gold-soft);color:var(--c9-gold-d);font-weight:600;font-size:14px;border-radius:8px;padding:3px 10px;margin-bottom:8px}
+.c9 .st ul{margin:0 0 8px;padding-left:18px}
+.c9 .st li{margin:2px 0}
+.c9 .st .ez{font-size:14px;margin:0}
+.c9 .st .ez b{color:var(--c9-ink)}
+.c9 h2{font-size:clamp(26px,3.4vw,34px);margin:64px 0 8px}
+.c9 .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
+@media (max-width:820px){.c9 .ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c9 .rung{padding:14px}
+.c9 .rung small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--c9-gold)}
+.c9 .rung b{display:block;font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);font-size:19px;margin:4px 0 2px}
+.c9 .rung span{font-size:13.5px}
+.c9 .note{padding:18px 20px;margin:18px 0 0;font-size:14.5px}
+.c9 .note b{color:var(--c9-ink)}
+.c9 footer{border-top:1px solid var(--c9-line);margin-top:70px;padding:28px 0 40px;background:rgba(245,241,234,.9)}
+.c9 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
+/* follow-along player */
+.c9 .play{position:fixed;inset:0;z-index:50;background:rgba(19,32,28,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.c9 .play[hidden]{display:none}
+.c9 .pcard{background:var(--c9-cream);border-radius:22px;max-width:460px;width:100%;padding:20px;text-align:center;position:relative}
+.c9 .pcard .g{aspect-ratio:1/1;max-width:300px;margin:0 auto;border-radius:16px;background:#fff;position:relative;overflow:hidden}
+.c9 .pcard .g .c9-anim,.c9 .pcard .g svg{position:absolute;inset:0;width:100%;height:100%}
+.c9 .pcard h3{font-size:24px;margin:14px 0 4px}
+.c9 .pcard .dose{font-weight:600;color:var(--c9-gold-d)}
+.c9 .pcard .cue{font-size:15px;margin:8px 0 0;min-height:48px}
+.c9 .pcard .clock{font-family:"Space Grotesk",Arial,sans-serif;font-size:44px;color:var(--c9-ink);margin:6px 0 0;min-height:56px}
+.c9 .prog{height:4px;background:var(--c9-line);border-radius:4px;overflow:hidden;margin:0 0 14px}
+.c9 .prog i{display:block;height:100%;background:var(--c9-gold);transition:width .3s}
+.c9 .pbtn{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.c9 .pbtn button{min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--c9-line);background:#fff;font:inherit;font-weight:600;color:var(--c9-ink);cursor:pointer}
+.c9 .pbtn button.p{background:var(--c9-ink);border-color:var(--c9-ink);color:var(--c9-cream)}
+.c9 .pclose{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--c9-ink)}
+
+</style>
+</head>
+<body>
+<div class="c9" id="c9-top">
+<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a>
+<nav aria-label="Sections"><a href="code9-find-your-program.html">Programs</a><a href="code9-exercise-library.html">Exercise library</a><a class="on" href="code9-warm-up.html">The Warm-Up</a><a href="code9-pricing.html">Pricing</a></nav></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Free Code9 resource</div>
+    <h1>The Warm-Up</h1>
+    <p>Six moves, about eight minutes, one smooth flow from standing to the floor to the bar. It isn’t a workout — it should feel easy. Move slowly, breathe, and arrive at your first set loose, warm and ready.</p>
+    <div class="facts"><span>≈ 8 minutes</span><span>No equipment · a bar for the hang</span><span>Before every session</span></div>
+    <button type="button" class="go" id="start">▶ Follow along</button>
+  </section>
+  <div class="flow">
+<article class="card st"><div class="g"><span class="c9-anim" data-anim="torsoSwing" data-label="Torso Swings"></span></div><div><span class="n">Step 1</span><h3>Torso Swings <small style="font-weight:500;font-size:15px;color:var(--c9-muted)">“golf swings”</small></h3><span class="dose">20 swings</span><ul><li>Feet wide, soft knees</li><li>Let the arms swing loose around you, like a golf swing</li><li>Turn from the hips and upper back — let the back heel lift</li></ul><p class="ez"><b>Go gently:</b> start with small swings and let them grow.</p></div></article>
+<article class="card st"><div class="g"><span class="c9-anim" data-anim="lateralLunge" data-label="Cossack Squats"></span></div><div><span class="n">Step 2</span><h3>Cossack Squats</h3><span class="dose">5 each side</span><ul><li>Wide stance, sit into one hip</li><li>Other leg straight, toes to the ceiling</li><li>Chest up, heel of the bent leg stays down</li></ul><p class="ez"><b>Easier:</b> only go as deep as feels good — hold a rack for balance. <b>Harder:</b> hold a light plate or kettlebell at your chest (weighted cossack).</p></div></article>
+<article class="card st"><div class="g"><span class="c9-anim" data-anim="spiralLunge" data-label="Lunge into World’s Greatest Stretch"></span></div><div><span class="n">Step 3</span><h3>Lunge into World’s Greatest Stretch</h3><span class="dose">3 each side</span><ul><li>Step forward into a long lunge</li><li>Inside elbow down to the instep, then rotate that arm to the ceiling</li><li>Follow your hand with your eyes, then step through to the other side</li></ul><p class="ez"><b>Easier:</b> put the back knee down and skip the elbow drop.</p></div></article>
+<article class="card st"><div class="g"><span class="c9-anim" data-anim="ninetyNinety" data-label="90/90 Hip Switches"></span></div><div><span class="n">Step 4</span><h3>90/90 Hip Switches</h3><span class="dose">6 switches</span><ul><li>Sit tall, both knees bent to 90°</li><li>Rotate both knees to the other side, slow and controlled</li><li>Chest stays up — hands behind you if you need them</li></ul><p class="ez"><b>Easier:</b> lean back on your hands. <b>Harder:</b> arms forward, no hands.</p></div></article>
+<article class="card st"><div class="g"><span class="c9-anim" data-anim="scorpion" data-label="Scorpions"></span></div><div><span class="n">Step 5</span><h3>Scorpions <small style="font-weight:500;font-size:15px;color:var(--c9-muted)">lower-back leg cross-over</small></h3><span class="dose">5 each side</span><ul><li>Lie face down, arms out wide</li><li>Bend one knee and reach that heel across toward the opposite hand</li><li>Chest and arms stay on the floor — move slowly</li></ul><p class="ez"><b>Easier:</b> a smaller reach; it opens the hips and front of the body.</p></div></article>
+<article class="card st"><div class="g"><span class="c9-anim" data-anim="deadHang" data-label="Dead Hang"></span></div><div><span class="n">Step 6</span><h3>Dead Hang</h3><span class="dose">3 × 30 sec</span><ul><li>Full grip, arms straight, shoulders gently pulled down</li><li>Breathe slowly and let the spine lengthen</li><li>Step down before your grip fails — no dropping</li></ul><p class="ez"><b>Easier:</b> keep your toes on a box. <b>Progress:</b> follow the hang ladder below.</p></div></article>
+  </div>
+  <h2>The hang ladder</h2>
+  <p>Hanging builds grip, decompresses the spine and keeps the shoulders healthy. Stay on a level until all three hangs feel easy, then move up one. Hold a dumbbell between your feet or wear a dip belt for the added weight.</p>
+  <div class="ladder"><div class="card rung"><small>Level 1</small><b>3 × 30 s</b><span>Bodyweight</span></div><div class="card rung"><small>Level 2</small><b>3 × 1 min</b><span>Bodyweight</span></div><div class="card rung"><small>Level 3</small><b>3 × 30 s</b><span>+5 kg</span></div><div class="card rung"><small>Level 4</small><b>3 × 1 min</b><span>+5 kg</span></div><div class="card rung"><small>Level 5</small><b>3 × 30 s</b><span>+10 kg</span></div><div class="card rung"><small>Level 6</small><b>3 × 1 min</b><span>+10 kg</span></div><div class="card rung"><small>Level 7</small><b>3 × 1:30</b><span>Bodyweight</span></div><div class="card rung"><small>Level 8</small><b>3 × 2:00</b><span>Bodyweight</span></div></div>
+  <div class="card note"><b>Listen to your body.</b> Every move should feel good — a stretch, never pain. Go smaller if something pinches, skip anything that hurts, and check with a doctor or physio if you have an injury. The longer hangs (levels 5–8) can also finish your session instead of starting it. See the <a href="code9-terms.html">terms</a> for health &amp; safety.</div>
+</main>
+<footer><div class="wrap"><a class="logo" href="code9-find-your-program.html" style="font-size:18px">CODE<b>9</b> FITNESS</a><span>The Warm-Up · <a href="code9-find-your-program.html">Find your program</a> · <a href="code9-terms.html">Terms</a> · <a href="code9-privacy.html">Privacy</a> · © Michael Moller - Code9Fitness</span></div></footer>
+<div class="play" id="play" role="dialog" aria-modal="true" aria-labelledby="pn" hidden>
+  <div class="pcard"><button type="button" class="pclose" aria-label="Close">✕</button>
+    <div class="prog"><i id="pbar"></i></div>
+    <div class="g" id="pg"></div>
+    <h3 id="pn"></h3><div class="dose" id="pd"></div>
+    <p class="cue" id="pc"></p><div class="clock" id="pt" aria-live="polite"></div>
+    <div class="pbtn"><button type="button" id="pb">Back</button><button type="button" id="ptm">Start timer</button><button type="button" class="p" id="pnx">Next</button></div>
+  </div>
+</div>
+</div>
+<script src="code9-anim.js"></script>
+<script>
+(function(){
+const S = [{"k": "torsoSwing", "n": "Torso Swings", "dose": "20 swings", "sec": 40, "cues": ["Feet wide, soft knees", "Let the arms swing loose around you, like a golf swing", "Turn from the hips and upper back — let the back heel lift"]}, {"k": "lateralLunge", "n": "Cossack Squats", "dose": "5 each side", "sec": 0, "cues": ["Wide stance, sit into one hip", "Other leg straight, toes to the ceiling", "Chest up, heel of the bent leg stays down"]}, {"k": "spiralLunge", "n": "Lunge into World’s Greatest Stretch", "dose": "3 each side", "sec": 0, "cues": ["Step forward into a long lunge", "Inside elbow down to the instep, then rotate that arm to the ceiling", "Follow your hand with your eyes, then step through to the other side"]}, {"k": "ninetyNinety", "n": "90/90 Hip Switches", "dose": "6 switches", "sec": 0, "cues": ["Sit tall, both knees bent to 90°", "Rotate both knees to the other side, slow and controlled", "Chest stays up — hands behind you if you need them"]}, {"k": "scorpion", "n": "Scorpions", "dose": "5 each side", "sec": 0, "cues": ["Lie face down, arms out wide", "Bend one knee and reach that heel across toward the opposite hand", "Chest and arms stay on the floor — move slowly"]}, {"k": "deadHang", "n": "Dead Hang", "dose": "3 × 30 sec", "sec": 30, "cues": ["Full grip, arms straight, shoulders gently pulled down", "Breathe slowly and let the spine lengthen", "Step down before your grip fails — no dropping"]}];
+const $ = id => document.getElementById(id), play = $('play');
+let i = 0, cue = 0, cueT = null, clk = null, left = 0;
+function stopClock(){ clearInterval(clk); clk = null; }
+function show(){
+  stopClock(); clearInterval(cueT);
+  if(i >= S.length){ $('pg').innerHTML = ''; $('pn').textContent = 'You’re ready.'; $('pd').textContent = 'Warm-up done — go and own your first set.'; $('pc').textContent = ''; $('pt').textContent = '✓'; $('ptm').hidden = true; $('pnx').textContent = 'Close'; $('pbar').style.width = '100%'; return; }
+  const s = S[i]; cue = 0;
+  $('pg').innerHTML = `<span class="c9-anim" data-anim="${s.k}" data-label="${s.n}"></span>`; if(window.C9Anim) C9Anim.scan($('pg'));
+  $('pn').textContent = `${i+1}. ${s.n}`; $('pd').textContent = s.dose; $('pc').textContent = s.cues[0];
+  cueT = setInterval(() => { cue = (cue + 1) % s.cues.length; $('pc').textContent = s.cues[cue]; }, 4000);
+  $('pt').textContent = ''; $('ptm').hidden = !s.sec; $('ptm').textContent = 'Start ' + (s.sec >= 60 ? s.sec/60 + ' min' : s.sec + ' s');
+  $('pb').disabled = i === 0; $('pnx').textContent = i === S.length - 1 ? 'Finish' : 'Next';
+  $('pbar').style.width = (i / S.length * 100) + '%';
+}
+$('ptm').onclick = () => { const s = S[i]; stopClock(); left = s.sec; $('pt').textContent = left; clk = setInterval(() => { left--; $('pt').textContent = left > 0 ? left : 'Done'; if(left <= 0){ stopClock(); try{ navigator.vibrate && navigator.vibrate(200); }catch(e){} } }, 1000); };
+$('pnx').onclick = () => { if(i >= S.length) return close(); i++; show(); };
+$('pb').onclick = () => { if(i > 0){ i--; show(); } };
+function close(){ stopClock(); clearInterval(cueT); play.hidden = true; $('pg').innerHTML = ''; $('start').focus(); }
+$('start').onclick = () => { i = 0; $('ptm').hidden = false; play.hidden = false; show(); $('pnx').focus(); };
+play.addEventListener('click', ev => { if(ev.target === play || ev.target.closest('.pclose')) close(); });
+addEventListener('keydown', ev => { if(ev.key === 'Escape' && !play.hidden) close(); });
+})();
+</script>
+</body>
+</html>

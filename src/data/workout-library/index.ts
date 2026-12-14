@@ -12,13 +12,10 @@ import { fatToFitFoundationsHome } from "./fat-to-fit-foundations-home";
 import { fatToFitFoundationsGym } from "./fat-to-fit-foundations-gym";
 import { fatToFitMomentumHome } from "./fat-to-fit-momentum-home";
 import { fatToFitMomentumGym } from "./fat-to-fit-momentum-gym";
-import { intermediateFatLoss9Week } from "./intermediate-fat-loss-9week";
 import { fatToFitFunctional } from "./fat-to-fit-intermediate";
 import { fatToFitMetcon } from "./fat-to-fit-advanced-metcon";
 // Hybrid Series
-import { hybridIntroFocus } from "./hybrid-intro-focus";
 import { hybridFocusBase } from "./hybrid-base";
-import { hybridFocusIntermediate } from "./hybrid-focus-intermediate";
 import { hybridBase4Day } from "./hybrid-base-4day";
 import { hybridBase6Day } from "./hybrid-base-6day";
 import { hybridPerformance } from "./hybrid-performance";
@@ -36,18 +33,6 @@ import { peachyProgression3Day } from "./peachy-progression-3day";
 import { peachyProgression4Day } from "./peachy-progression-4day";
 import { peachyProgression5Day } from "./peachy-progression-5day";
 // 3-day/week and 4-day/week generic series
-import { threeDayFatLoss } from "./three-day-fat-loss";
-import { threeDayMuscleGain } from "./three-day-muscle-gain";
-import { threeDayRecomposition } from "./three-day-recomposition";
-import { threeDayPerformance } from "./three-day-performance";
-import { threeDayGeneralFitness } from "./three-day-general-fitness";
-import { threeDayMobility } from "./three-day-mobility";
-import { fourDayFatLoss } from "./four-day-fat-loss";
-import { fourDayMuscleGain } from "./four-day-muscle-gain";
-import { fourDayRecomposition } from "./four-day-recomposition";
-import { fourDayPerformance } from "./four-day-performance";
-import { fourDayGeneralFitness } from "./four-day-general-fitness";
-import { fourDayMobility } from "./four-day-mobility";
 
 export * from "./types";
 
@@ -56,21 +41,17 @@ import { essentials } from "./essentials";
 import { machineStarter } from "./machine-starter";
 import { peachyHome } from "./peachy-home";
 import { strong40 } from "./strong-40";
+import { fatToFitLeanThree } from "./fat-to-fit-lean-three";
+import { peachySculpt } from "./peachy-sculpt";
+import { buildFullBody } from "./build-full-body";
+import { buildPpl3 } from "./build-ppl-3";
+import { buildHomeDb } from "./build-home-db";
+import { buildUpperLower } from "./build-upper-lower";
+import { buildAthletic } from "./build-athletic";
+import { buildPpl6 } from "./build-ppl-6";
 export const library: Program[] = [
   // 3-day/week series (C9F) — one per training-goal category
-  threeDayFatLoss,
-  threeDayMuscleGain,
-  threeDayRecomposition,
-  threeDayPerformance,
-  threeDayGeneralFitness,
-  threeDayMobility,
   // 4-day/week series (C9F) — one per training-goal category
-  fourDayFatLoss,
-  fourDayMuscleGain,
-  fourDayRecomposition,
-  fourDayPerformance,
-  fourDayGeneralFitness,
-  fourDayMobility,
   // Fat-to-Fit Series (Code9 Fitness)
   fatToFitBase,
   fatToFitLowBudget,
@@ -81,9 +62,7 @@ export const library: Program[] = [
   fatToFitFunctional,
   fatToFitMetcon,
   // Hybrid Series (Code9 Fitness)
-  hybridIntroFocus,
   hybridFocusBase,
-  hybridFocusIntermediate,
   hybridBase4Day,
   hybridBase6Day,
   hybridPerformance,
@@ -105,6 +84,14 @@ export const library: Program[] = [
   machineStarter,
   peachyHome,
   strong40,
+  fatToFitLeanThree,
+  peachySculpt,
+  buildFullBody,
+  buildPpl3,
+  buildHomeDb,
+  buildUpperLower,
+  buildAthletic,
+  buildPpl6,
 ];
 
 export function getProgram(id: string): Program | undefined {

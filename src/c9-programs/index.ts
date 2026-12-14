@@ -2,9 +2,16 @@
 import 'server-only';
 
 export const PROGRAMS: Record<string, () => Promise<{ default: unknown }>> = {
+  'build-ppl-6': () => import('./build-ppl-6.json'),
+  'build-athletic': () => import('./build-athletic.json'),
+  'build-upper-lower': () => import('./build-upper-lower.json'),
+  'build-home-db': () => import('./build-home-db.json'),
+  'build-ppl-3': () => import('./build-ppl-3.json'),
+  'build-full-body': () => import('./build-full-body.json'),
   'bodyweight-starter': () => import('./bodyweight-starter.json'),
   'essentials': () => import('./essentials.json'),
   'fat-to-fit-advanced-metcon': () => import('./fat-to-fit-advanced-metcon.json'),
+  'fat-to-fit-lean-three': () => import('./fat-to-fit-lean-three.json'),
   'fat-to-fit-base': () => import('./fat-to-fit-base.json'),
   'fat-to-fit-foundations-gym': () => import('./fat-to-fit-foundations-gym.json'),
   'fat-to-fit-foundations-home': () => import('./fat-to-fit-foundations-home.json'),
