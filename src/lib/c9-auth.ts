@@ -1,6 +1,6 @@
 // Code9 · admin login + program access (server only).
 // Settings (Vercel → Project → Settings → Environment Variables, or .env.local):
-//   C9_ADMIN_EMAIL          code9.fit@proton.me            (comma-separate to add more admins later)
+//   C9_ADMIN_EMAIL          the admin email (no default; comma-separate to add more)
 //   C9_ADMIN_PASSWORD_HASH  scrypt$<salt>$<hash>            (make it with: node scripts/c9-hash-password.mjs "your password")
 //   C9_SESSION_SECRET       a long random string (32+ characters)
 import 'server-only';
@@ -13,7 +13,7 @@ import { findProgram } from './c9-catalogue';
 export const ADMIN_COOKIE = 'c9_admin';
 export const SESSION_HOURS = 12;
 
-const admins = () => (process.env.C9_ADMIN_EMAIL || 'code9.fit@proton.me').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+const admins = () => (process.env.C9_ADMIN_EMAIL || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
 function secret(): string {
   const s = process.env.C9_SESSION_SECRET || '';
   if (s.length < 32) throw new Error('C9_SESSION_SECRET is missing or shorter than 32 characters');
@@ -29,14 +29,10 @@ function same(a: string, b: string): boolean {
 /** Checks email + password against the server settings. Never reveals which one was wrong. */
 export function checkAdmin(email: string, password: string): boolean {
   const okEmail = admins().includes(String(email || '').trim().toLowerCase());
-  const stored = process.env.C9_ADMIN_PASSWORD_HASH || '';
-  const [algo, salt, hash] = stored.split('$');
-  if (!okEmail || !stored) return false;
-  if (algo === 'scrypt' && salt && hash) {
-    const got = scryptSync(String(password || ''), Buffer.from(salt, 'base64url'), 64).toString('base64url');
-    return same(got, hash);
-  }
-  return same(String(password || ''), stored);
+  const [algo, salt, hash] = (process.env.C9_ADMIN_PASSWORD_HASH || '').split('$');
+  if (!okEmail || algo !== 'scrypt' || !salt || !hash) return false;
+  const got = scryptSync(String(password || ''), Buffer.from(salt, 'base64url'), 64).toString('base64url');
+  return same(got, hash);
 }
 
 export function makeSession(email: string): string {
