@@ -1,3 +1,4 @@
+import nutritionCoach from "@/data/nutrition-coach.json";
 /**
  * Coach Orchestration Layer (architecture §2.4): compose the final system
  * prompt for a (coach, tier) pair from modular blocks, and define the
@@ -30,6 +31,10 @@ export function assembleSystemPrompt(persona: Persona, tier: Tier): string {
     `# HOW YOU DISAGREE\n${NO_YES_MAN_PROTOCOL}`,
     `# HOW YOU TALK\n${VOICE_PRINCIPLES}`,
   ];
+
+  if (persona.slug === "precision-nutrition-planner") {
+    blocks.push(`# CODE9 NUTRITION SYSTEM (follow it exactly)\n${JSON.stringify(nutritionCoach)}`);
+  }
 
   if (tier === "Free") {
     blocks.push(`# FREE TIER RULES\n${FREE_TIER_PROTOCOL}`);
