@@ -171,25 +171,23 @@ function FreeDownloadForm({ packageId, packageTitle }: { packageId: 'bundle-3x4'
           ✓ Check your email for {packageTitle}!
         </div>
       )}
-      <div className="flex gap-2">
-        <input
-          type="email"
-          placeholder="your@email.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          className="flex-1 px-3 py-2 rounded text-sm"
-          style={{ borderColor: 'var(--line)', border: '1px solid', background: 'var(--surface)', color: 'var(--ink)' }}
-        />
-        <button
-          type="submit"
-          disabled={loading || !email}
-          className="px-4 py-2 rounded font-semibold text-sm transition-all disabled:opacity-40"
-          style={{ background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', cursor: loading ? 'wait' : 'pointer' }}
-        >
-          {loading ? 'Sending...' : 'Get Free'}
-        </button>
-      </div>
+      <input
+        type="email"
+        placeholder="your@email.com"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+        className="w-full px-4 py-3 rounded text-base"
+        style={{ borderColor: 'var(--line)', border: '1px solid', background: 'var(--surface)', color: 'var(--ink)' }}
+      />
+      <button
+        type="submit"
+        disabled={loading || !email}
+        className="w-full px-4 py-3 rounded font-semibold text-base transition-all disabled:opacity-40"
+        style={{ background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', cursor: loading ? 'wait' : 'pointer' }}
+      >
+        {loading ? 'Sending...' : 'Get Free'}
+      </button>
     </form>
   );
 }
