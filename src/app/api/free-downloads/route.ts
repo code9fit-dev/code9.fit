@@ -3,7 +3,7 @@ import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 interface FreeDownloadRequest {
   email: string;
-  packageId: 'bundle-3x4' | 'bundle-4x4' | 'session-tracker';
+  packageId: 'bundle-3x4' | 'bundle-4x4' | 'session-tracker' | 'the-warm-up';
 }
 
 export async function POST(request: NextRequest) {
@@ -89,6 +89,12 @@ export async function POST(request: NextRequest) {
       };
       subject = 'Your Free Session Tracker Template';
       packageName = 'Your Session Tracker Template';
+    } else if (packageId === 'the-warm-up') {
+      downloadLinks = {
+        'The Code9 Warm-Up': `${process.env.NEXT_PUBLIC_URL}/free/code9-the-warm-up.pdf`,
+      };
+      subject = 'Your Free Code9 Warm-Up';
+      packageName = 'Your Code9 Warm-Up';
     }
 
     // Send email via Resend

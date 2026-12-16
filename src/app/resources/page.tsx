@@ -87,7 +87,7 @@ const categories = [
 ];
 
 interface FreePackage {
-  id: 'bundle-3x4' | 'bundle-4x4' | 'session-tracker';
+  id: 'bundle-3x4' | 'bundle-4x4' | 'session-tracker' | 'the-warm-up';
   title: string;
   description: string;
   files: string[];
@@ -115,9 +115,15 @@ const freePackages: FreePackage[] = [
     description: 'Simple but powerful template to log every training session and monitor your consistency.',
     files: ['Session Tracker PDF'],
   },
+  {
+    id: 'the-warm-up',
+    title: 'The Code9 Warm-Up',
+    description: 'The warm-up flow behind every Code9 session: what to do before you lift, step by step.',
+    files: ['The Code9 Warm-Up PDF'],
+  },
 ];
 
-function FreeDownloadForm({ packageId, packageTitle }: { packageId: 'bundle-3x4' | 'bundle-4x4' | 'session-tracker'; packageTitle: string }) {
+function FreeDownloadForm({ packageId, packageTitle }: { packageId: 'bundle-3x4' | 'bundle-4x4' | 'session-tracker' | 'the-warm-up'; packageTitle: string }) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
