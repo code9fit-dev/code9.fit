@@ -32,7 +32,8 @@ export default async function InsightsPage() {
   const userId = user?.id || 'dev-user';
 
   // Get client's unlocked insights
-  const insights = await getClientUnlockedInsights(supabase as any, userId);
+  const isUuid = /^[0-9a-f-]{36}$/i.test(userId);
+  const insights = isUuid ? await getClientUnlockedInsights(supabase as any, userId) : [];
 
   const groupedByCategory = insights.reduce(
     (acc, insight) => {
