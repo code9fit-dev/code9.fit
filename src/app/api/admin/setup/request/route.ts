@@ -21,7 +21,7 @@ export async function POST() {
   const { Resend } = await import('resend');
   const resend = new Resend(process.env.RESEND_API_KEY);
   const result = await resend.emails.send({
-    from: 'CODE9 Fitness <downloads@code9fitness.com>',
+    from: 'CODE9 Fitness <hello@code9.fit>',
     to,
     subject: 'Set your CODE9 admin password',
     html: `<p>Use this link to set your admin password. It expires in 30 minutes and stops working once the password is changed.</p><p><a href="${link}">Set admin password</a></p><p>If you didn't ask for this, you can ignore this email.</p>`,

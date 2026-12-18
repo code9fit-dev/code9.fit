@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
       .join('');
 
     const emailResult = await resend.emails.send({
-      from: 'CODE9 Fitness <downloads@code9fitness.com>',
+      from: 'CODE9 Fitness <hello@code9.fit>',
       to: email,
       subject,
       html: `
