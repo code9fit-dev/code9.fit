@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get started · Code9 Fitness</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#13201C;--g2:#1E2E29;--g3:#22332E;--gl:#2B3B36;--cream:#F5F1EA;--txt:#C9CEC9;--mut:#8E968F;--gold:#B8915A;--gold-d:#94703F;--gold-l:#D4B07A;--err:#F0A391}
+body{margin:0;background:var(--g)}
+.c9{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--txt);font-size:16px;line-height:1.6;min-height:100vh;
+  background:var(--g);background-image:linear-gradient(rgba(245,241,234,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,241,234,.035) 1px,transparent 1px);background-size:96px 96px;background-attachment:fixed}
+.c9 *{box-sizing:border-box}
+.c9 h1,.c9 h2,.c9 h3{font-family:"Space Grotesk",Arial,sans-serif;color:var(--cream);margin:0;letter-spacing:-.01em}
+.c9 .bar{background:rgba(19,32,28,.96);border-bottom:1px solid var(--gl)}
+.c9 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.c9 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1160px}
+.c9 .logo{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:22px;color:var(--cream);text-decoration:none}
+.c9 .logo b{color:var(--gold)}
+.c9 .c9back{color:var(--cream);border-color:var(--gl)}.c9 .c9back:hover,.c9 .c9back:focus-visible{color:var(--gold-l);border-color:var(--gold);background:rgba(184,145,90,.1)}
+.c9 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.c9 main.wrap{padding:34px 20px 150px}
+.c9 h1{font-size:clamp(30px,5vw,42px);margin:10px 0 8px}
+.c9 .lede{margin:0 0 22px}
+/* progress */
+.c9 .prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.c9 .prog li{font-size:12.5px;font-weight:600;color:var(--mut);border-top:3px solid var(--gl);padding-top:7px}
+.c9 .prog li.on{color:var(--cream);border-color:var(--gold)}.c9 .prog li.done{color:var(--txt);border-color:var(--gold-d)}
+/* cards + fields */
+.c9 .card{background:var(--g2);border:1px solid var(--gl);border-radius:18px;padding:22px 22px;margin:0 0 14px}
+.c9 .card h2{font-size:20px;margin:0 0 4px}.c9 .card .sub{margin:0 0 14px;font-size:14.5px;color:var(--txt)}
+.c9 .f{margin:0 0 16px}.c9 .f:last-child{margin-bottom:0}
+.c9 .f>label,.c9 .f>.lbl,.c9 .three label,.c9 .lbl{display:block;font-weight:600;color:var(--cream);font-size:15px;margin:0 0 6px}
+.c9 .f small{display:block;font-size:13px;margin-top:5px;color:var(--mut)}
+.c9 input[type=email],.c9 input[type=text],.c9 input[type=number],.c9 input:not([type]),.c9 textarea,.c9 select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--gl);border-radius:12px;font:inherit;color:var(--cream);background:var(--g)}
+.c9 input::placeholder,.c9 textarea::placeholder{color:#6F7973}
+.c9 select option{background:var(--g);color:var(--cream)}
+.c9 textarea{min-height:76px;resize:vertical}
+.c9 input:focus-visible,.c9 textarea:focus-visible,.c9 select:focus-visible,.c9 button:focus-visible,.c9 .chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.c9 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c9 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.c9 .unit{position:relative}.c9 .unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;color:var(--mut)}
+/* chips (radio/checkbox) */
+.c9 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.c9 .chip{position:relative}
+.c9 .chip input{position:absolute;opacity:0;width:1px;height:1px}
+.c9 .chip span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--gl);border-radius:99px;background:var(--g);color:var(--cream);font-weight:500;font-size:15px;cursor:pointer}
+.c9 .chip span:hover{border-color:var(--gold-d)}
+.c9 .chip input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--g);font-weight:600}
+.c9 .chip input:disabled+span{opacity:.45;cursor:not-allowed}
+.c9 .ck{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--cream);margin:0 0 12px;cursor:pointer}
+.c9 .ck input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--gold)}
+.c9 .ck a,.c9 a.lnk,.c9 .lnk{color:var(--gold-l);font-weight:600}
+.c9 .note{background:var(--g3);border:1px solid var(--gl);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--cream);margin:12px 0 0}
+/* program + tier cards */
+.c9 .opts{display:grid;gap:10px}
+.c9 .opt{position:relative;display:block;cursor:pointer}
+.c9 .opt input{position:absolute;opacity:0}
+.c9 .opt .in{display:block;border:1px solid var(--gl);border-radius:14px;padding:14px 16px;background:var(--g);color:var(--txt);transition:border-color .15s}
+.c9 .opt .in:hover{border-color:var(--gold-d)}
+.c9 .opt input:checked+.in{border:2px solid var(--gold);padding:13px 15px;background:var(--g3)}
+.c9 .opt input:focus-visible+.in{outline:3px solid var(--gold);outline-offset:2px}
+.c9 .opt b{display:block;color:var(--cream);font-family:"Space Grotesk",Arial,sans-serif;font-size:17px}
+.c9 .opt .tag{display:inline-block;background:var(--gold);color:var(--g);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin:0 0 6px}
+.c9 .opt ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.c9 .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.c9 .tiers .in{padding:12px 12px;text-align:center}.c9 .tiers input:checked+.in{padding:11px 11px}
+.c9 .tiers b{font-size:15px}.c9 .tiers small{display:block;font-size:12.5px;color:var(--mut)}
+/* confirm */
+.c9 .sum{font-size:16px;color:var(--cream);margin:0}
+.c9 .rows{margin:14px 0 0;padding:0;list-style:none}.c9 .rows li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--gl);padding:10px 0;font-size:15px}
+.c9 .rows li span:first-child{color:var(--mut)}.c9 .rows li span:last-child{color:var(--cream);font-weight:600;text-align:right}
+.c9 .lnk{background:none;border:0;padding:8px 0;font:inherit;cursor:pointer;min-height:44px}
+/* sticky bar */
+.c9 .dock{position:fixed;left:0;right:0;bottom:0;background:rgba(19,32,28,.97);border-top:1px solid var(--gl);backdrop-filter:blur(6px);z-index:20}
+.c9 .dock .wrap{display:flex;align-items:center;gap:12px;min-height:76px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.c9 .price{flex:1;min-width:0;line-height:1.25;color:var(--mut)}.c9 .price b{font-family:"Space Grotesk",Arial,sans-serif;font-size:22px;color:var(--cream)}
+.c9 .price s{margin-right:6px}.c9 .price small{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c9 .btn{min-height:52px;padding:0 24px;border:0;border-radius:99px;background:var(--gold);color:var(--g);font:inherit;font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.c9 .btn:hover{background:var(--gold-l)}
+.c9 .btn[disabled]{opacity:.5;cursor:wait}.c9 .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--gl)}.c9 .btn.ghost:hover{border-color:var(--gold)}
+.c9 .err{color:var(--err);font-size:14px;margin:8px 0 0}
+.c9 .row{display:flex;gap:8px;align-items:stretch}.c9 .row input{flex:1}
+.c9 [hidden]{display:none!important}
+.c9 .pwrap{position:relative}.c9 .pwrap input{padding-right:76px}
+.c9 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border:0;border-radius:99px;background:transparent;color:var(--gold-l);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.c9 .or{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:13.5px;color:var(--mut)}.c9 .or::before,.c9 .or::after{content:"";flex:1;height:1px;background:var(--gl)}
+.c9 h2[tabindex]:focus{outline:none}
+.c9 .pay{font-size:12.5px;text-align:center;margin:10px 0 0;color:var(--mut)}
+@media (max-width:560px){.c9 .tiers{grid-template-columns:1fr 1fr}.c9 .three{grid-template-columns:1fr 1fr}.c9 .card{padding:18px 16px}.c9 .btn{padding:0 18px}}
+</style>
+</head>
+<body>
+<div class="c9">
+<header class="bar"><div class="wrap"><a class="logo" href="/">CODE<b>9</b> FITNESS</a><a class="lnk" href="code9-pricing.html" style="text-decoration:none;color:var(--gold-l)">Plans &amp; prices</a></div></header>
+<main class="wrap" id="main">
+  <div class="eyebrow">Get started</div>
+  <h1 id="h">Let’s build your plan.</h1>
+  <p class="lede" id="ld">Four short steps. Your answers are saved as you go.</p>
+  <ol class="prog" aria-label="Progress"><li data-s="1">1 · You</li><li data-s="2">2 · About you</li><li data-s="3">3 · Your plan</li><li data-s="4">4 · Confirm &amp; pay</li></ol>
+
+  <!-- 1 · YOU -->
+  <section data-step="1" hidden>
+    <div class="card" id="acct">
+      <h2>Your account</h2><p class="sub" id="acctSub">Log in, or create your account in a minute.</p>
+      <form id="loginBox" autocomplete="on" onsubmit="return false">
+        <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email" placeholder="you@email.com"></div>
+        <div id="pwLogin">
+          <div class="f"><label for="pw">Password</label><div class="pwrap"><input id="pw" type="password" autocomplete="current-password"><button class="eye" type="button" data-eye="pw" aria-label="Show password">Show</button></div></div>
+          <button class="btn" type="submit" id="pwGo" style="width:100%">Log in</button>
+          <p class="or"><span>New to Code9, or forgot your password?</span></p>
+          <button class="btn ghost" type="button" id="sendCode" style="width:100%">Email me a 6-digit code</button>
+        </div>
+        <div class="f" id="codeF" hidden><label for="cd">6-digit code</label><div class="row"><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="btn" type="button" id="verify">Confirm</button></div><small>Sent to <b id="sentTo"></b>. Not there? Check spam, or <button class="lnk" type="button" id="resend">send a new code</button>.</small></div>
+      </form>
+      <p class="note" id="who" hidden></p>
+      <p class="err" id="e1" role="alert"></p>
+    </div>
+    <div class="card" id="nameCard" hidden>
+      <div class="f"><label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="60" placeholder="First and last name"><small>We use it to greet you and print it on your PDF.</small></div>
+      <div class="f" id="newPwF" hidden><label for="npw" id="npwL">Create a password</label><div class="pwrap"><input id="npw" type="password" autocomplete="new-password" minlength="10" aria-describedby="npwH"><button class="eye" type="button" data-eye="npw" aria-label="Show password">Show</button></div>
+        <small id="npwH">At least 10 characters. A short sentence is easy to remember and hard to guess. Next time you log in with your email and this password.</small></div>
+      <label class="ck"><input type="checkbox" id="age16"> <span>I’m 16 or older.</span></label>
+    </div>
+  </section>
+
+  <!-- 2 · ABOUT YOU -->
+  <section data-step="2" hidden>
+    <div class="card">
+      <h2>Your health data</h2><p class="sub">To build your plan we use your age, height, weight, sex and training answers, plus any medical or menopause answer you give. That is health data, so we ask first.</p>
+      <label class="ck"><input type="checkbox" id="kHealth"> <span>I agree that Code9 uses these answers to personalise my plan. I can withdraw this any time in my account. <a href="code9-privacy.html" target="_blank">Privacy</a></span></label>
+      <label class="ck" id="kDataRow" hidden><input type="checkbox" id="kData"> <span>Code9 may store my training logs, effort and notes to coach me (Subscription and Premium). I can withdraw this any time.</span></label>
+      <p class="note" id="freeSkip" hidden>On Free you can skip this: the AI answers questions, but builds no plan. <button class="lnk" type="button" id="skip2">Skip for now →</button></p>
+    </div>
+    <fieldset class="card" id="intakeCard" disabled>
+      <legend class="eyebrow" style="padding:0 6px">About you</legend>
+      <div class="three f">
+        <div><label for="ag">Age</label><input id="ag" type="number" inputmode="numeric" min="16" max="100"></div>
+        <div><label for="ht">Height</label><div class="unit"><input id="ht" type="number" inputmode="numeric" min="120" max="230"><span>cm</span></div></div>
+        <div><label for="wt">Weight</label><div class="unit"><input id="wt" type="number" inputmode="decimal" step="0.1" min="30" max="300"><span>kg</span></div></div>
+      </div>
+      <div class="f"><span class="lbl" id="sexL">Sex for the calorie formula</span><div class="chips" role="radiogroup" aria-labelledby="sexL">
+        <label class="chip"><input type="radio" name="sex" value="female"><span>Female</span></label><label class="chip"><input type="radio" name="sex" value="male"><span>Male</span></label></div>
+        <small>Used only to calculate your calories (BMR). Nothing else.</small></div>
+      <div class="f" id="menoF" hidden><span class="lbl" id="menoL">Are you in perimenopause or menopause?</span><div class="chips" role="radiogroup" aria-labelledby="menoL">
+        <label class="chip"><input type="radio" name="meno" value="yes"><span>Yes</span></label><label class="chip"><input type="radio" name="meno" value="no"><span>No</span></label><label class="chip"><input type="radio" name="meno" value="unsaid"><span>Prefer not to say</span></label></div>
+        <small>It helps us suggest the right plan (we have programs built for it). You can change or add this any time in your account.</small></div>
+      <div class="f"><span class="lbl" id="goalL">Your main goal</span><div class="chips" role="radiogroup" aria-labelledby="goalL">
+        <label class="chip"><input type="radio" name="goal" value="fat"><span>Lose fat</span></label><label class="chip"><input type="radio" name="goal" value="muscle"><span>Build muscle</span></label>
+        <label class="chip"><input type="radio" name="goal" value="shape"><span>Shape &amp; tone</span></label><label class="chip"><input type="radio" name="goal" value="hybrid"><span>Hybrid fitness</span></label>
+        <label class="chip"><input type="radio" name="goal" value="sport"><span>Sport &amp; power</span></label><label class="chip"><input type="radio" name="goal" value="race"><span>Race prep</span></label></div></div>
+      <div class="f"><span class="lbl" id="expL">Training experience</span><div class="chips" role="radiogroup" aria-labelledby="expL">
+        <label class="chip"><input type="radio" name="exp" value="1"><span>New to training</span></label><label class="chip"><input type="radio" name="exp" value="2"><span>Some experience</span></label>
+        <label class="chip"><input type="radio" name="exp" value="3"><span>Train regularly</span></label><label class="chip"><input type="radio" name="exp" value="4"><span>Advanced</span></label></div></div>
+      <div class="f"><span class="lbl" id="daysL">Days a week you can train</span><div class="chips" role="radiogroup" aria-labelledby="daysL">
+        <label class="chip"><input type="radio" name="days" value="2"><span>2</span></label><label class="chip"><input type="radio" name="days" value="3"><span>3</span></label><label class="chip"><input type="radio" name="days" value="4"><span>4</span></label><label class="chip"><input type="radio" name="days" value="5"><span>5</span></label><label class="chip"><input type="radio" name="days" value="6"><span>6</span></label></div></div>
+      <div class="f"><span class="lbl" id="placeL">Where you train</span><div class="chips" role="radiogroup" aria-labelledby="placeL">
+        <label class="chip"><input type="radio" name="place" value="gym"><span>Gym</span></label><label class="chip"><input type="radio" name="place" value="home"><span>Home</span></label><label class="chip"><input type="radio" name="place" value="both"><span>Both</span></label></div></div>
+      <div class="f"><span class="lbl" id="medL">Any significant medical history that affects training?</span>
+        <small style="margin:0 0 8px">Surgery, joint replacement or a major injury (torn ACL, herniated disc…). Everyday soreness or minor aches don’t count.</small>
+        <div class="chips" role="radiogroup" aria-labelledby="medL"><label class="chip"><input type="radio" name="medical" value="no"><span>No</span></label><label class="chip"><input type="radio" name="medical" value="yes"><span>Yes</span></label></div>
+        <div id="medD" hidden style="margin-top:10px"><label for="mdt" class="lbl" style="font-weight:500;font-size:14px">What happened, and when? (optional)</label><textarea id="mdt" maxlength="500" placeholder="E.g. ACL reconstruction left knee, 2023"></textarea>
+        <p class="note">Thanks for telling us. Your coach (a person) reviews your plan before it starts.</p></div></div>
+    </fieldset>
+    <p class="err" id="e2" role="alert"></p>
+  </section>
+
+  <!-- 3 · YOUR PLAN -->
+  <section data-step="3" hidden>
+    <div class="card"><h2>How you want to train</h2><p class="sub">You can change this any time.</p>
+      <div class="tiers" role="radiogroup" aria-label="Plan">
+        <label class="opt"><input type="radio" name="tier" value="free"><span class="in"><b>Free</b><small>Ask the AI</small></span></label>
+        <label class="opt"><input type="radio" name="tier" value="one-time"><span class="in"><b>One-Time</b><small>Self-guided + PDF</small></span></label>
+        <label class="opt"><input type="radio" name="tier" value="subscription"><span class="in"><b>Subscription</b><small>AI coaches</small></span></label>
+        <label class="opt"><input type="radio" name="tier" value="premium"><span class="in"><b>Premium</b><small>+ Michael</small></span></label>
+      </div>
+      <p class="note" id="tierNote"></p>
+    </div>
+    <div class="card" id="progCard"><h2>Your program</h2><p class="sub" id="progSub">Matched to your answers. Pick another if you like.</p>
+      <div class="opts" id="progs"></div>
+      <div class="f" style="margin-top:12px"><label for="allp" style="font-weight:500;font-size:14px">Or choose any program</label><select id="allp"><option value="">— all programs —</option></select></div>
+    </div>
+    <div class="card" id="coachCard" hidden><h2>Your coaches</h2><p class="sub">Pick how many, then who. We’ve pre-selected the best fit for your answers.</p>
+      <div class="chips f" role="radiogroup" aria-label="Number of coaches">
+        <label class="chip"><input type="radio" name="nc" value="1"><span>1 coach · €21</span></label><label class="chip"><input type="radio" name="nc" value="2"><span>2 · €34</span></label><label class="chip"><input type="radio" name="nc" value="3"><span>3 · €55</span></label></div>
+      <div class="opts" id="coaches"></div><p class="err" id="eC" role="alert"></p>
+    </div>
+    <div class="card" id="premCard" hidden><h2>Premium</h2><p class="sub" style="margin:0">Every Code9 coach works as one team, Michael reviews your plan at every phase, and he adds focus sessions when your training needs them.</p></div>
+    <p class="err" id="e3" role="alert"></p>
+  </section>
+
+  <!-- 4 · CONFIRM & PAY -->
+  <section data-step="4" hidden>
+    <div class="card"><h2>Is this right?</h2><p class="sub">We build your plan from this. Something off? Fix it now.</p>
+      <p class="sum" id="sum"></p>
+      <ul class="rows" id="rows"></ul>
+      <button class="lnk" type="button" data-go="2">Edit my answers</button> · <button class="lnk" type="button" data-go="3">Change plan</button>
+    </div>
+    <div class="card" id="legal">
+      <label class="ck"><input type="checkbox" id="kT"> <span>I agree to the <a href="code9-terms.html" target="_blank">terms</a> and the <a href="code9-privacy.html" target="_blank">privacy policy</a>.</span></label>
+      <label class="ck" id="kWRow"><input type="checkbox" id="kW"> <span>Start my program right away. I understand that I then give up my 14-day right of withdrawal for this digital content.</span></label>
+      <label class="ck" id="kDocRow" hidden><input type="checkbox" id="kDoc"> <span>I’ve checked with my doctor or physio that I can start this program, and I’ll stop and get help if something hurts.</span></label>
+      <p class="note" id="docNote" hidden style="border-color:var(--gold-d)">Because of your medical history we recommend <b>Premium</b>: a real coach reviews your plan before it reaches you.</p>
+      <p class="err" id="e4" role="alert"></p>
+    </div>
+    <p class="pay" id="payNote">Secure payment by Mollie: iDEAL, card, Apple Pay, Bancontact and more.</p>
+    <p class="pay"><a class="lnk" id="studentLink" href="#">Student? Get the student price →</a></p>
+  </section>
+</main>
+
+<div class="dock"><div class="wrap">
+  <button class="btn ghost" type="button" id="prev" hidden>Back</button>
+  <div class="price" id="price" aria-live="polite"></div>
+  <button class="btn" type="button" id="next">Continue</button>
+</div></div>
+</div>
+
+<script src="code9-catalogue.js"></script>
+<script src="code9-match.js"></script>
+<script>
+(function(){
+  var API = (window.C9_CONFIG && window.C9_CONFIG.apiBase) || '/api/c9';
+  var $ = function(i){ return document.getElementById(i); }, $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
+  var eur = function(c){ return '€' + (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)); };
+  var cat = window.C9_CATALOGUE || {}, M = window.C9Match;
+  var REV = {'fat-to-fit': 'fat-to-fit-base', 'fat-to-fit-advanced': 'fat-to-fit-advanced-metcon'};
+  var idOf = function(f){ var x = String(f).replace(/^code9-|\.html$/g, ''); return REV[x] || x; };
+  function api(path, body){ return fetch(API + path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.__ok = r.ok; j.__s = r.status; return j; }); })
+    .catch(function(){ return { __ok: false, error: 'No connection. Please try again.' }; }); }
+  function rd(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
+  function wr(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+  // ---------- state (saved as you go) ----------
+  var q = new URLSearchParams(location.search);
+  var T = { free: 'free', 'one-time': 'one-time', onetime: 'one-time', subscription: 'subscription', premium: 'premium' };
+  var S = rd('c9-onboard') || {};
+  if (q.get('tier')) S.tier = T[q.get('tier').toLowerCase()] || S.tier;
+  if (q.get('program') && cat[q.get('program')]) S.program = q.get('program');
+  if (q.get('coaches')) S.nc = Math.min(3, Math.max(1, +q.get('coaches') || 1));
+  S.tier = S.tier || 'one-time'; S.nc = S.nc || 1; S.step = 1; S.coachIds = S.coachIds || [];
+  var I = S.intake || {}, ME = null, SRV = null, LINE = null, starterOnly = false;
+  var quiz = rd('c9-finder');                      // answers from Find Your Program, used to pre-fill
+  if (quiz && !S.intake) { I = { goal: quiz.goal, exp: +quiz.exp || undefined, days: +quiz.days || undefined, place: quiz.place, meno: quiz.meno }; }
+  function save(){ S.intake = I; wr('c9-onboard', S); }
+  var coached = function(){ return S.tier === 'subscription' || S.tier === 'premium'; };
+
+  // ---------- navigation ----------
+  function go(n){
+    S.step = n; save();
+    $$('section[data-step]').forEach(function(s){ s.hidden = +s.dataset.step !== n; });
+    $$('.prog li').forEach(function(li){ var k = +li.dataset.s; li.className = k === n ? 'on' : k < n ? 'done' : ''; if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    $('prev').hidden = n === 1;
+    var H = ['', 'Let’s build your plan.', 'About you.', 'Your plan.', 'Almost there.'];
+    $('h').textContent = H[n]; $('ld').hidden = n !== 1;
+    if (n === 2) drawIntake(); if (n === 3) drawPlan(); if (n === 4) drawConfirm();
+    nextLabel(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    var first = document.querySelector('section[data-step="' + n + '"] h2'); if (first) { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
+  }
+  function nextLabel(){
+    var b = $('next');
+    if (S.step < 4) { b.textContent = 'Continue'; return; }
+    b.textContent = S.tier === 'free' ? 'Start free' : LINE ? (LINE.billing === 'monthly' ? 'Pay ' + eur(LINE.cents) + ' · start' : 'Pay ' + eur(LINE.cents)) : 'Pay';
+  }
+  $('prev').onclick = function(){ go(Math.max(1, S.step - 1)); };
+  $$('[data-go]').forEach(function(b){ b.onclick = function(){ go(+b.dataset.go); }; });
+  $('next').onclick = function(){ [null, step1, step2, step3, pay][S.step](); };
+  function busy(on){ $('next').disabled = !!on; }
+  function err(id, msg){ $(id).textContent = msg || ''; }
+
+  // ---------- price (always visible, priced by the server) ----------
+  function price(){
+    var prog = S.program && cat[S.program] ? S.program : '';
+    var tier = S.tier === 'one-time' && !prog ? null : S.tier;
+    if (!tier) { $('price').innerHTML = '<small>Pick a program to see the price</small>'; LINE = null; nextLabel(); return; }
+    var url = '/cart?tier=' + tier + (prog ? '&program=' + encodeURIComponent(prog) : '') + (tier === 'subscription' ? '&coaches=' + S.nc : '');
+    api(url).then(function(j){
+      if (!j.__ok || !j.line) { $('price').innerHTML = '<small>' + esc(j.error || 'Price not available') + '</small>'; LINE = null; nextLabel(); return; }
+      LINE = j.line; var L = LINE;
+      var per = L.billing === 'monthly' ? ' / month' : L.billing === 'free' ? '' : ' once';
+      var tag = L.stage === 'founding' ? 'OG 33 price · ' : '';
+      $('price').innerHTML = (L.listCents ? '<s>' + eur(L.listCents) + '</s>' : '') + '<b>' + (L.cents ? eur(L.cents) : '€0') + '</b><small>' + esc(per) + '</small><small>' + esc(tag + (prog && cat[prog] ? cat[prog].name : L.title.replace(/^Code9 /, ''))) + '</small>';
+      nextLabel();
+    });
+  }
+
+  // ---------- 1 · account ----------
+  function drawAccount(){
+    var logged = ME && ME.loggedIn;
+    $('loginBox').hidden = !!logged; $('who').hidden = !logged; $('nameCard').hidden = !logged; $('acctSub').hidden = !!logged;
+    $('newPwF').hidden = !logged || !!(SRV && SRV.hasPassword);
+    if (logged) { $('who').innerHTML = 'Logged in as <b>' + esc(ME.email) + '</b>. <a class="lnk" href="code9-account.html">Not you?</a>'; if (!$('nm').value) $('nm').value = (SRV && SRV.name) || S.name || ''; $('age16').checked = !!S.age16; }
+  }
+  $$('[data-eye]').forEach(function(b){ b.onclick = function(){ var i = $(b.dataset.eye), show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); }; });
+  $('loginBox').onsubmit = function(){ if (!$('pwLogin').hidden) $('pwGo').onclick(); return false; };
+  $('pwGo').onclick = function(){
+    var e = $('em').value.trim(), w = $('pw').value; err('e1');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { err('e1', 'Please enter a valid email address.'); $('em').focus(); return; }
+    if (!w) { err('e1', 'Enter your password, or email yourself a code.'); $('pw').focus(); return; }
+    $('pwGo').disabled = true;
+    api('/login/password', { email: e, password: w }).then(function(j){ $('pwGo').disabled = false;
+      if (!j.__ok) { err('e1', j.error || 'Could not log in.'); return; }
+      $('pw').value = ''; boot(function(){ if (SRV && SRV.name && SRV.hasPassword) { $('age16').checked = true; S.age16 = true; } $('nm').focus(); }); });
+  };
+  $('sendCode').onclick = function(){
+    var e = $('em').value.trim(); err('e1');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { err('e1', 'Please enter a valid email address.'); $('em').focus(); return; }
+    $('sendCode').disabled = true;
+    api('/login/start', { email: e }).then(function(j){ $('sendCode').disabled = false;
+      if (!j.__ok) { err('e1', j.error || 'Could not send the code.'); return; }
+      $('pwLogin').hidden = true; $('codeF').hidden = false; $('sentTo').textContent = e; $('cd').focus(); if (j.devCode) $('cd').value = j.devCode; });
+  };
+  $('resend').onclick = $('sendCode').onclick;
+  $('em').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); $('sendCode').onclick(); } });
+  $('cd').addEventListener('input', function(){ if (/^\d{6}$/.test(this.value)) $('verify').onclick(); });
+  $('verify').onclick = function(){
+    var c = $('cd').value.trim(); err('e1');
+    if (!/^\d{6}$/.test(c)) { err('e1', 'The code has 6 digits.'); return; }
+    $('verify').disabled = true;
+    api('/login/verify', { code: c }).then(function(j){ $('verify').disabled = false;
+      if (!j.__ok) { err('e1', j.error || 'That code didn’t work.'); return; }
+      boot(function(){ $('nm').focus(); }); });
+  };
+  function step1(){
+    err('e1');
+    if (!(ME && ME.loggedIn)) { err('e1', 'Log in with your email first.'); $('em').focus(); return; }
+    var n = $('nm').value.trim();
+    if (n.length < 2) { err('e1', 'Please add your name.'); $('nm').focus(); return; }
+    if (!$('age16').checked) { err('e1', 'Code9 is for ages 16 and up.'); $('age16').focus(); return; }
+    var needPw = !(SRV && SRV.hasPassword), np = $('npw').value;
+    if (needPw && np.length < 10) { err('e1', 'Create a password of at least 10 characters.'); $('npw').focus(); return; }
+    S.name = n; S.age16 = true; busy(true);
+    (needPw ? api('/password', { password: np }) : Promise.resolve({ __ok: true })).then(function(pj){
+      if (!pj.__ok) { busy(false); err('e1', pj.error || 'Could not save your password.'); $('npw').focus(); return; }
+      if (needPw) { $('npw').value = ''; if (SRV) SRV.hasPassword = true; }
+      api('/intake', { name: n }).then(function(j){ busy(false); if (!j.__ok) { err('e1', j.error || 'Could not save.'); return; } go(2); }); });
+  }
+
+  // ---------- 2 · consent + intake ----------
+  function radio(name, v){ $$('input[name="' + name + '"]').forEach(function(r){ r.checked = String(r.value) === String(v); }); }
+  function val(name){ var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function drawIntake(){
+    var K = (SRV && SRV.consent) || {};
+    $('kHealth').checked = !!(K.health && K.health.given) || !!S.kHealth;
+    $('kData').checked = !!(K.coaching && K.coaching.given) || !!S.kData;
+    $('kDataRow').hidden = !coached(); $('freeSkip').hidden = S.tier !== 'free';
+    var src = (SRV && SRV.intake) || I;
+    if (src.age) $('ag').value = src.age; if (src.heightCm) $('ht').value = src.heightCm; if (src.weightKg) $('wt').value = src.weightKg;
+    ['sex', 'goal', 'exp', 'days', 'place', 'meno'].forEach(function(k){ if (src[k] != null) radio(k, src[k]); });
+    if (src.medical != null) radio('medical', src.medical === true || src.medical === 'yes' ? 'yes' : 'no');
+    if (src.medicalDetail) $('mdt').value = src.medicalDetail;
+    gate(); menoShow();
+  }
+  function gate(){ $('intakeCard').disabled = !$('kHealth').checked; $('intakeCard').style.opacity = $('kHealth').checked ? 1 : .55; }
+  function menoShow(){ var show = val('sex') === 'female' && +$('ag').value >= 40; $('menoF').hidden = !show; }
+  $('kHealth').onchange = function(){ S.kHealth = this.checked; gate(); save(); };
+  $('kData').onchange = function(){ S.kData = this.checked; save(); };
+  $('ag').addEventListener('input', menoShow);
+  $$('input[name="sex"]').forEach(function(r){ r.onchange = menoShow; });
+  $$('input[name="medical"]').forEach(function(r){ r.onchange = function(){ $('medD').hidden = val('medical') !== 'yes'; }; });
+  $('skip2').onclick = function(){ go(3); };
+  function step2(){
+    err('e2');
+    if (!$('kHealth').checked) { if (S.tier === 'free') { go(3); return; } err('e2', 'Please give consent for your health data, or choose Free to skip.'); $('kHealth').focus(); return; }
+    if (coached() && !$('kData').checked) { err('e2', 'Coaching needs your training logs: please tick the second box.'); $('kData').focus(); return; }
+    var menoAsked = val('sex') === 'female' && +$('ag').value >= 40;
+    I = { age: +$('ag').value, heightCm: +$('ht').value, weightKg: +String($('wt').value).replace(',', '.'), sex: val('sex'), goal: val('goal'), exp: +val('exp'), days: +val('days'), place: val('place'),
+      meno: menoAsked ? (val('meno') || 'unsaid') : null, medical: val('medical') === 'yes' ? true : val('medical') === 'no' ? false : null, medicalDetail: $('mdt').value };
+    save(); busy(true);
+    api('/intake', { consent: { health: true, coaching: coached() ? true : undefined }, intake: I }).then(function(j){ busy(false);
+      if (!j.__ok) { err('e2', j.error || 'Could not save.'); var f = { age: 'ag', heightCm: 'ht', weightKg: 'wt' }[j.field]; if (f) $(f).focus(); return; }
+      SRV = Object.assign(SRV || {}, j); go(3); });
+  }
+
+  // ---------- 3 · plan: tier, program, coaches ----------
+  function answers(){
+    var i = (SRV && SRV.intake) || I, a = +i.age || 30;
+    return { goal: i.goal || 'fat', exp: String(i.exp || 2), days: String(i.days || 3), place: i.place === 'both' ? '' : (i.place || ''),
+      age: a < 25 ? 'u25' : a < 40 ? '25' : a < 55 ? '40' : '55', meno: i.meno === 'yes' ? 'yes' : 'no' };
+  }
+  function drawPlan(){
+    radio('tier', S.tier);
+    var N = { free: 'Ask the AI about training and nutrition. No plan or workouts. Upgrade any time.', 'one-time': 'Your program online + a PDF to keep. You train it on your own: no coach check-ins.',
+      subscription: 'We track with you: your coaches adapt the plan as you log. Monthly, cancel any time.', premium: 'Everything in Subscription, plus Michael reviewing your plan at every phase. One payment for 9 weeks.' };
+    $('tierNote').textContent = N[S.tier];
+    var all = M ? M.match(answers()) : [];
+    var ok = all.filter(function(r){ var id = idOf(r.p.f); return cat[id] && !(coached() && cat[id].weeks === 4); });
+    var top = ok.slice(0, 3);
+    if (S.program && cat[S.program] && !top.some(function(r){ return idOf(r.p.f) === S.program; })) {
+      var mine = ok.filter(function(r){ return idOf(r.p.f) === S.program; })[0]; if (mine) top.unshift(mine);
+    }
+    if (!S.program || (coached() && cat[S.program] && cat[S.program].weeks === 4)) S.program = top[0] ? idOf(top[0].p.f) : '';
+    $('progCard').hidden = S.tier === 'free';
+    $('progs').innerHTML = top.map(function(r, i){ var id = idOf(r.p.f);
+      return '<label class="opt"><input type="radio" name="prog" value="' + id + '"' + (id === S.program ? ' checked' : '') + '><span class="in">' + (i === 0 && id === idOf(top[0].p.f) && r === top[0] ? '<span class="tag">Best match</span>' : '') +
+        '<b>' + esc(cat[id].name) + '</b><ul>' + r.why.slice(0, 3).map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul></span></label>'; }).join('');
+    var sel = $('allp'); if (sel.options.length < 2) Object.keys(cat).forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = cat[k].name + (cat[k].weeks === 4 ? ' (4 weeks)' : ''); sel.appendChild(o); });
+    sel.value = top.some(function(r){ return idOf(r.p.f) === S.program; }) ? '' : (S.program || '');
+    $$('input[name="prog"]').forEach(function(r){ r.onchange = function(){ S.program = r.value; sel.value = ''; save(); price(); }; });
+    $('coachCard').hidden = S.tier !== 'subscription'; $('premCard').hidden = S.tier !== 'premium';
+    if (S.tier === 'subscription') drawCoaches();
+    save(); price();
+  }
+  $('allp').onchange = function(){ if (!this.value) return; if (coached() && cat[this.value].weeks === 4) { err('e3', 'The 4-week Starters are One-Time programs (€34).'); this.value = ''; return; } err('e3'); S.program = this.value; $$('input[name="prog"]').forEach(function(r){ r.checked = false; }); save(); price(); };
+  $$('input[name="tier"]').forEach(function(r){ r.onchange = function(){ S.tier = r.value; err('e3'); drawPlan(); }; });
+  function drawCoaches(){
+    radio('nc', S.nc);
+    var L = (SRV && SRV.coachList) || {}, R = (SRV && SRV.route) || null;
+    if (!S.coachIds.length && R) S.coachIds = [R.primary, R.second].slice(0, S.nc);
+    S.coachIds = S.coachIds.slice(0, S.nc);
+    $('coaches').innerHTML = Object.keys(L).filter(function(k){ return k !== 'recovery' || S.coachIds.indexOf(k) >= 0; }).map(function(k){ var on = S.coachIds.indexOf(k) >= 0, rec = R && (R.primary === k ? 'Recommended' : R.second === k ? 'Good second' : '');
+      return '<label class="opt"><input type="checkbox" name="coach" value="' + k + '"' + (on ? ' checked' : '') + '><span class="in">' + (rec ? '<span class="tag">' + rec + '</span>' : '') + '<b>' + esc(L[k]) + '</b></span></label>'; }).join('');
+    $$('input[name="coach"]').forEach(function(c){ c.onchange = function(){
+      var picked = $$('input[name="coach"]:checked').map(function(x){ return x.value; });
+      if (picked.length > S.nc) { c.checked = false; err('eC', 'You picked ' + S.nc + ' coach' + (S.nc > 1 ? 'es' : '') + '. Add another one above, or untick one.'); return; }
+      err('eC'); S.coachIds = picked; save(); }; });
+  }
+  $$('input[name="nc"]').forEach(function(r){ r.onchange = function(){ S.nc = +r.value; drawCoaches(); save(); price(); }; });
+  function step3(){
+    err('e3'); err('eC');
+    if (S.tier !== 'free' && !S.program) { err('e3', 'Pick a program.'); return; }
+    if (S.tier === 'subscription' && S.coachIds.length !== S.nc) { err('eC', 'Pick ' + S.nc + ' coach' + (S.nc > 1 ? 'es' : '') + '.'); $('coaches').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (coached() && !(SRV && SRV.consent && SRV.consent.coaching && SRV.consent.coaching.given) && !S.kData) { err('e3', 'Coaching needs your consent for training logs: go back one step and tick it.'); return; }
+    if (coached() && !(SRV && SRV.intake)) { err('e3', 'Coaching needs your answers: go back one step.'); return; }
+    if (S.tier === 'subscription') { busy(true); api('/intake', { coaches: S.coachIds, maxCoaches: S.nc, consent: { coaching: true } }).then(function(j){ busy(false); if (!j.__ok) { err('eC', j.error || 'Could not save.'); return; } SRV = Object.assign(SRV || {}, j); go(4); }); return; }
+    go(4);
+  }
+
+  // ---------- 4 · confirm-back + pay ----------
+  function drawConfirm(){
+    var i = SRV && SRV.intake, L = (SRV && SRV.coachList) || {};
+    $('sum').textContent = SRV && SRV.summary ? 'Based on: ' + SRV.summary + '.' : 'You skipped your answers. That’s fine on Free.';
+    var rows = [['Plan', { free: 'Free', 'one-time': 'One-Time · self-guided', subscription: 'Subscription · ' + S.nc + ' coach' + (S.nc > 1 ? 'es' : ''), premium: 'Premium · with Michael' }[S.tier]]];
+    if (S.tier !== 'free' && S.program) rows.push(['Program', cat[S.program].name]);
+    if (S.tier === 'subscription') rows.push(['Coaches', S.coachIds.map(function(k){ return L[k] || k; }).join(', ')]);
+    if (S.tier === 'premium') rows.push(['Coaches', 'All Code9 coaches + Michael']);
+    if (i && i.meno === 'unsaid') rows.push(['Menopause', 'Not said · change any time in your account']);
+    $('rows').innerHTML = rows.map(function(r){ return '<li><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></li>'; }).join('');
+    var paid = S.tier !== 'free', med = !!(i && i.medical), self = S.tier === 'one-time';
+    $('legal').hidden = !paid; $('payNote').hidden = !paid; $('studentLink').parentNode.hidden = !paid || S.tier === 'premium';
+    $('kWRow').hidden = !paid; $('kDocRow').hidden = !(med && self); $('docNote').hidden = !(med && self);
+    $('studentLink').href = 'code9-cart.html?tier=' + S.tier + (S.program ? '&program=' + encodeURIComponent(S.program) : '') + (S.tier === 'subscription' ? '&coaches=' + S.nc : '') + '&code=C9STUDY';
+    price();
+  }
+  function pay(){
+    err('e4'); var paid = S.tier !== 'free';
+    if (paid && !$('kT').checked) { err('e4', 'Please accept the terms.'); $('kT').focus(); return; }
+    if (paid && !$('kW').checked) { err('e4', 'Please tick the box to start right away.'); $('kW').focus(); return; }
+    if (!$('kDocRow').hidden && !$('kDoc').checked) { err('e4', 'Please confirm you’ve checked with your doctor or physio.'); $('kDoc').focus(); return; }
+    busy(true); $('next').textContent = 'One moment…';
+    api('/checkout', { tier: S.tier, program: S.program || null, coaches: S.nc, coachIds: S.tier === 'subscription' ? S.coachIds : undefined,
+      consent: { terms: $('kT').checked, waiver: $('kW').checked, doctor: $('kDoc').checked } }).then(function(j){
+      if (j.checkoutUrl) { location.href = j.checkoutUrl; return; }
+      if (j.redirect) { location.href = j.redirect; return; }
+      busy(false); nextLabel(); err('e4', j.error || 'We couldn’t start the payment. Please try again.'); });
+  }
+
+  // ---------- start ----------
+  function boot(then){
+    api('/intake').then(function(j){
+      ME = { loggedIn: !!j.loggedIn, email: j.email }; SRV = j.loggedIn ? j : null;
+      if (SRV && SRV.intake) I = SRV.intake;
+      drawAccount(); if (then) then();
+    });
+  }
+  boot(function(){ go(q.has('edit') && ME.loggedIn && SRV && SRV.name ? 2 : 1); });
+  price();
+})();
+</script>
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
+</body>
+</html>

@@ -44,6 +44,9 @@ export const CATALOGUE: C9Program[] = [
   // Life fit
   { id: "essentials", name: "Code9 Essentials", series: "Life fit", weeks: 9 },
   { id: "strong-40", name: "Strong 40+", series: "Life fit", weeks: 9 },
+  { id: "menopause-strong-2", name: "Strong Through Menopause · 2 days", series: "Life fit", weeks: 9 },
+  { id: "menopause-strong-3", name: "Strong Through Menopause · 3 days", series: "Life fit", weeks: 9 },
+  { id: "menopause-strong-4", name: "Strong Through Menopause · 4 days", series: "Life fit", weeks: 9 },
 ];
 
 export const findProgram = (id: string | null | undefined) =>

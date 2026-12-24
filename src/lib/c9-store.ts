@@ -27,9 +27,10 @@ function memCmd(c: Cmd): any {
     case 'HSET': { const m = h(); for (let i = 0; i < a.length; i += 2) m.set(a[i], a[i + 1]); return 1; }
     case 'HGET': return (M.get(k) instanceof Map ? (M.get(k) as Map<string, string>).get(a[0]) : null) ?? null;
     case 'HGETALL': { const m = M.get(k); return m instanceof Map ? [...m.entries()].flat() : []; }
-    case 'HDEL': { const m = M.get(k); return m instanceof Map && m.delete(a[0]) ? 1 : 0; }
+    case 'HDEL': { const m = M.get(k); let n = 0; if (m instanceof Map) a.forEach((f) => { if (m.delete(f)) n++; }); return n; }
     case 'HLEN': { const m = M.get(k); return m instanceof Map ? m.size : 0; }
     case 'SADD': { const st = s(); a.forEach((x) => st.add(x)); return 1; }
+    case 'SREM': { const st = M.get(k); let n = 0; if (st instanceof Set) a.forEach((x) => { if (st.delete(x)) n++; }); return n; }
     case 'SMEMBERS': { const st = M.get(k); return st instanceof Set ? [...st] : []; }
     default: throw new Error('mem: unsupported ' + O);
   }

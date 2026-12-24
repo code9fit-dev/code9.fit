@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
       { source: "/checkout", destination: "/code9-pricing.html", permanent: false },
       { source: "/cart", destination: "/code9-cart.html", permanent: false },
       { source: "/login", destination: "/code9-login.html", permanent: false },
+      { source: "/onboarding", destination: "/code9-onboarding.html", permanent: false },
+      { source: "/onboarding/preferences", destination: "/code9-onboarding.html", permanent: false },
+      { source: "/dashboard", destination: "/code9-dashboard.html", permanent: false },
+      { source: "/coach/chat/:clientId", destination: "/code9-dashboard.html", permanent: false },
     ];
   },
   outputFileTracingIncludes: {

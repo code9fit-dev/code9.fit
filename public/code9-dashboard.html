@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your dashboard · Code9 Fitness</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#13201C;--g2:#1E2E29;--g3:#22332E;--gl:#2B3B36;--cream:#F5F1EA;--txt:#C9CEC9;--mut:#8E968F;--gold:#B8915A;--gold-d:#94703F;--gold-l:#D4B07A;--err:#F0A391}
+body{margin:0;background:var(--g)}
+.c9{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--txt);font-size:16px;line-height:1.55;min-height:100vh;
+  background:var(--g);background-image:linear-gradient(rgba(245,241,234,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,241,234,.035) 1px,transparent 1px);background-size:96px 96px;background-attachment:fixed}
+.c9 *{box-sizing:border-box}
+.c9 h1,.c9 h2,.c9 h3{font-family:"Space Grotesk",Arial,sans-serif;color:var(--cream);margin:0;letter-spacing:-.01em}
+.c9 a{color:var(--gold-l)}
+.c9 .bar{background:rgba(19,32,28,.96);border-bottom:1px solid var(--gl);position:sticky;top:0;z-index:30}
+.c9 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.c9 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.c9 .logo{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:22px;color:var(--cream);text-decoration:none;white-space:nowrap}
+.c9 .logo b{color:var(--gold)}
+.c9 .c9back{color:var(--cream);border-color:var(--gl)}.c9 .c9back:hover,.c9 .c9back:focus-visible{color:var(--gold-l);border-color:var(--gold);background:rgba(184,145,90,.1)}
+.c9 .nav{display:flex;gap:4px;align-items:center}
+.c9 .nav a,.c9 .nav button{white-space:nowrap;color:var(--txt);text-decoration:none;font:inherit;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:99px;background:none;border:0;cursor:pointer;min-height:40px}
+.c9 .nav a:hover,.c9 .nav button:hover{color:var(--cream);background:var(--g3)}
+.c9 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.c9 main.wrap{padding:28px 20px 60px}
+.c9 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 22px}
+.c9 h1{font-size:clamp(32px,5vw,46px);margin:8px 0 10px}
+.c9 .pills{display:flex;flex-wrap:wrap;gap:8px}
+.c9 .pill{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--gl);background:var(--g2);color:var(--cream);font-size:13.5px;font-weight:600}
+.c9 .pill.gold{background:var(--gold);border-color:var(--gold);color:var(--g)}
+.c9 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.c9 .col{display:grid;gap:14px;min-width:0}
+.c9 .card{background:var(--g2);border:1px solid var(--gl);border-radius:18px;padding:20px}
+.c9 .card h2{font-size:19px;margin:0 0 4px}.c9 .sub{margin:0 0 12px;font-size:14.5px}
+.c9 .muted{color:var(--mut)}
+.c9 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--gold);color:var(--g);font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.c9 .btn:hover{background:var(--gold-l)}.c9 .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--gl)}.c9 .btn.ghost:hover{border-color:var(--gold)}
+.c9 .btn[disabled]{opacity:.5;cursor:wait}
+.c9 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* program */
+.c9 .prog .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.c9 .prog .acc{font-size:12.5px;color:var(--mut)}
+.c9 .meter{height:8px;border-radius:99px;background:var(--g);border:1px solid var(--gl);overflow:hidden;margin:14px 0 6px}
+.c9 .meter i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.c9 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.c9 .stat{background:var(--g);border:1px solid var(--gl);border-radius:12px;padding:10px 12px}
+.c9 .stat b{display:block;font-family:"Space Grotesk",Arial,sans-serif;font-size:22px;color:var(--cream);line-height:1.1}
+.c9 .stat span{font-size:12.5px;color:var(--mut)}
+/* messages + links */
+.c9 .note{border-left:3px solid var(--gold);background:var(--g3);border-radius:0 12px 12px 0;padding:10px 14px;margin:8px 0 0;color:var(--cream);white-space:pre-line;font-size:15px}
+.c9 .note small{display:block;color:var(--mut);margin-top:4px;font-size:12.5px}
+.c9 .links{display:grid;gap:8px}
+.c9 .links a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--gl);border-radius:12px;background:var(--g);color:var(--cream);text-decoration:none;font-weight:600}
+.c9 .links a:hover{border-color:var(--gold)}.c9 .links a span{color:var(--gold-l)}
+/* chat */
+.c9 .chat{display:flex;flex-direction:column;padding:0;overflow:hidden;position:sticky;top:80px;height:min(760px,calc(100vh - 100px))}
+.c9 .chat .head{padding:16px 18px;border-bottom:1px solid var(--gl)}
+.c9 .chat .head h2{display:flex;align-items:center;gap:8px}
+.c9 .dot{width:9px;height:9px;border-radius:50%;background:#6FCF97;display:inline-block}
+.c9 .team{font-size:13.5px;color:var(--mut);margin:4px 0 0}
+.c9 .modes{display:flex;gap:6px;margin:12px 0 0}
+.c9 .modes button{flex:1;min-height:40px;border-radius:99px;border:1px solid var(--gl);background:var(--g);color:var(--cream);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.c9 .modes button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--g)}
+.c9 .banner{margin:10px 0 0;font-size:13.5px;background:var(--g3);border-radius:10px;padding:8px 12px;color:var(--txt)}
+.c9 .thread{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.c9 .m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.c9 .m small{display:block;font-size:11.5px;margin-top:4px;opacity:.75}
+.c9 .m.me{align-self:flex-end;background:var(--gold);color:var(--g);border-bottom-right-radius:4px}
+.c9 .m.me.tm{background:var(--gold-l)}
+.c9 .m.coach{align-self:flex-start;background:var(--g3);border:1px solid var(--gl);color:var(--cream);border-bottom-left-radius:4px}
+.c9 .m.mi{align-self:flex-start;background:var(--g);border:1px solid var(--gold);color:var(--cream);border-bottom-left-radius:4px}
+.c9 .m .who{display:block;font-size:12px;font-weight:700;color:var(--gold-l);margin-bottom:3px;letter-spacing:.02em}
+.c9 .rec{margin-top:10px;border:1px dashed var(--gold-d);border-radius:12px;padding:10px 12px;font-size:14px}
+.c9 .rec b{color:var(--cream)}
+.c9 .typing{align-self:flex-start;color:var(--mut);font-size:14px}
+.c9 .empty{margin:auto;text-align:center;max-width:380px;color:var(--mut);font-size:14.5px}
+.c9 .sugg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.c9 .sugg button{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--gl);background:var(--g);color:var(--cream);font:inherit;font-size:13.5px;cursor:pointer}
+.c9 .sugg button:hover{border-color:var(--gold)}
+.c9 .composer{border-top:1px solid var(--gl);padding:12px 14px;display:flex;gap:8px;align-items:flex-end;background:var(--g2)}
+.c9 .composer textarea{flex:1;min-height:46px;max-height:140px;resize:none;border:1px solid var(--gl);border-radius:14px;background:var(--g);color:var(--cream);font:inherit;padding:11px 14px}
+.c9 .composer textarea::placeholder{color:#6F7973}
+.c9 .left{font-size:12px;color:var(--mut);padding:0 18px 10px;background:var(--g2)}
+.c9 .err{color:var(--err);font-size:14px}
+.c9 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.c9 [hidden]{display:none!important}
+/* coach picker */
+.c9 dialog{border:1px solid var(--gl);border-radius:18px;background:var(--g2);color:var(--txt);padding:20px;max-width:440px;width:calc(100% - 32px)}
+.c9 dialog::backdrop{background:rgba(0,0,0,.55)}
+.c9 .pick{display:grid;gap:8px;margin:12px 0}
+.c9 .pick label{display:flex;gap:10px;align-items:center;border:1px solid var(--gl);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--cream)}
+.c9 .pick input{accent-color:var(--gold);width:20px;height:20px}
+.c9 .pick small{display:block;color:var(--mut);font-size:12.5px}
+.c9 .paused{background:var(--g);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 16px;color:var(--cream)}
+@media (max-width:900px){.c9 .grid{grid-template-columns:1fr}.c9 .chat{position:static;height:72vh;min-height:480px}.c9 .col.side{order:2}.c9 .nav .hide-s{display:none}}
+@media (max-width:420px){.c9 .nav a,.c9 .nav button{padding:8px 8px;font-size:14px}.c9 .bar .wrap{gap:6px}.c9 .stats{grid-template-columns:1fr 1fr 1fr}.c9 .stat b{font-size:19px}.c9 .logo{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="c9">
+<header class="bar"><div class="wrap"><a class="logo" href="/">CODE<b>9</b> FITNESS</a>
+  <nav class="nav" aria-label="Account"><a href="code9-find-your-program.html" class="hide-s">Programs</a><a href="code9-account.html">Account</a><button type="button" id="out">Log out</button></nav></div></header>
+<main class="wrap" id="main">
+  <div id="pausedBox" class="paused" role="status" hidden></div>
+  <section class="hero">
+    <div><div class="eyebrow">Your dashboard</div><h1 id="hi">Welcome.</h1><div class="pills" id="pills"></div></div>
+  </section>
+  <div class="grid">
+    <div class="col side">
+      <div id="progs"></div>
+      <section class="card" id="msgCard" hidden><h2>From Michael</h2><div id="msgs"></div></section>
+      <section class="card"><h2>Your account</h2><p class="sub muted">Everything about you and your plan.</p>
+        <div class="links">
+          <a href="code9-onboarding.html?edit=1" id="lkDetails">My details &amp; goals <span>→</span></a>
+          <a href="#" id="lkCoaches" hidden>My coaches <span>Change →</span></a>
+          <a href="code9-coaching-preferences.html">Coaching preferences <span>→</span></a>
+          <a href="code9-account.html">Password, subscription &amp; data <span>→</span></a>
+          <a href="code9-pricing.html" id="lkPlans">Plans &amp; prices <span>→</span></a>
+        </div></section>
+    </div>
+    <section class="card chat" aria-label="Chat with coach">
+      <div class="head">
+        <h2><span class="dot" aria-hidden="true"></span><span id="coachName">Chat with coach</span></h2>
+        <p class="team" id="coachTeam"></p>
+        <div class="modes" id="modes" hidden role="group" aria-label="Who to message">
+          <button type="button" data-mode="ai" aria-pressed="true">Coach team</button><button type="button" data-mode="michael" aria-pressed="false">Ask Michael</button>
+        </div>
+        <p class="banner" id="banner" hidden></p>
+      </div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <p class="err" id="cErr" role="alert" style="padding:0 18px;margin:0"></p>
+      <form class="composer" id="form"><label for="say" class="visually-hidden" style="position:absolute;left:-9999px">Message</label>
+        <textarea id="say" rows="1" maxlength="2000" placeholder="Ask your coach anything…"></textarea><button class="btn" type="submit" id="sendBtn">Send</button></form>
+      <div class="left" id="left"></div>
+    </section>
+  </div>
+</main>
+<dialog id="pickDlg" aria-labelledby="pickH"><h2 id="pickH">Your coaches</h2><p class="sub" id="pickSub"></p><div class="pick" id="pickList"></div><p class="err" id="pickErr"></p>
+  <div class="row"><button class="btn" type="button" id="pickSave">Save coaches</button><button class="btn ghost" type="button" id="pickClose">Cancel</button></div></dialog>
+</div>
+<script>
+(function(){
+  var API = '/api/c9', $ = function(i){ return document.getElementById(i); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
+  function api(p, body){ return fetch(API + p, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.__ok = r.ok; j.__s = r.status; return j; }); })
+    .catch(function(){ return { __ok: false, error: 'No connection. Please try again.' }; }); }
+  function when(d){ if (!d) return ''; var x = new Date(d), t = new Date(); return x.toDateString() === t.toDateString() ? x.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) : x.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); }
+  var D = null, MODE = 'ai', COACHES = null, busy = false;
+
+  function load(){ return api('/dashboard').then(function(j){
+    if (j.__s === 401) { location.replace('code9-login.html?next=' + encodeURIComponent('code9-dashboard.html')); return; }
+    if (!j.__ok) { $('thread').innerHTML = '<p class="empty">We couldn’t load your dashboard. Please refresh.</p>'; return; }
+    D = j; draw(); }); }
+
+  function draw(){
+    var first = (D.name || '').split(' ')[0];
+    $('hi').textContent = first ? 'Hi ' + first + '.' : 'Welcome.';
+    var p = '<span class="pill gold">' + esc(D.plan) + '</span>' + (D.ogNumber ? '<span class="pill">OG ' + D.ogNumber + ' of 33</span>' : '');
+    $('pills').innerHTML = p;
+    if (D.paused) { $('pausedBox').hidden = false; $('pausedBox').innerHTML = '<b style="color:var(--gold)">Your access is paused.</b> ' + esc(D.pausedNote || '') + ' Questions? <a href="mailto:code9.fit@proton.me">code9.fit@proton.me</a>'; }
+    // programs
+    var P = D.programs || [];
+    if (!P.length) $('progs').innerHTML = '<section class="card"><h2>' + (D.tier === 'subscription' ? 'Pick your program' : 'Start a program') + '</h2><p class="sub">' + (D.tier === 'subscription' ? 'Your Subscription includes every 9-week program. Choose one to start tracking.' : 'Your coach can answer questions any time. For workouts built for you, start a 9-week program.') + '</p><div class="row"><a class="btn" href="code9-find-your-program.html">Find your program</a><a class="btn ghost" href="code9-pricing.html">See plans</a></div></section>';
+    else $('progs').innerHTML = P.map(function(x){
+      var acc = { premium: 'Premium · online until ' + when(x.until), online: 'Online · until ' + when(x.until), trial: 'Free trial · until ' + when(x.until), onetime: 'Yours to keep · self-guided', subscription: 'Included in your Subscription' }[x.access] || '';
+      var pct = Math.min(100, Math.round((x.week - (x.sessions ? 0 : 1)) / x.weeks * 100));
+      return '<section class="card prog"><div class="top"><div><div class="acc">' + esc(acc) + '</div><h2>' + esc(x.name) + '</h2></div></div>'
+        + '<div class="meter" role="img" aria-label="Week ' + x.week + ' of ' + x.weeks + '"><i style="width:' + Math.max(4, pct) + '%"></i></div><p class="muted" style="margin:0;font-size:13.5px">Week ' + x.week + ' of ' + x.weeks + (x.last ? ' · last session ' + esc(x.last.workout || ('week ' + x.last.week + ' day ' + x.last.day)) + ' (' + when(x.last.at) + ')' : ' · no sessions logged yet') + '</p>'
+        + '<div class="stats"><div class="stat"><b>' + x.sessions + '</b><span>sessions logged</span></div><div class="stat"><b>' + x.thisWeek + '</b><span>this week</span></div><div class="stat"><b>' + (x.avgEffort == null ? '–' : x.avgEffort) + '</b><span>avg effort /10</span></div></div>'
+        + '<div class="row"><a class="btn" href="' + esc(x.url) + '#tracker">' + (x.sessions ? 'Continue training' : 'Start week 1') + '</a>' + (x.access === 'onetime' ? '<a class="btn ghost" href="/api/c9/pdf?program=' + encodeURIComponent(x.id) + '">Download PDF</a>' : '') + '</div></section>'; }).join('');
+    // messages from Michael
+    var M = D.messages || []; $('msgCard').hidden = !M.length;
+    $('msgs').innerHTML = M.slice(0, 3).map(function(m){ return '<div class="note">' + esc(m.text) + '<small>' + when(m.at) + '</small></div>'; }).join('');
+    // chat header
+    var T = D.team || [];
+    var name = D.tier === 'premium' ? 'Your Code9 team + Michael' : D.tier === 'subscription' ? (T.length === 1 ? T[0].name : 'Your coaching team') : D.tier === 'onetime' ? 'Program guide · ' + (T[0] ? T[0].name : 'Code9 coach') : (T[0] ? T[0].name : 'Code9 coach');
+    $('coachName').textContent = name;
+    $('coachTeam').textContent = D.tier === 'premium' ? 'All nine Code9 coaches working as one, with Michael reviewing your plan.' : T.length > 1 ? T.map(function(t){ return t.name; }).join(' · ') + ' — working as one' : T[0] ? T[0].lane.charAt(0).toUpperCase() + T[0].lane.slice(1) + '.' : '';
+    $('modes').hidden = D.tier !== 'premium';
+    var B = { free: 'Free: ask anything about training, food and recovery. Personal workouts come with a program — <a href="code9-find-your-program.html">find yours</a>.', onetime: 'Questions about your program: exercises, swaps, effort and how to follow it. Week-by-week coaching comes with <a href="code9-pricing.html">Subscription</a>.' }[D.tier];
+    $('banner').hidden = !B; if (B) $('banner').innerHTML = B;
+    $('lkCoaches').hidden = D.tier !== 'subscription';
+    $('lkPlans').hidden = D.tier === 'premium';
+    $('say').disabled = !!D.paused; $('sendBtn').disabled = !!D.paused;
+    drawThread(D.chat || []);
+  }
+
+  function bubble(m){
+    if (m.role === 'user') return '<div class="m me' + (m.to === 'michael' ? ' tm' : '') + '">' + (m.to === 'michael' ? '<span class="who" style="color:var(--g)">To Michael</span>' : '') + esc(m.text) + '<small>' + when(m.at) + '</small></div>';
+    if (m.role === 'michael') return '<div class="m mi"><span class="who">Michael · your coach</span>' + esc(m.text) + '<small>' + when(m.at) + '</small></div>';
+    var rec = m.rec ? '<div class="rec">Recommended: <b>' + esc(coachName(m.rec.coach)) + '</b>' + (m.rec.why ? ' — ' + esc(m.rec.why) : '') + '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" style="min-height:38px" data-rec="' + esc(m.rec.coach) + '">Swap this coach in</button></div></div>' : '';
+    return '<div class="m coach"><span class="who">' + esc(m.coach || 'Coach') + '</span>' + esc(m.text) + rec + '<small>' + when(m.at) + '</small></div>';
+  }
+  function coachName(k){ return (COACHES && COACHES[k]) || ({'fat-loss':'Fat Loss Architect','muscle-gain':'Muscle Gain Strategist','recomp':'Body Recomposition Engineer','gym':'Gym Program Architect','sports':'Sports Performance Optimizer','nutrition':'Precision Nutrition Planner','injury-safe':'Injury-Safe Training Designer','home':'Home Workout Systems Builder','recovery':'Recovery & Resilience Coach'})[k] || k; }
+  function drawThread(list){
+    var th = $('thread');
+    if (!list.length) {
+      var S = { free: ['How much protein do I need?', 'Is it OK to train when sore?', 'Which program suits me?'], onetime: ['How heavy should I start?', 'Swap for an exercise I can’t do', 'What does effort 7/10 feel like?'],
+        subscription: ['How did my last week go?', 'I only have 30 minutes today', 'My knees ache after squats'], premium: ['How did my last week go?', 'Plan my nutrition around training', 'I only have 30 minutes today'] }[D.tier] || [];
+      th.innerHTML = '<div class="empty"><b style="color:var(--cream)">Say hi to your coach.</b><br>Ask about training, food, recovery or your program.<div class="sugg">' + S.map(function(s){ return '<button type="button" data-s="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div></div>';
+      return;
+    }
+    th.innerHTML = list.map(bubble).join('') + (D.waitingMichael && MODE === 'michael' ? '<p class="typing">Michael usually replies within a day.</p>' : '');
+    th.scrollTop = th.scrollHeight;
+  }
+  document.addEventListener('click', function(e){
+    var s = e.target.closest && e.target.closest('[data-s]'); if (s) { $('say').value = s.dataset.s; $('say').focus(); return; }
+    var r = e.target.closest && e.target.closest('[data-rec]'); if (r) openPicker(r.dataset.rec);
+    var md = e.target.closest && e.target.closest('[data-mode]'); if (md) { MODE = md.dataset.mode; document.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === MODE ? 'true' : 'false'); });
+      $('say').placeholder = MODE === 'michael' ? 'Message Michael directly…' : 'Ask your coach anything…'; $('say').focus(); drawThread(D.chat || []); }
+  });
+
+  // composer
+  var say = $('say');
+  say.addEventListener('input', function(){ say.style.height = 'auto'; say.style.height = Math.min(140, say.scrollHeight) + 'px'; });
+  say.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } });
+  $('form').onsubmit = function(e){ e.preventDefault(); if (busy) return; var t = say.value.trim(); if (!t) return;
+    busy = true; $('sendBtn').disabled = true; $('cErr').textContent = '';
+    var chat = (D.chat || []).concat([{ role: 'user', text: t, at: new Date().toISOString(), to: MODE === 'michael' ? 'michael' : undefined }]);
+    drawThread(chat); say.value = ''; say.style.height = 'auto';
+    if (MODE !== 'michael') $('thread').insertAdjacentHTML('beforeend', '<p class="typing" id="typing">Your coach is typing…</p>'), $('thread').scrollTop = 1e9;
+    api('/chat', { text: t, to: MODE === 'michael' ? 'michael' : undefined }).then(function(j){
+      busy = false; $('sendBtn').disabled = false;
+      if (j.messages) D.chat = (D.chat || []).concat(j.messages);
+      if (MODE === 'michael' && j.__ok) D.waitingMichael = new Date().toISOString();
+      drawThread(D.chat || []);
+      if (!j.__ok) { $('cErr').textContent = j.error || 'Something went wrong.'; if (!j.messages) say.value = t; }
+      if (j.left != null) $('left').textContent = j.left + ' coach messages left today';
+    });
+  };
+
+  // coach picker (Subscription): swap coaches within the plan
+  function openPicker(pre){
+    api('/intake').then(function(j){
+      COACHES = j.coachList || {}; var max = D.subscription ? D.subscription.coaches : 1, cur = (j.coaches && j.coaches.length ? j.coaches : (D.team || []).map(function(t){ return t.key; })).slice();
+      if (pre && cur.indexOf(pre) < 0) { if (cur.length >= max) cur.pop(); cur.push(pre); }
+      $('pickSub').textContent = 'Your plan includes ' + max + ' coach' + (max > 1 ? 'es' : '') + '. Your progress notes carry over to every coach.';
+      $('pickList').innerHTML = Object.keys(COACHES).map(function(k){ return '<label><input type="checkbox" value="' + k + '"' + (cur.indexOf(k) >= 0 ? ' checked' : '') + '><span>' + esc(COACHES[k]) + (k === pre ? '<small>Recommended by your coach</small>' : '') + '</span></label>'; }).join('');
+      $('pickErr').textContent = ''; $('pickDlg').dataset.max = max; $('pickDlg').showModal();
+    });
+  }
+  $('lkCoaches').onclick = function(e){ e.preventDefault(); openPicker(); };
+  $('pickClose').onclick = function(){ $('pickDlg').close(); };
+  $('pickSave').onclick = function(){
+    var sel = Array.prototype.map.call(document.querySelectorAll('#pickList input:checked'), function(i){ return i.value; }), max = +$('pickDlg').dataset.max;
+    if (!sel.length || sel.length > max) { $('pickErr').textContent = 'Pick ' + (max > 1 ? 'up to ' + max + ' coaches' : '1 coach') + '.'; return; }
+    api('/intake', { coaches: sel }).then(function(j){ if (!j.__ok) { $('pickErr').textContent = j.error || 'Could not save.'; return; } $('pickDlg').close(); load(); });
+  };
+  $('out').onclick = function(){ fetch('/api/c9/logout', { method: 'POST', credentials: 'same-origin' }).finally(function(){ location.replace('code9-login.html?switch=1'); }); };
+
+  load();
+  setInterval(function(){ if (D && D.tier === 'premium' && D.waitingMichael && !busy && document.visibilityState === 'visible') api('/chat').then(function(j){ if (j.chat && j.chat.length !== (D.chat || []).length) { D.chat = j.chat; if (j.chat[j.chat.length - 1].role === 'michael') D.waitingMichael = null; drawThread(D.chat); } }); }, 30000);
+})();
+</script>
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
+</body>
+</html>

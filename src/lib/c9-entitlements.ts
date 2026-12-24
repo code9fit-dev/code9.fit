@@ -8,7 +8,10 @@ import { redis, getJSON, setJSON, hgetall } from './c9-store';
 export const PREMIUM_ONLINE_DAYS = 70;   // 9 weeks + the Reset week
 export const SUB_GRACE_DAYS = 3;         // a late SEPA collection doesn't lock anyone out
 
-export type Grant = { kind: 'onetime' | 'premium' | 'manual'; plan?: 'online' | 'onetime'; at: string; until?: string; ref?: string };
+export type Grant = { kind: 'onetime' | 'premium' | 'manual'; plan?: 'online' | 'onetime'; at: string; until?: string; ref?: string;
+  free?: number;     // free weeks added by the coach
+  trial?: boolean;   // opened by the coach for a program they never bought: access ends with the weeks
+};
 export type Sub = {
   status: 'pending' | 'active' | 'canceled' | 'failed';
   coaches: number; program?: string | null;
@@ -38,18 +41,23 @@ export const addDays = (d: Date | string, n: number) => new Date(new Date(d).get
 export function addMonth(d: Date | string): string { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + 1); return x.toISOString(); }
 
 /** The plan this client has for this program: 'online' | 'onetime' | null. */
+/** Paused by the coach (e.g. a chargeback or a break): no program access until resumed. */
+export async function isPaused(clientId: string): Promise<boolean> { return (await redis(['HGET', 'c9:client:' + clientId, 'paused'])) === '1'; }
+
 export async function planFor(clientId: string, programId: string, oneTimeOnly: boolean, weeks: number): Promise<'online' | 'onetime' | null> {
+  if (await isPaused(clientId)) return null;
   const g = (await grants(clientId))[programId];
   if (!oneTimeOnly && weeks >= 9) {
     if (subActive(await getSub(clientId))) return 'online';
     if (g && (g.kind === 'premium' || (g.kind === 'manual' && g.plan === 'online')) && g.until && new Date(g.until).getTime() > Date.now()) return 'online';
   }
-  if (g) return 'onetime';
+  if (g && !g.trial) return 'onetime';
   return null;
 }
 
 /** Premium (Michael's personal coaching) for this program — the only plan that gets coach-picked focus sessions. */
 export async function isPremium(clientId: string, programId: string): Promise<boolean> {
+  if (await isPaused(clientId)) return false;
   const g = (await grants(clientId))[programId];
   return !!(g && g.kind === 'premium' && g.until && new Date(g.until).getTime() > Date.now());
 }

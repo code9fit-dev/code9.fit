@@ -44,7 +44,17 @@ export function finishLogin(pending: string | undefined, code: string): (Client 
   const want = Buffer.from(p.h), got = Buffer.from(codeHash(p.e, String(code || '').replace(/\D/g, '')));
   if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
   const id = clientIdFor(p.e);
-  return { id, email: p.e, cookie: pack({ e: p.e, id, exp: Date.now() + CLIENT_DAYS * 864e5 }) };
+  return { id, email: p.e, cookie: pack({ e: p.e, id, exp: Date.now() + CLIENT_DAYS * 864e5, via: 'code', at: Date.now() }) };
+}
+/** A logged-in session for an email (after a correct password). */
+export function sessionFor(email: string, via: 'password' | 'code' = 'password'): Client & { cookie: string } {
+  const e = cleanEmail(email), id = clientIdFor(e);
+  return { id, email: e, cookie: pack({ e, id, exp: Date.now() + CLIENT_DAYS * 864e5, via, at: Date.now() }) };
+}
+/** How and when this browser logged in (older sessions carry neither). */
+export function sessionInfo(req: NextRequest): { via: string | null; at: number } {
+  const p = unpack(req.cookies.get(CLIENT_COOKIE)?.value);
+  return { via: p?.via || null, at: Number(p?.at) || 0 };
 }
 /** Who's logged in on this request (or null). */
 export function clientFrom(req: NextRequest): Client | null {
