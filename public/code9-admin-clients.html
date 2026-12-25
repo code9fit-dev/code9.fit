@@ -43,6 +43,7 @@ body{margin:0;background:var(--c9-cream)}
 .c9 .crow input{flex:1 1 200px;min-height:44px;padding:0 14px;border:1px solid #CFC7B8;border-radius:10px;font:inherit;color:var(--c9-ink);background:#fff;text-transform:none}
 .c9 .crow button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:600;cursor:pointer}
 .c9 .opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px}
+.c9 [hidden]{display:none!important}
 .c9 .cmsg{margin:10px 0 0;font-size:13.5px;color:#8A2E1E}
 .c9 .cmsg.good{color:var(--c9-muted)}
 .c9 .was{display:block;text-align:right;font-size:15px;color:#7A7F7B;margin-bottom:-4px}
@@ -72,6 +73,22 @@ body{margin:0;background:var(--c9-cream)}
 .c9 table{width:100%;border-collapse:collapse;font-size:14px}
 .c9 td,.c9 th{text-align:left;padding:10px 8px;border-top:1px solid var(--c9-line);vertical-align:top;color:var(--c9-ink)}
 .c9 th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c9-gold-d);border-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:12px}.grid2 .wide{grid-column:1/-1}
+.grid2 label{display:block;font-size:13.5px;font-weight:600;color:var(--c9-ink)}.grid2 label>input,.grid2 label>select,.grid2 label>textarea{margin-top:6px}.grid2 label small{font-weight:400;color:var(--c9-muted)}
+.grid2 label.chk{display:flex;align-items:center;gap:8px;font-weight:500}
+.c9 input[type=email],.c9 input[type=text],.c9 input[type=search],.c9 input[type=number],.c9 input[type=date],.c9 input:not([type]),.c9 select,.c9 textarea{min-height:42px;border-radius:10px;border:1px solid #CFC7B8;padding:8px 10px;font:inherit;font-size:14.5px;background:#fff;color:var(--c9-ink);width:100%;box-sizing:border-box}
+.c9 textarea{min-height:64px;resize:vertical}
+.tools{display:flex;gap:10px;padding:14px 16px}.tools input{flex:2}.tools select{flex:1;max-width:220px}
+.mgrow td{background:#FBF7EF}.mg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mg .box{background:#fff;border:1px solid var(--c9-line);border-radius:14px;padding:14px 16px}.mg .wide{grid-column:1/-1}
+.c9 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.c9 .btn.sm{min-height:34px;padding:0 12px;font-size:13.5px}
+.mg h3{font-size:15px;margin:0 0 8px;font-family:"Space Grotesk",sans-serif}.mg .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.mg .row>*{width:auto;max-width:100%}.mg .row select{min-width:0;flex:1 1 160px}.mg a{color:var(--c9-gold-d);font-weight:600}.mg .sm{min-height:34px!important;padding:0 12px!important;font-size:13.5px!important;border-radius:99px!important}
+.mg .gl{border-top:1px solid var(--c9-line);padding:10px 0}.mg .gl:first-of-type{border-top:0}.mg .gl b{color:var(--c9-ink)}
+.mg .hist{max-height:220px;overflow:auto;font-size:13px;margin:0;padding:0;list-style:none}.mg .hist li{padding:5px 0;border-top:1px solid var(--c9-line)}
+.mg .note{border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--c9-ink)}.mg .msg{border-top:1px solid var(--c9-line);padding:8px 0;white-space:pre-line;font-size:14px}.mg .danger{border-color:#E8C8C0}.mg .danger h3{color:#8A3B2E}
+.btn.red{background:#8A3B2E}.pill.pz{background:#13201C;color:#F5F1EA}.cn{font-weight:600;color:var(--c9-ink)}
+.mgb{min-height:34px!important;padding:0 12px!important;margin:6px 6px 0 0}
+@media (max-width:760px){.grid2,.mg{grid-template-columns:1fr}.tools{flex-direction:column}.tools select{max-width:none}}
 .fxrow td{background:#FBF7EF}.fxp{margin:4px 0 14px}.fxp h3{font-size:17px;margin:4px 0 8px}.fxt td,.fxt th{vertical-align:top}.fxa{min-height:36px!important;padding:0 14px!important}
 .fxflag{color:#8A3B2E;font-weight:600;margin:4px 0}.fxhold{background:#F2EADD;border-radius:10px;padding:8px 12px}.fxai{background:#EEF3EF;border-radius:10px;padding:8px 12px}
 .fxchip{display:inline-block;background:#fff;border:1px solid #E3DDD2;border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}.fxo{min-height:34px!important;padding:0 12px!important;margin-top:6px}
@@ -79,17 +96,54 @@ body{margin:0;background:var(--c9-cream)}
 </head>
 <body>
 <div class="c9">
-<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a><a class="back" href="code9-admin.html">Admin</a></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="/">CODE<b>9</b> FITNESS</a><a class="back" href="code9-admin.html">Admin</a></div></header>
 <main class="wrap">
   <div class="eyebrow">Admin</div>
   <h1>Clients.</h1>
 
-  <div class="card"><h2>Give access by hand</h2><p class="muted">For clients who paid another way, OG 33 you onboard yourself, or testers.</p>
-    <form id="g" class="crow"><label for="ge">Email</label><input id="ge" type="email" placeholder="client@email.com" required>
-      <label for="gp">Program</label><select id="gp" style="min-height:44px;border-radius:10px;border:1px solid #CFC7B8;padding:0 10px"></select>
-      <label for="gk">Plan</label><select id="gk" style="min-height:44px;border-radius:10px;border:1px solid #CFC7B8;padding:0 10px"><option value="online">Online · tracked, no focus sessions (70 days)</option><option value="premium">Premium · with Michael + focus sessions (70 days)</option><option value="onetime">One-Time (self-guided)</option><option value="remove">Remove access</option></select>
-      <button type="submit">Save</button></form><p class="cmsg" id="gm" hidden></p></div>
+  <div class="card"><h2>Add a client</h2><p class="muted">New client, someone who paid another way, an OG 33 member you onboard yourself, or a tester. Adding an existing email just updates them.</p>
+    <form id="add" class="grid2">
+      <label>Email<input id="ae" type="email" placeholder="client@email.com" required></label>
+      <label>Name <small>(the client sees it · printed on their PDF)</small><input id="an" maxlength="60" placeholder="First and last name"></label>
+      <label>Program <small>(optional)</small><select id="ap"><option value="">— no program yet —</option></select></label>
+      <label>Plan<select id="ak"><option value="onetime">One-Time · self-guided + PDF, theirs to keep</option><option value="online">Online · tracked, for a set time</option><option value="premium">Premium · with Michael + focus sessions</option><option value="trial">Free trial · online, ends by itself</option></select></label>
+      <label>Weeks online <small>(Online / Premium / Trial)</small><input id="aw" type="number" min="1" max="52" value="10"></label>
+      <label class="wide">Private coach note <small>(only you see this)</small><textarea id="ao" rows="2" maxlength="2000" placeholder="Goals, injuries, how they found you…"></textarea></label>
+      <label class="chk"><input id="awm" type="checkbox" checked> Email them a welcome + how to log in</label>
+      <div class="wide"><button type="submit" class="btn">Add client</button> <span class="cmsg" id="am" hidden></span></div>
+    </form></div>
+  <div class="card" id="promoCard"><h2>Promotions &amp; discounts</h2>
+    <p class="muted">Codes clients type at checkout (onboarding or cart). Premium never drops below €89 and nothing goes below €1: for free access use <b>Give program</b>. Each client can use a code once. The student code C9STUDY works separately.</p>
+    <form id="pf" class="grid2">
+      <label>Code<input id="pfCode" maxlength="24" placeholder="E.g. NEWYEAR21" style="text-transform:uppercase"></label>
+      <label>Name clients see <small>(optional)</small><input id="pfLabel" maxlength="60" placeholder="E.g. New Year offer"></label>
+      <label>Discount<select id="pfKind"><option value="steps">Fibonacci steps down (€55 → €34)</option><option value="percent">Percentage off</option><option value="amount">Euro amount off</option></select></label>
+      <label>How much<input id="pfVal" type="number" min="1" value="1"><small id="pfHint">1 step = the Golden discount (about 38% off)</small></label>
+      <div class="wide"><span class="lbl" style="font-weight:600;font-size:13.5px;color:var(--c9-ink)">Works on</span><div class="row" style="gap:14px;margin-top:6px">
+        <label class="chk"><input type="checkbox" class="pfT" value="one-time" checked> One-Time</label><label class="chk"><input type="checkbox" class="pfT" value="subscription" checked> Subscription</label><label class="chk"><input type="checkbox" class="pfT" value="premium"> Premium</label></div></div>
+      <label>Subscription discount<select id="pfSub"><option value="once">First month only</option><option value="every">Every month</option></select></label>
+      <label>Only for one program <small>(optional)</small><select id="pfProg"><option value="">All programs</option></select></label>
+      <label>Max uses <small>(optional)</small><input id="pfMax" type="number" min="1" placeholder="No limit"></label>
+      <label>Valid until <small>(optional)</small><input id="pfEnd" type="date"></label>
+      <label class="wide">Personal code for one client <small>(optional: only this email can use it)</small><input id="pfFor" type="email" placeholder="client@email.com"></label>
+      <label class="chk wide"><input type="checkbox" id="pfNotify"> Email the code to that client</label>
+      <div class="wide"><button class="btn" type="submit">Create code</button> <span class="cmsg" id="pfMsg" hidden></span></div>
+    </form>
+    <div id="promoList" style="margin-top:16px"></div>
+  </div>
+  <div class="card tools"><input id="q" type="search" placeholder="Search name or email…" aria-label="Search clients">
+    <select id="qf" aria-label="Filter"><option value="">All clients</option><option value="sub">Subscription</option><option value="premium">Premium</option><option value="online">Online now</option><option value="paused">Paused</option><option value="none">No program</option></select></div>
   <div id="out"><div class="card"><p class="muted">Loading…</p></div></div>
+  <div class="card" id="teamCard"><h2>Admin team</h2>
+    <p class="muted" id="teamNote">Who can log in to admin. Clients never can: they only see their own dashboard.</p>
+    <div id="teamList"><p class="muted">Loading…</p></div>
+    <form id="tf" class="grid2" hidden style="margin-top:14px">
+      <label>Name<input id="tfName" maxlength="60" placeholder="E.g. Sara"></label>
+      <label>Email<input id="tfEmail" type="email" required placeholder="name@email.com"></label>
+      <div class="wide"><button class="btn" type="submit">Give admin access</button> <span class="cmsg" id="tfMsg" hidden></span>
+      <p class="muted" style="margin:8px 0 0">They get an email to set their own password (link valid 72 hours). Admins can manage clients, programs and codes. Only you can add or remove admins.</p></div>
+    </form>
+  </div>
 </main>
 </div>
 <script src="code9-catalogue.js"></script>
@@ -100,20 +154,162 @@ function api(url, body){ return fetch(url, body === undefined ? {credentials:'sa
   .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.__ok = r.ok; j.__s = r.status; return j; }); }); }
 
 var cat = window.C9_CATALOGUE || {};
-Object.keys(cat).forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = cat[k].name; $('gp').appendChild(o); });
-function fmt(d){ return d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : '–'; }
+var progOpts = function(sel){ return Object.keys(cat).map(function(k){ return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(cat[k].name) + '</option>'; }).join(''); };
+$('ap').insertAdjacentHTML('beforeend', progOpts());
+function fmt(d){ return d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'2-digit'}) : '–'; }
+function live(g){ return g && g.until && new Date(g.until).getTime() > Date.now(); }
+function planLine(p, g){ var n = esc((cat[p] || {}).name || p);
+  if (g.kind === 'premium') return n + ' · <b>Premium</b> ' + (live(g) ? 'until ' + fmt(g.until) : '(ended · self-guided now)');
+  if (g.trial) return n + ' · <b>Trial</b> ' + (live(g) ? 'until ' + fmt(g.until) : '(ended)');
+  if (g.kind === 'manual' && g.plan === 'online') return n + ' · <b>Online</b> ' + (live(g) ? 'until ' + fmt(g.until) : '(ended · self-guided now)');
+  return n + ' · One-Time'; }
+var ALL = [], PREM = 0, OPEN = {}, PDOUT = {};
 function load(){ api('/api/c9/admin/clients').then(function(j){
   if (j.__s === 401) { $('out').innerHTML = '<div class="card"><p>Log in as admin first: <a class="lnk" href="code9-admin.html">Admin login</a></p></div>'; return; }
-  var C = j.clients || [];
-  var h = '<div class="card"><h2>' + C.length + ' clients</h2><p class="muted">Premium paid online: ' + (j.premiumPaid || 0) + ' (OG 33 spots left: ' + Math.max(0, 33 - (j.premiumPaid || 0)) + ', plus any you counted in C9_PREMIUM_SOLD)</p>' +
-    '<p class="muted">Focus sessions (Premium clients only): open a client’s <b>Focus</b> panel — the system reads their logs and notes and suggests a focus on a day that doesn’t steal recovery. <label><input type="checkbox" id="fxai"> add an AI note</label></p>' + '<table><tr><th>Client</th><th>Plan</th><th>Last active</th><th>Reports</th></tr>' + C.map(function(c){
-      var plans = Object.keys(c.programs || {}).map(function(p){ var g = c.programs[p]; return esc((cat[p] || {}).name || p) + ' · ' + esc(g.kind); });
-      if (c.subscription) plans.unshift('Subscription ' + (c.subscription.active ? '✓' : '✗') + ' · ' + c.subscription.coaches + ' coach' + (c.subscription.coaches > 1 ? 'es' : ''));
+  ALL = j.clients || []; PREM = j.premiumPaid || 0; draw(); }); }
+function match(c){ var q = ($('q').value || '').toLowerCase().trim(), f = $('qf').value, G = c.programs || {}, ks = Object.keys(G);
+  if (q && (String(c.email) + ' ' + String(c.name || '')).toLowerCase().indexOf(q) < 0) return false;
+  if (f === 'sub') return !!(c.subscription && c.subscription.active);
+  if (f === 'premium') return ks.some(function(k){ return G[k].kind === 'premium' && live(G[k]); });
+  if (f === 'online') return (c.subscription && c.subscription.active) || ks.some(function(k){ return live(G[k]); });
+  if (f === 'paused') return !!c.paused;
+  if (f === 'none') return !ks.length && !(c.subscription && c.subscription.active);
+  return true; }
+function draw(){ var C = ALL.filter(match);
+  var h = '<div class="card"><h2>' + C.length + (C.length === ALL.length ? '' : ' of ' + ALL.length) + (ALL.length === 1 ? ' client' : ' clients') + '</h2><p class="muted">Premium paid online: ' + PREM + ' (OG 33 spots left: ' + Math.max(0, 33 - PREM) + ', plus any you counted in C9_PREMIUM_SOLD)</p>' +
+    '<p class="muted"><b>Manage</b> = profile, programs, free weeks, messages the client sees, pause, history, remove. <b>Focus</b> = coach-picked focus sessions (Premium only). <label><input type="checkbox" id="fxai"> add an AI note to focus picks</label></p>' +
+    '<table><tr><th>Client</th><th>Plan</th><th>Last active</th><th>Reports</th></tr>' + C.map(function(c){
+      var G = c.programs || {}, plans = Object.keys(G).map(function(p){ return planLine(p, G[p]); });
+      if (c.subscription) plans.unshift('Subscription ' + (c.subscription.active ? '✓ until ' + fmt(c.subscription.paidUntil) : '✗') + ' · ' + c.subscription.coaches + ' coach' + (c.subscription.coaches > 1 ? 'es' : ''));
       var reps = (c.reports || []).map(function(r){ return '<details><summary>' + esc(r.program) + ' · weeks ' + esc(r.weeks) + '</summary><pre class="rep">' + esc(r.text) + '</pre></details>'; }).join('');
-      return '<tr><td>' + esc(c.email) + '<br><small>' + esc(c.lastProgram || '') + '</small><br><button type="button" class="fxo" data-c="' + esc(c.id) + '">Focus</button></td><td>' + (plans.join('<br>') || '–') + '</td><td>' + fmt(c.lastActive || c.lastSeen) + '</td><td>' + (reps || '–') + '</td></tr><tr class="fxrow" id="fxr-' + esc(c.id) + '" hidden><td colspan="4"><div id="fx-' + esc(c.id) + '"></div></td></tr>'; }).join('') + '</table></div>';
-  $('out').innerHTML = h; var cb = $('fxai'); if (cb) { cb.checked = !!FX.ai; cb.onchange = function(){ FX.ai = cb.checked; }; } }); }
-$('g').onsubmit = function(e){ e.preventDefault(); var m = $('gm');
-  api('/api/c9/admin/grant', {email: $('ge').value, program: $('gp').value, plan: $('gk').value}).then(function(j){ m.hidden = false; m.textContent = j.__ok ? 'Saved.' : (j.error || 'Something went wrong.'); m.className = 'cmsg' + (j.__ok ? ' good' : ''); load(); }); };
+      return '<tr><td>' + (c.name ? '<span class="cn">' + esc(c.name) + '</span><br>' : '') + esc(c.email) + (c.paused ? ' <span class="pill pz">Paused</span>' : '') + (c.medical === '1' ? ' <span class="pill" style="background:#F9E6DF;color:#8A3B2E">Medical review</span>' : '') + (c.waitingMichael ? ' <span class="pill" style="background:#B8915A;color:#13201C">Asked Michael</span>' : '') + (c.needsMichael ? ' <span class="pill" style="background:#F2EADD;color:#94703F">Coach flag</span>' : '') + '<br><small>' + esc(c.lastProgram || '') + '</small><br>'
+        + '<button type="button" class="btn mgb mgo" data-c="' + esc(c.id) + '">Manage</button><button type="button" class="btn ghost mgb fxo" data-c="' + esc(c.id) + '">Focus</button></td><td>' + (plans.join('<br>') || '–') + '</td><td>' + fmt(c.lastActive || c.lastSeen) + '</td><td>' + (reps || '–') + '</td></tr>'
+        + '<tr class="mgrow" id="mgr-' + esc(c.id) + '"' + (OPEN[c.id] ? '' : ' hidden') + '><td colspan="4"><div id="mg-' + esc(c.id) + '"></div></td></tr>'
+        + '<tr class="fxrow" id="fxr-' + esc(c.id) + '" hidden><td colspan="4"><div id="fx-' + esc(c.id) + '"></div></td></tr>'; }).join('') + '</table></div>';
+  $('out').innerHTML = h; var cb = $('fxai'); if (cb) { cb.checked = !!FX.ai; cb.onchange = function(){ FX.ai = cb.checked; }; }
+  Object.keys(OPEN).forEach(function(id){ if ($('mg-' + id)) manage(id); }); }
+$('q').oninput = draw; $('qf').onchange = draw;
+
+/* ---------- Add a client ---------- */
+$('add').onsubmit = function(e){ e.preventDefault(); var m = $('am'), email = $('ae').value, prog = $('ap').value, plan = $('ak').value, wk = Math.max(1, +$('aw').value || 10);
+  m.hidden = false; m.className = 'cmsg'; m.textContent = 'Saving…';
+  api('/api/c9/admin/client', {action: 'create', email: email, name: $('an').value, note: $('ao').value, welcome: $('awm').checked}).then(function(j){
+    if (!j.__ok) { m.textContent = j.error || 'Something went wrong.'; return; }
+    var next = !prog ? Promise.resolve({__ok: true})
+      : plan === 'trial' ? api('/api/c9/admin/client', {action: 'weeks', client: j.clientId, program: prog, weeks: wk})
+      : api('/api/c9/admin/grant', {email: email, program: prog, plan: plan, days: wk * 7});
+    return next.then(function(g){ m.className = 'cmsg' + (g.__ok ? ' good' : ''); m.textContent = g.__ok ? (j.existed ? 'Updated.' : 'Client added.') + (j.mailed ? ' Welcome email sent.' : '') : (g.error || 'Client added, but the program could not be given.');
+      if (g.__ok) { $('add').reset(); $('awm').checked = true; $('aw').value = 10; } OPEN[j.clientId] = 1; load(); }); }); };
+
+/* ---------- Manage one client ---------- */
+function act(id, body, okText){ body.client = id; var el = $('mg-' + id), m = el && el.querySelector('.mgmsg');
+  return api('/api/c9/admin/client', body).then(function(j){ if (m) { m.hidden = false; m.className = 'cmsg mgmsg' + (j.__ok ? ' good' : ''); m.textContent = j.__ok ? okText + (j.mailed ? ' Email sent.' : '') : (j.error || 'Something went wrong.'); }
+    if (j.__ok) refresh(id); return j; }); }
+function refresh(id){ api('/api/c9/admin/clients?client=' + encodeURIComponent(id)).then(function(j){ var c = (j.clients || [])[0]; if (!c) return;
+  ALL = ALL.map(function(x){ return x.id === id ? c : x; }); var keep = $('mg-' + id) && $('mg-' + id).querySelector('.mgmsg'); var txt = keep && !keep.hidden ? [keep.textContent, keep.className] : null;
+  draw(); if (txt) { var m2 = $('mg-' + id).querySelector('.mgmsg'); if (m2) { m2.hidden = false; m2.textContent = txt[0]; m2.className = txt[1]; } } }); }
+function intakeLine(i){ var g = {fat:'fat loss', muscle:'muscle', shape:'shape & tone', hybrid:'hybrid', sport:'sport', race:'race prep'}[i.goal] || i.goal;
+  return i.age + ', ' + i.sex + ', ' + i.heightCm + ' cm, ' + i.weightKg + ' kg' + (i.meno === 'yes' ? ', (peri)menopause' : i.meno === 'unsaid' ? ', menopause: not said' : '') + ' · ' + ['', 'new', 'some experience', 'regular', 'advanced'][i.exp] + ' · ' + g + ' · ' + i.days + ' days · ' + i.place + ' · updated ' + fmt(i.updatedAt); }
+function consentLine(k){ k = k || {}; return ['health', 'coaching', 'bodyscan'].map(function(x){ return x + ' ' + (k[x] ? (k[x].given ? '✓ ' + fmt(k[x].at) : '✗ withdrawn ' + fmt(k[x].at)) : '–'); }).join(' · '); }
+function manage(id){ var el = $('mg-' + id); if (!el) return; var c = ALL.filter(function(x){ return x.id === id; })[0]; if (!c) return;
+  if (!c.history) { el.innerHTML = '<p class="muted">Loading…</p>'; api('/api/c9/admin/clients?client=' + encodeURIComponent(id)).then(function(j){ var d = (j.clients || [])[0]; if (!d) return; ALL = ALL.map(function(x){ return x.id === id ? d : x; }); manage(id); }); return; }
+  var G = c.programs || {}, ks = Object.keys(G), S = c.subscription;
+  var progs = ks.length ? ks.map(function(p){ var g = G[p];
+      return '<div class="gl">' + planLine(p, g) + (g.free ? ' <small class="muted">· ' + g.free + ' free wk</small>' : '') +
+        '<div class="row"><button class="btn ghost sm mw" data-p="' + p + '" data-w="1">+1 week</button><button class="btn ghost sm mw" data-p="' + p + '" data-w="2">+2</button><button class="btn ghost sm mw" data-p="' + p + '" data-w="4">+4</button>' +
+        (g.kind !== 'onetime' || live(g) ? '<input type="date" class="mu" data-p="' + p + '" value="' + (g.until ? g.until.slice(0, 10) : '') + '" style="width:auto"><button class="btn ghost sm mus" data-p="' + p + '">Set end date</button>' : '') +
+        '<button class="btn ghost sm mrv" data-p="' + p + '">Remove</button></div></div>'; }).join('') : '<p class="muted">No programs.</p>';
+  var msgs = (c.messages || []).map(function(m){ return '<div class="msg">' + esc(m.text) + '<br><small class="muted">' + fmt(m.at) + (m.program ? ' · ' + esc((cat[m.program] || {}).name || m.program) : ' · all programs') + ' · <a href="#" class="mdel" data-m="' + m.id + '">delete</a></small></div>'; }).join('') || '<p class="muted">No messages yet.</p>';
+  var hist = (c.history || []).map(function(a){ return '<li><b>' + fmt(a.at) + '</b> · ' + esc(a.what) + ' <small class="muted">(' + esc(a.by) + ')</small></li>'; }).join('') || '<li class="muted">Nothing yet.</li>';
+  el.innerHTML = '<div class="mg" data-c="' + id + '">'
+    + '<div class="box"><h3>Profile</h3><label class="muted">Name <small>(client sees it, printed on their PDF)</small><input class="pn" maxlength="60" value="' + esc(c.name || '') + '"></label>'
+    + '<label class="muted" style="display:block;margin-top:8px">Private coach note <small>(only you)</small><textarea class="po" rows="3" maxlength="2000">' + esc(c.note || '') + '</textarea></label><div class="row"><button class="btn sm psave">Save profile</button></div>'
+    + '<p class="muted" style="margin:10px 0 0">Client since ' + fmt(c.firstSeen) + ' · last seen ' + fmt(c.lastActive || c.lastSeen) + (c.addedBy ? ' · added by you' : '') + ' · login: ' + (c.hasPassword ? 'email + password' : 'email code only') + '</p></div>'
+    + '<div class="box"><h3>Message the client</h3><p class="muted" style="margin:0 0 6px">Shows on their account page and at the top of their tracker.</p><textarea class="mt" rows="3" maxlength="1500" placeholder="E.g. Great week — add 2.5 kg to your squat on Monday."></textarea>'
+    + '<div class="row"><select class="mp" style="width:auto"><option value="">All programs</option>' + ks.map(function(p){ return '<option value="' + p + '">' + esc((cat[p] || {}).name || p) + '</option>'; }).join('') + '</select><label class="muted"><input type="checkbox" class="mn"> also email it</label><button class="btn sm msend">Send</button></div>' + msgs + '</div>'
+    + '<div class="box wide"><h3>Programs &amp; free weeks</h3>' + progs
+    + '<div class="row" style="border-top:1px solid var(--c9-line);padding-top:10px"><select class="gp" style="width:auto;max-width:280px">' + progOpts() + '</select><select class="gk" style="width:auto"><option value="onetime">One-Time</option><option value="online">Online</option><option value="premium">Premium</option><option value="trial">Free trial</option></select><input type="number" class="gw" min="1" max="52" value="10" style="width:80px" aria-label="weeks"><span class="muted">weeks</span><label class="muted"><input type="checkbox" class="gn"> email them</label><button class="btn sm gadd">Give program</button></div></div>'
+    + (S ? '<div class="box"><h3>Subscription</h3><p style="margin:0">' + esc(S.status) + (S.active ? ' · access until ' + fmt(S.paidUntil) : ' · not active') + ' · ' + S.coaches + ' coach' + (S.coaches > 1 ? 'es' : '') + '</p><p class="muted" style="margin:6px 0 0">Extra weeks extend access. Mollie still bills on its own date — skip or refund a payment in Mollie.</p><div class="row"><button class="btn ghost sm sw" data-w="1">+1 week</button><button class="btn ghost sm sw" data-w="2">+2</button><button class="btn ghost sm sw" data-w="4">+4</button></div></div>' : '')
+    + '<div class="box wide"><h3>Intake &amp; coaches</h3>' + (c.intake ? '<p style="margin:0">' + esc(intakeLine(c.intake)) + '</p>' + (c.intake.medical ? '<p class="note" style="margin:8px 0 0;background:#F9E6DF"><b>Medical history:</b> ' + esc(c.intake.medicalDetail || 'no detail given') + ' — review before their plan goes out.</p>' : '') : '<p class="muted" style="margin:0">No intake yet.</p>')
+      + '<p class="muted" style="margin:8px 0 0">Coaches: ' + esc((c.coaches || []).join(', ') || '–') + ' · Consent: ' + consentLine(c.consent) + '</p></div>'
+    + '<div class="box wide"><h3>Chat with coach</h3>' + ((c.chat || []).length ? (c.chat || []).map(function(m){ var who = m.role === 'user' ? (m.to === 'michael' ? 'Client → you' : 'Client') : m.role === 'michael' ? 'You' : (m.coach || 'Coach');
+        return '<div class="msg" style="' + (m.role === 'user' ? '' : 'color:var(--c9-muted)') + '"><b style="color:var(--c9-ink)">' + esc(who) + '</b> · <small>' + fmt(m.at) + '</small><br>' + esc(m.text).slice(0, 600) + '</div>'; }).join('') : '<p class="muted" style="margin:0">No chat yet.</p>')
+      + ((c.coachNotes || []).length ? '<p class="muted" style="margin:10px 0 4px"><b>Shared coach notes</b></p>' + c.coachNotes.map(function(n){ return '<div class="muted" style="font-size:13px">' + fmt(n.at) + ' · ' + esc(n.by) + ': ' + esc(n.text) + '</div>'; }).join('') : '')
+      + '<p class="muted" style="margin:8px 0 0">Reply with <b>Message the client</b> above: it shows in their chat as you.</p></div>'
+    + '<div class="box"><h3>Personal discount</h3><p class="muted" style="margin:0 0 6px">A code only this client can use, once.</p><div class="row"><select class="pdK" style="width:auto"><option value="steps:1">1 Fibonacci step</option><option value="steps:2">2 steps</option><option value="percent:10">10% off</option><option value="percent:21">21% off</option><option value="percent:33">33% off</option></select><select class="pdT" style="width:auto"><option value="subscription">Subscription</option><option value="one-time">One-Time</option><option value="premium">Premium</option></select></div><div class="row"><label class="muted"><input type="checkbox" class="pdN" checked> email it to them</label><button class="btn sm pdGo">Create code</button></div><p class="muted pdOut" style="margin:6px 0 0">' + (PDOUT[id] || '') + '</p></div>'
+    + '<div class="box"><h3>Access</h3>' + (c.paused ? '<p style="margin:0"><span class="pill pz">Paused</span> ' + esc(c.pausedNote || '') + '</p><div class="row"><button class="btn sm pres">Resume access</button></div>'
+      : '<p class="muted" style="margin:0">Pausing switches off every program and the Subscription view until you resume. Nothing is deleted.</p><div class="row"><input class="pzn" placeholder="Note the client sees (optional)" style="flex:1"><button class="btn ghost sm ppz">Pause access</button></div>') + '</div>'
+    + '<div class="box"><h3>History</h3><ul class="hist">' + hist + '</ul></div>'
+    + '<div class="box danger"><h3>Remove client</h3><p class="muted" style="margin:0">Cancels a live Subscription in Mollie and deletes their profile, programs, logs, reports and messages. Paid orders stay for your bookkeeping. This can’t be undone.</p><div class="row"><input class="dc" placeholder="Type ' + esc(c.email) + '" style="flex:1"><button class="btn red sm ddel">Remove</button></div></div>'
+    + '<p class="cmsg mgmsg wide" hidden></p></div>'; }
+document.addEventListener('click', function(e){ var t = e.target, box = t.closest && t.closest('.mg'), id = box && box.dataset.c;
+  if (t.classList.contains('mgo')) { var cid = t.dataset.c, row = $('mgr-' + cid); row.hidden = !row.hidden; if (row.hidden) delete OPEN[cid]; else { OPEN[cid] = 1; manage(cid); } return; }
+  if (!id) return; var q = function(s){ return box.querySelector(s); };
+  if (t.classList.contains('psave')) act(id, {action: 'profile', name: q('.pn').value, note: q('.po').value}, 'Profile saved.');
+  if (t.classList.contains('msend')) { if (!q('.mt').value.trim()) return; act(id, {action: 'message', text: q('.mt').value, program: q('.mp').value || null, notify: q('.mn').checked}, 'Sent — the client sees it now.'); }
+  if (t.classList.contains('mdel')) { e.preventDefault(); act(id, {action: 'unmessage', id: t.dataset.m}, 'Message deleted.'); }
+  if (t.classList.contains('mw')) act(id, {action: 'weeks', program: t.dataset.p, weeks: +t.dataset.w}, '+' + t.dataset.w + ' week' + (+t.dataset.w > 1 ? 's' : '') + ' added.');
+  if (t.classList.contains('mus')) { var d = box.querySelector('.mu[data-p="' + t.dataset.p + '"]'); act(id, {action: 'until', program: t.dataset.p, until: d && d.value ? d.value + 'T23:59:00Z' : null}, 'End date set.'); }
+  if (t.classList.contains('mrv') && confirm('Remove ' + ((cat[t.dataset.p] || {}).name || t.dataset.p) + ' from this client?')) act(id, {action: 'revoke', program: t.dataset.p}, 'Program removed.');
+  if (t.classList.contains('sw')) act(id, {action: 'subweeks', weeks: +t.dataset.w}, 'Subscription extended.');
+  if (t.classList.contains('ppz')) act(id, {action: 'pause', note: q('.pzn').value}, 'Access paused.');
+  if (t.classList.contains('pres')) act(id, {action: 'resume'}, 'Access resumed.');
+  if (t.classList.contains('gadd')) { var c = ALL.filter(function(x){ return x.id === id; })[0], pl = q('.gk').value, wk = Math.max(1, +q('.gw').value || 10), m = q('.mgmsg');
+    var call = pl === 'trial' ? api('/api/c9/admin/client', {action: 'weeks', client: id, program: q('.gp').value, weeks: wk, notify: q('.gn').checked})
+      : api('/api/c9/admin/grant', {email: c.email, program: q('.gp').value, plan: pl, days: wk * 7, notify: q('.gn').checked});
+    call.then(function(j){ m.hidden = false; m.className = 'cmsg mgmsg' + (j.__ok ? ' good' : ''); m.textContent = j.__ok ? 'Program given.' : (j.error || 'Something went wrong.'); if (j.__ok) refresh(id); }); }
+  if (t.classList.contains('ddel')) { var c2 = ALL.filter(function(x){ return x.id === id; })[0];
+    if (q('.dc').value.trim().toLowerCase() !== String(c2.email).toLowerCase()) { var m3 = q('.mgmsg'); m3.hidden = false; m3.className = 'cmsg mgmsg'; m3.textContent = 'Type the client’s email exactly to confirm.'; return; }
+    if (!confirm('Remove ' + c2.email + ' for good?')) return;
+    api('/api/c9/admin/client', {action: 'delete', client: id, confirm: q('.dc').value}).then(function(j){ if (!j.__ok) { var m4 = q('.mgmsg'); m4.hidden = false; m4.className = 'cmsg mgmsg'; m4.textContent = j.error || 'Could not remove.'; return; }
+      delete OPEN[id]; ALL = ALL.filter(function(x){ return x.id !== id; }); draw(); }); }
+});
+/* ---------- Admin team ---------- */
+function loadTeam(){ api('/api/c9/admin/team').then(function(j){ if (!j.__ok) return; var owner = j.role === 'owner';
+  $('tf').hidden = !owner; if (!owner) $('teamNote').textContent = 'Who can log in to admin. Only the owner can add or remove admins.';
+  $('teamList').innerHTML = '<table><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>' + j.team.map(function(a){
+    var act = owner && a.role !== 'owner' ? (a.status !== 'active' ? '<button type="button" class="btn ghost sm" data-tr="' + esc(a.email) + '">Resend invite</button> ' : '') + '<button type="button" class="btn ghost sm" data-tx="' + esc(a.email) + '">Remove access</button>' : (a.email === j.me ? '<small>you</small>' : '');
+    return '<tr><td>' + esc(a.name) + '</td><td>' + esc(a.email) + '</td><td>' + (a.role === 'owner' ? 'Owner' : 'Admin') + '</td><td><span class="pill' + (a.status === 'active' ? '' : ' pz') + '">' + esc(a.status) + '</span>' + (a.lastLogin ? '<br><small>last login ' + fmt(a.lastLogin) + '</small>' : '') + '</td><td>' + act + '</td></tr>'; }).join('') + '</table>'; }); }
+function teamMsg(t, good, link){ var m = $('tfMsg'); m.hidden = false; m.className = 'cmsg' + (good ? ' good' : ''); m.textContent = t; if (link) { m.textContent += ' Email isn’t set up, so send them this link yourself: '; var a = document.createElement('a'); a.href = link; a.textContent = 'invite link'; m.appendChild(a); } }
+$('tf').onsubmit = function(e){ e.preventDefault(); teamMsg('Sending…', true);
+  api('/api/c9/admin/team', { action: 'invite', email: $('tfEmail').value.trim(), name: $('tfName').value.trim() }).then(function(j){
+    if (j.__ok) { teamMsg(j.mailed ? 'Invite sent.' : 'Added.', true, j.link); $('tf').reset(); loadTeam(); } else teamMsg(j.error || 'Something went wrong.'); }); };
+document.addEventListener('click', function(e){ var t = e.target;
+  if (t.dataset && t.dataset.tx && confirm('Remove admin access for ' + t.dataset.tx + '? They’re logged out straight away.')) api('/api/c9/admin/team', { action: 'remove', email: t.dataset.tx }).then(loadTeam);
+  if (t.dataset && t.dataset.tr) api('/api/c9/admin/team', { action: 'resend', email: t.dataset.tr }).then(function(j){ teamMsg(j.__ok ? (j.mailed ? 'New invite sent. The old link no longer works.' : 'New link made.') : (j.error || 'Failed.'), j.__ok, j.link); loadTeam(); });
+});
+loadTeam();
+
+/* ---------- Promotions ---------- */
+$('pfProg').insertAdjacentHTML('beforeend', progOpts());
+var HINT = { steps: '1 step = the Golden discount (about 38% off). 2 steps: €55 → €21.', percent: '1 to 90%.', amount: 'Euros off, e.g. 10.' };
+$('pfKind').onchange = function(){ $('pfHint').textContent = HINT[this.value]; $('pfVal').value = this.value === 'steps' ? 1 : this.value === 'percent' ? 21 : 10; };
+function promoLine(p){ var how = p.kind === 'steps' ? p.value + ' Fibonacci step' + (p.value > 1 ? 's' : '') : p.kind === 'percent' ? p.value + '%' : '€' + p.value;
+  var where = p.tiers.map(function(t){ return t === 'one-time' ? 'One-Time' : t.charAt(0).toUpperCase() + t.slice(1); }).join(', ') + (p.programs.length ? ' · ' + p.programs.map(function(x){ return (cat[x] || {}).name || x; }).join(', ') : '');
+  var lim = (p.maxUses ? p.uses + ' of ' + p.maxUses + ' used' : p.uses + ' used') + (p.endsAt ? ' · until ' + fmt(p.endsAt) : '') + (p.forEmail ? ' · only ' + esc(p.forEmail) : '') + (p.tiers.indexOf('subscription') >= 0 ? ' · subscription: ' + (p.subscription === 'once' ? 'first month' : 'every month') : '');
+  var expired = p.endsAt && new Date(p.endsAt) < new Date(), full = p.maxUses && p.uses >= p.maxUses;
+  var st = !p.active ? 'Paused' : expired ? 'Expired' : full ? 'Used up' : 'Live';
+  return '<tr><td><b style="letter-spacing:.06em">' + esc(p.code) + '</b><br><small>' + esc(p.label) + '</small></td><td>' + esc(how) + '<br><small>' + esc(where) + '</small></td><td><small>' + lim + '</small></td><td><span class="pill' + (st === 'Live' ? '' : ' pz') + '">' + st + '</span></td><td><button type="button" class="btn ghost sm" data-pt="' + esc(p.code) + '">' + (p.active ? 'Pause' : 'Resume') + '</button> <button type="button" class="btn ghost sm" data-pd="' + esc(p.code) + '">Delete</button></td></tr>'; }
+function loadPromos(){ api('/api/c9/admin/promos').then(function(j){ if (!j.__ok) return; var P = j.promos || [];
+  $('promoList').innerHTML = P.length ? '<table><tr><th>Code</th><th>Discount</th><th>Use</th><th>Status</th><th></th></tr>' + P.map(promoLine).join('') + '</table>' : '<p class="muted">No codes yet.</p>'; }); }
+$('pf').onsubmit = function(e){ e.preventDefault(); var m = $('pfMsg'); m.hidden = false; m.className = 'cmsg'; m.textContent = 'Saving…';
+  var body = { action: 'create', code: $('pfCode').value, label: $('pfLabel').value, kind: $('pfKind').value, value: +$('pfVal').value,
+    tiers: Array.prototype.filter.call(document.querySelectorAll('.pfT'), function(c){ return c.checked; }).map(function(c){ return c.value; }),
+    subscription: $('pfSub').value, programs: $('pfProg').value ? [$('pfProg').value] : [], maxUses: $('pfMax').value || null, endsAt: $('pfEnd').value || null,
+    forEmail: $('pfFor').value.trim() || null, notify: $('pfNotify').checked };
+  api('/api/c9/admin/promos', body).then(function(j){ m.className = 'cmsg' + (j.__ok ? ' good' : ''); m.textContent = j.__ok ? 'Code ' + j.promo.code + ' is live.' + (j.mailed ? ' Emailed to the client.' : '') : (j.error || 'Something went wrong.');
+    if (j.__ok) { $('pf').reset(); $('pfHint').textContent = HINT.steps; loadPromos(); } }); };
+document.addEventListener('click', function(e){ var t = e.target;
+  if (t.dataset && t.dataset.pt) api('/api/c9/admin/promos', { action: 'toggle', code: t.dataset.pt }).then(loadPromos);
+  if (t.dataset && t.dataset.pd && confirm('Delete code ' + t.dataset.pd + '? Clients can no longer use it.')) api('/api/c9/admin/promos', { action: 'delete', code: t.dataset.pd }).then(loadPromos);
+  if (t.classList && t.classList.contains('pdGo')) { var box = t.closest('.mg'), id = box.dataset.c, c = ALL.filter(function(x){ return x.id === id; })[0], kv = box.querySelector('.pdK').value.split(':');
+    var first = (c.name || c.email).split(/[ @]/)[0].toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'C9', code = 'C9-' + first + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var end = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10), tier = box.querySelector('.pdT').value;
+    api('/api/c9/admin/promos', { action: 'create', code: code, kind: kv[0], value: +kv[1], tiers: [tier], subscription: 'once', forEmail: c.email, endsAt: end, maxUses: 1, notify: box.querySelector('.pdN').checked, label: 'Personal discount' })
+      .then(function(j){ var o = box.querySelector('.pdOut'); PDOUT[id] = o.innerHTML = j.__ok ? 'Code <b>' + esc(j.promo.code) + '</b> · valid 30 days' + (j.mailed ? ' · emailed' : '') : esc(j.error || 'Could not create.'); if (j.__ok) { loadPromos(); refresh(id); } }); }
+});
+loadPromos();
+
 /* ---------- Focus Sessions (coach only — the client only sees what you assign) ---------- */
 var FX = {};
 function dayName(w, d){ return 'Week ' + w + ' · Day ' + d; }
@@ -155,5 +351,51 @@ document.addEventListener('submit', function(e){ var f = e.target; if (!f.classL
 load();
 
 </script>
+
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
 </body>
 </html>

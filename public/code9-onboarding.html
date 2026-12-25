@@ -205,6 +205,9 @@ body{margin:0;background:var(--g)}
       <p class="note" id="docNote" hidden style="border-color:var(--gold-d)">Because of your medical history we recommend <b>Premium</b>: a real coach reviews your plan before it reaches you.</p>
       <p class="err" id="e4" role="alert"></p>
     </div>
+    <div class="card" id="codeCard"><label class="lbl" for="pc" style="margin:0 0 6px">Have a code?</label>
+      <div class="row"><input id="pc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="E.g. C9WELCOME" style="text-transform:uppercase"><button class="btn ghost" type="button" id="pcGo">Apply</button></div>
+      <p class="note" id="pcMsg" hidden></p></div>
     <p class="pay" id="payNote">Secure payment by Mollie: iDEAL, card, Apple Pay, Bancontact and more.</p>
     <p class="pay"><a class="lnk" id="studentLink" href="#">Student? Get the student price →</a></p>
   </section>
@@ -242,6 +245,7 @@ body{margin:0;background:var(--g)}
   if (q.get('program') && cat[q.get('program')]) S.program = q.get('program');
   if (q.get('coaches')) S.nc = Math.min(3, Math.max(1, +q.get('coaches') || 1));
   S.tier = S.tier || 'one-time'; S.nc = S.nc || 1; S.step = 1; S.coachIds = S.coachIds || [];
+  if (q.get('code')) S.code = q.get('code').toUpperCase().replace(/[^A-Z0-9-]/g, '');
   var I = S.intake || {}, ME = null, SRV = null, LINE = null, starterOnly = false;
   var quiz = rd('c9-finder');                      // answers from Find Your Program, used to pre-fill
   if (quiz && !S.intake) { I = { goal: quiz.goal, exp: +quiz.exp || undefined, days: +quiz.days || undefined, place: quiz.place, meno: quiz.meno }; }
@@ -276,10 +280,10 @@ body{margin:0;background:var(--g)}
     var prog = S.program && cat[S.program] ? S.program : '';
     var tier = S.tier === 'one-time' && !prog ? null : S.tier;
     if (!tier) { $('price').innerHTML = '<small>Pick a program to see the price</small>'; LINE = null; nextLabel(); return; }
-    var url = '/cart?tier=' + tier + (prog ? '&program=' + encodeURIComponent(prog) : '') + (tier === 'subscription' ? '&coaches=' + S.nc : '');
+    var url = '/cart?tier=' + tier + (prog ? '&program=' + encodeURIComponent(prog) : '') + (tier === 'subscription' ? '&coaches=' + S.nc : '') + (S.code && S.step === 4 ? '&code=' + encodeURIComponent(S.code) : '');
     api(url).then(function(j){
       if (!j.__ok || !j.line) { $('price').innerHTML = '<small>' + esc(j.error || 'Price not available') + '</small>'; LINE = null; nextLabel(); return; }
-      LINE = j.line; var L = LINE;
+      LINE = j.line; var L = LINE; codeMsg(j.code);
       var per = L.billing === 'monthly' ? ' / month' : L.billing === 'free' ? '' : ' once';
       var tag = L.stage === 'founding' ? 'OG 33 price · ' : '';
       $('price').innerHTML = (L.listCents ? '<s>' + eur(L.listCents) + '</s>' : '') + '<b>' + (L.cents ? eur(L.cents) : '€0') + '</b><small>' + esc(per) + '</small><small>' + esc(tag + (prog && cat[prog] ? cat[prog].name : L.title.replace(/^Code9 /, ''))) + '</small>';
@@ -320,7 +324,7 @@ body{margin:0;background:var(--g)}
     var c = $('cd').value.trim(); err('e1');
     if (!/^\d{6}$/.test(c)) { err('e1', 'The code has 6 digits.'); return; }
     $('verify').disabled = true;
-    api('/login/verify', { code: c }).then(function(j){ $('verify').disabled = false;
+    api('/login/verify', { code: c, email: $('em').value.trim() }).then(function(j){ $('verify').disabled = false;
       if (!j.__ok) { err('e1', j.error || 'That code didn’t work.'); return; }
       boot(function(){ $('nm').focus(); }); });
   };
@@ -440,18 +444,29 @@ body{margin:0;background:var(--g)}
     if (i && i.meno === 'unsaid') rows.push(['Menopause', 'Not said · change any time in your account']);
     $('rows').innerHTML = rows.map(function(r){ return '<li><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></li>'; }).join('');
     var paid = S.tier !== 'free', med = !!(i && i.medical), self = S.tier === 'one-time';
-    $('legal').hidden = !paid; $('payNote').hidden = !paid; $('studentLink').parentNode.hidden = !paid || S.tier === 'premium';
+    $('legal').hidden = !paid; $('payNote').hidden = !paid; $('codeCard').hidden = !paid; $('pc').value = S.code || ''; $('studentLink').parentNode.hidden = !paid || S.tier === 'premium';
     $('kWRow').hidden = !paid; $('kDocRow').hidden = !(med && self); $('docNote').hidden = !(med && self);
     $('studentLink').href = 'code9-cart.html?tier=' + S.tier + (S.program ? '&program=' + encodeURIComponent(S.program) : '') + (S.tier === 'subscription' ? '&coaches=' + S.nc : '') + '&code=C9STUDY';
     price();
   }
+  function codeMsg(c){
+    var m = $('pcMsg'); if (!m) return;
+    if (!c) { m.hidden = true; return; }
+    m.hidden = false;
+    if (c.status === 'applied') { m.innerHTML = '✓ ' + esc(c.message) + ' <button class="lnk" type="button" id="pcRm">Remove</button>'; m.style.borderColor = 'var(--gold)'; $('pcRm').onclick = function(){ S.code = ''; $('pc').value = ''; save(); price(); }; return; }
+    m.style.borderColor = '';
+    if (c.status === 'needs_student') { m.innerHTML = 'That’s the student code. <a class="lnk" href="code9-cart.html?tier=' + S.tier + (S.program ? '&program=' + encodeURIComponent(S.program) : '') + (S.tier === 'subscription' ? '&coaches=' + S.nc : '') + '&code=C9STUDY">Confirm your student email →</a>'; return; }
+    m.textContent = c.message || 'That code isn’t valid.';
+  }
+  $('pcGo').onclick = function(){ S.code = $('pc').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, ''); save(); if (!S.code) { codeMsg(null); price(); return; } price(); };
+  $('pc').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); $('pcGo').onclick(); } });
   function pay(){
     err('e4'); var paid = S.tier !== 'free';
     if (paid && !$('kT').checked) { err('e4', 'Please accept the terms.'); $('kT').focus(); return; }
     if (paid && !$('kW').checked) { err('e4', 'Please tick the box to start right away.'); $('kW').focus(); return; }
     if (!$('kDocRow').hidden && !$('kDoc').checked) { err('e4', 'Please confirm you’ve checked with your doctor or physio.'); $('kDoc').focus(); return; }
     busy(true); $('next').textContent = 'One moment…';
-    api('/checkout', { tier: S.tier, program: S.program || null, coaches: S.nc, coachIds: S.tier === 'subscription' ? S.coachIds : undefined,
+    api('/checkout', { tier: S.tier, program: S.program || null, coaches: S.nc, coachIds: S.tier === 'subscription' ? S.coachIds : undefined, code: LINE && LINE.discount ? LINE.discount.code : undefined,
       consent: { terms: $('kT').checked, waiver: $('kW').checked, doctor: $('kDoc').checked } }).then(function(j){
       if (j.checkoutUrl) { location.href = j.checkoutUrl; return; }
       if (j.redirect) { location.href = j.redirect; return; }

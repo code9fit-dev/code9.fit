@@ -72,11 +72,15 @@ body{margin:0;background:var(--c9-cream)}
 .c9 table{width:100%;border-collapse:collapse;font-size:14px}
 .c9 td,.c9 th{text-align:left;padding:10px 8px;border-top:1px solid var(--c9-line);vertical-align:top;color:var(--c9-ink)}
 .c9 th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c9-gold-d);border-top:0}
+.c9 .pl{display:block;font-weight:600;color:var(--c9-ink);font-size:14.5px;margin:8px 0 4px}
+.c9 .pin{width:100%;min-height:46px;padding:10px 14px;border:1px solid #CFC7B8;border-radius:12px;font:inherit;box-sizing:border-box}
+.c9 .pbtn{min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:700;cursor:pointer}
+.c9 .pmsg{font-size:14px;margin-left:8px}
 </style>
 </head>
 <body>
 <div class="c9">
-<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a><a class="back" href="code9-find-your-program.html">All programs</a></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="/">CODE<b>9</b> FITNESS</a><a class="back" href="code9-find-your-program.html">All programs</a></div></header>
 <main class="wrap">
   <div class="eyebrow">Your account</div>
   <h1>Your Code9.</h1>
@@ -91,9 +95,34 @@ function api(url, body){ return fetch(url, body === undefined ? {credentials:'sa
   .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.__ok = r.ok; j.__s = r.status; return j; }); }); }
 
 function fmt(d){ return d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}) : ''; }
+function label(p){
+  if (p.plan !== 'online') return 'Yours to keep · self-guided';
+  var who = p.trial ? 'Free trial' : p.kind === 'premium' ? 'Premium · with Michael' : 'Online · tracked with you';
+  return who + ' until ' + fmt(p.until) + (p.free && !p.trial ? ' · includes ' + p.free + ' free week' + (p.free > 1 ? 's' : '') : '');
+}
+function pwWire(j){
+  var f = document.getElementById('pwF'); if (!f) return;
+  api('/api/c9/password').then(function(x){ document.getElementById('pwCur').hidden = !x.needsCurrent; });
+  f.onsubmit = function(){ var m = document.getElementById('pwM'), cur = document.getElementById('pwC'), n = document.getElementById('pwN');
+    m.textContent = 'Saving…';
+    api('/api/c9/password', {password: n.value, current: cur && !document.getElementById('pwCur').hidden ? cur.value : undefined}).then(function(r){
+      if (!r.__ok) { m.textContent = r.error || 'Could not save.'; return; }
+      m.textContent = 'Saved. Next time log in with your email and this password.'; n.value = ''; if (cur) cur.value = ''; }); return false; };
+}
 function draw(j){
-  if (!j.loggedIn) { location.href = 'code9-login.html?next=' + encodeURIComponent('code9-account.html'); return; }
-  var h = '<div class="card"><h2>' + esc(j.email) + '</h2><p class="muted">Logged in on this device. <button class="lnk" id="out1">Log out</button></p></div>';
+  if (!j.loggedIn) { location.replace('code9-login.html?next=' + encodeURIComponent('code9-account.html')); return; }
+  var h = '<p style="margin:0 0 14px"><a class="lnk" href="code9-dashboard.html">← Back to my dashboard</a></p><div class="card"><h2>' + (j.name ? 'Hi ' + esc(j.name.split(' ')[0]) + '.' : esc(j.email)) + '</h2><p class="muted">' + (j.name ? esc(j.email) + ' · ' : '') + 'Logged in on this device. <button class="lnk" id="out1">Log out</button></p></div>';
+  if (j.paused) h += '<div class="card" style="background:#13201C;color:#F5F1EA;border-color:#13201C"><h2 style="color:#F5F1EA">Your access is paused</h2><p style="margin:0">' + (j.pausedNote ? esc(j.pausedNote) + ' ' : '') + 'Questions? Email <a href="mailto:code9.fit@proton.me" style="color:#B8915A">code9.fit@proton.me</a>.</p></div>';
+  h += '<div class="card"><h2>Your details</h2><p class="muted" style="margin:0">' + (j.intake ? esc(j.intake) : 'Not filled in yet. Your answers help us match your program and coaches.') + '</p><p style="margin:8px 0 0"><a class="lnk" href="code9-onboarding.html?edit=1">' + (j.intake ? 'Update my answers (incl. menopause, medical history)' : 'Add my answers') + ' →</a></p></div>';
+  h += '<div class="card" id="pwCard"><h2>Password</h2><p class="muted" style="margin:0 0 10px">' + (j.hasPassword ? 'You log in with your email and password. Forgot it? Log out and use an email code, then set a new one here.' : 'You don’t have a password yet: you log in with an email code. Create one to log in faster.') + '</p>'
+    + '<form id="pwF" onsubmit="return false"><input type="email" autocomplete="username" value="' + esc(j.email) + '" hidden>'
+    + '<div id="pwCur" hidden><label class="pl" for="pwC">Current password</label><input id="pwC" class="pin" type="password" autocomplete="current-password"></div>'
+    + '<label class="pl" for="pwN">' + (j.hasPassword ? 'New password' : 'Create a password') + '</label><input id="pwN" class="pin" type="password" autocomplete="new-password" minlength="10">'
+    + '<p class="muted" style="font-size:13px;margin:6px 0 10px">At least 10 characters.</p><button class="pbtn" type="submit" id="pwS">' + (j.hasPassword ? 'Change password' : 'Save password') + '</button> <span class="pmsg" id="pwM" role="status"></span></form></div>';
+  var Ms = j.messages || [];
+  if (Ms.length) h += '<div class="card" style="border-left:4px solid #B8915A"><h2>From your coach</h2><ul class="list">' + Ms.slice(0, 6).map(function(m){
+      var pn = m.program ? ((j.programs || []).concat(j.allPrograms || []).filter(function(p){ return p.id === m.program; })[0] || {}).name : '';
+      return '<li style="display:block"><div style="white-space:pre-line">' + esc(m.text) + '</div><small>' + fmt(m.at) + (pn ? ' · ' + esc(pn) : '') + '</small></li>'; }).join('') + '</ul></div>';
   var s = j.subscription;
   if (s) {
     h += '<div class="card"><h2>Subscription <span class="pill' + (s.active ? ' on' : '') + '">' + (s.status === 'canceled' ? (s.active ? 'Cancelled · active until ' + fmt(s.paidUntil) : 'Ended') : s.active ? 'Active' : esc(s.status)) + '</span></h2>' +
@@ -102,10 +131,10 @@ function draw(j){
   }
   var P = j.programs || [];
   h += '<div class="card"><h2>Your programs</h2>' + (P.length ? '<ul class="list">' + P.map(function(p){
-      return '<li><div>' + esc(p.name) + '<small>' + (p.plan === 'online' ? 'Premium · tracked with you until ' + fmt(p.until) : 'Yours to keep · self-guided') + '</small></div><a class="btn" href="' + p.url + '">Open</a></li>'; }).join('') + '</ul>'
+      return '<li><div>' + esc(p.name) + '<small>' + label(p) + '</small></div><a class="btn" href="' + p.url + '">Open</a></li>'; }).join('') + '</ul>'
     : (j.allPrograms && j.allPrograms.length ? '<p class="muted">Your Subscription opens every 9-week program below.</p>' : '<p class="muted">No programs yet. <a href="code9-find-your-program.html" style="color:#94703F;font-weight:600">Find your program →</a></p>')) + '</div>';
   if (j.allPrograms && j.allPrograms.length) h += '<div class="card"><h2>All programs (Subscription)</h2><ul class="list">' + j.allPrograms.map(function(p){ return '<li><div>' + esc(p.name) + '</div><a class="btn ghost" href="' + p.url + '">Open</a></li>'; }).join('') + '</ul></div>';
-  $('out').innerHTML = h;
+  $('out').innerHTML = h; pwWire(j);
   $('out1').onclick = function(){ try{ window.c9ClearOffline && window.c9ClearOffline(); if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('c9-clear'); }catch(e){}
     api('/api/c9/logout', {}).then(function(){ location.href = 'code9-find-your-program.html'; }); };
   var c = $('cancel'); if (c) c.onclick = function(){ if (c.dataset.sure !== '1') { c.dataset.sure = '1'; c.textContent = 'Yes, stop my payments'; return; }
@@ -114,5 +143,51 @@ function draw(j){
 api('/api/c9/me').then(draw);
 
 </script>
+
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
 </body>
 </html>

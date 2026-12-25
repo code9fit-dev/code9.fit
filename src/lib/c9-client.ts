@@ -1,11 +1,11 @@
 // Code9 · client login: email + 6-digit code (no passwords to forget or leak).
 //   1. POST /api/c9/login/start  { email }  → code emailed via Resend (valid 13 min), pending cookie c9_lv
-//   2. POST /api/c9/login/verify { code }   → signed cookie c9_client for 89 days = "who's logged in"
+//   2. POST /api/c9/login/verify { code, email } → signed cookie c9_client for 89 days = "who's logged in"
 // The client ID is stable per email (c9_ + 16 hex), so purchases, logs and reports follow the person on any device.
 import 'server-only';
 import { createHash, createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import type { NextRequest } from 'next/server';
-import { redis } from './c9-store';
+import { redis, getJSON, setJSON } from './c9-store';
 
 export const CLIENT_COOKIE = 'c9_client';
 export const LOGIN_COOKIE = 'c9_lv';
@@ -45,6 +45,49 @@ export function finishLogin(pending: string | undefined, code: string): (Client 
   if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
   const id = clientIdFor(p.e);
   return { id, email: p.e, cookie: pack({ e: p.e, id, exp: Date.now() + CLIENT_DAYS * 864e5, via: 'code', at: Date.now() }) };
+}
+
+/* Codes are ALSO kept on the server per email (hash only, last 3, 13 min), so a login works even when the browser
+   dropped the short-lived c9_lv cookie (privacy settings, Gmail/Instagram in-app browser, another tab, www vs no-www),
+   and an older code still works after "send a new code". 6 wrong tries for one email burns all its codes. */
+type Pending = { h: string; exp: number };
+const codesKey = (e: string) => 'c9:logincodes:' + clientIdFor(e);
+const failKey = (e: string) => 'c9:loginfail:' + clientIdFor(e);
+export async function rememberLoginCode(email: string, code: string) {
+  const e = cleanEmail(email), now = Date.now();
+  const list = ((await getJSON<Pending[]>(codesKey(e)).catch(() => null)) || []).filter((x) => x.exp > now);
+  list.push({ h: codeHash(e, code), exp: now + LOGIN_MINUTES * 60e3 });
+  await setJSON(codesKey(e), list.slice(-3), LOGIN_MINUTES * 60).catch(() => {});
+  await redis(['DEL', failKey(e)]).catch(() => {});
+}
+export type LoginResult = { ok: true; client: Client & { cookie: string } } | { ok: false; why: 'wrong' | 'expired' | 'locked' | 'no_email' };
+export async function verifyLoginCode(pending: string | undefined, emailIn: string, code: string): Promise<LoginResult> {
+  const digits = String(code || '').replace(/\D/g, '');
+  const viaCookie = finishLogin(pending, digits);
+  const fromCookie = (() => { try { const v = String(pending || ''); return JSON.parse(Buffer.from(v.split('.')[0], 'base64url').toString()).e || ''; } catch { return ''; } })();
+  const e = cleanEmail(emailIn || fromCookie);
+  const usedKey = 'c9:loginused:' + codeHash(e || viaCookie?.email || '', digits);
+  if (viaCookie && (!emailIn || cleanEmail(emailIn) === viaCookie.email)) {
+    const fresh = await redis(['SET', usedKey, '1', 'NX', 'EX', LOGIN_MINUTES * 60]).catch(() => 'OK');   // each code works once
+    if (fresh) { await redis(['DEL', codesKey(viaCookie.email)]).catch(() => {}); return { ok: true, client: viaCookie }; }
+    return { ok: false, why: 'expired' };
+  }
+  if (!e) return { ok: false, why: 'no_email' };
+  const fails = Number(await redis(['GET', failKey(e)]).catch(() => 0)) || 0;
+  if (fails >= 6) return { ok: false, why: 'locked' };
+  const all = (await getJSON<Pending[]>(codesKey(e)).catch(() => null)) || [];
+  const got = Buffer.from(codeHash(e, digits)), now = Date.now();
+  const hit = all.find((x) => { const w = Buffer.from(x.h); return w.length === got.length && timingSafeEqual(w, got); });
+  if (hit && hit.exp > now) {
+    await redis(['SET', usedKey, '1', 'EX', LOGIN_MINUTES * 60]).catch(() => {});
+    await redis(['DEL', codesKey(e)]).catch(() => {}); await redis(['DEL', failKey(e)]).catch(() => {});
+    const s = sessionFor(e, 'code'); return { ok: true, client: s };
+  }
+  if (hit) return { ok: false, why: 'expired' };
+  const n = Number(await redis(['INCR', failKey(e)]).catch(() => 1)) || 1;
+  if (n === 1) await redis(['EXPIRE', failKey(e), LOGIN_MINUTES * 60]).catch(() => {});
+  if (n >= 6) { await redis(['DEL', codesKey(e)]).catch(() => {}); return { ok: false, why: 'locked' }; }
+  return { ok: false, why: all.some((x) => x.exp > now) ? 'wrong' : 'expired' };
 }
 /** A logged-in session for an email (after a correct password). */
 export function sessionFor(email: string, via: 'password' | 'code' = 'password'): Client & { cookie: string } {

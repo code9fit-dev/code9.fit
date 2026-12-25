@@ -100,8 +100,8 @@ body{margin:0;background:var(--c9-cream)}
 </head>
 <body>
 <div class="c9">
-<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a>
-<nav aria-label="Sections"><a href="code9-find-your-program.html">Programs</a><a href="/coach/precision-nutrition-planner">Nutrition</a><a class="on" href="code9-pricing.html">Pricing</a><a id="c9acct" href="code9-login.html">Log in</a></nav></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="/">CODE<b>9</b> FITNESS</a>
+<nav aria-label="Sections"><a href="code9-find-your-program.html">Programs</a><a href="code9-nutrition.html">Nutrition</a><a href="code9-warm-up.html">Warm-Up</a><a class="on" href="code9-pricing.html">Pricing</a><a id="c9acct" href="code9-login.html">Log in</a></nav></div></header>
 
 <main class="wrap">
 <section class="hero">
@@ -119,8 +119,8 @@ body{margin:0;background:var(--c9-cream)}
     <h3>Free</h3>
     <p class="desc">Movement patterns, form cues and core definitions from any specialist. No card required.</p>
     <div class="price">€0</div><div class="sub">forever</div>
-    <ul><li>Exercise library and form cues</li><li>Find Your Program</li><li>1-day program preview</li></ul>
-    <a class="btn" data-tier="free" href="/onboarding?tier=Free">Start free</a>
+    <ul><li>Exercise library and form cues</li><li><a href="code9-warm-up.html" style="color:inherit">The Warm-Up Flow</a> · guide + <a href="code9-the-warm-up.pdf" download style="color:inherit">free PDF</a></li><li>Find Your Program</li><li>1-day program preview</li></ul>
+    <a class="btn" data-tier="free" href="code9-onboarding.html?tier=free">Start free</a>
   </article>
 
   <article class="tier">
@@ -128,7 +128,7 @@ body{margin:0;background:var(--c9-cream)}
     <p class="desc" id="oDesc">A complete 9-week program, online and as a PDF to keep. Self-guided: you train it on your own.</p>
     <div class="price" id="oPrice">€55</div><div class="sub" id="oSub">one payment</div>
     <ul><li id="oLen">Full 9-week program online</li><li>PDF download, yours to keep</li><li>Self-guided: no AI or coach check-ins</li></ul>
-    <a class="btn" data-tier="one-time" href="/onboarding?tier=One-Time">Choose One-Time</a>
+    <a class="btn" data-tier="one-time" href="code9-onboarding.html?tier=one-time">Choose One-Time</a>
   </article>
 
   <article class="tier">
@@ -139,7 +139,7 @@ body{margin:0;background:var(--c9-cream)}
       <button type="button" role="radio" aria-checked="true" data-c="1">1 coach</button><button type="button" role="radio" aria-checked="false" data-c="2">2</button><button type="button" role="radio" aria-checked="false" data-c="3">3</button>
     </div>
     <ul><li>Online program, tracked live</li><li>Adaptive AI coaching, weekly adjustments</li><li>Log at the gym, even offline: it syncs when you’re back online</li></ul>
-    <a class="btn" data-tier="subscription" href="/onboarding?tier=Subscription">Choose Subscription</a>
+    <a class="btn" data-tier="subscription" href="code9-onboarding.html?tier=subscription">Choose Subscription</a>
   </article>
 
   <article class="tier pro" id="premium">
@@ -150,7 +150,7 @@ body{margin:0;background:var(--c9-cream)}
     <div class="sub" id="pSub">*Premium = 9 weeks · €89 in one payment</div>
     <div id="pSpots" class="spots" hidden><span id="pSpotsTxt">33 OG spots</span><div class="meter"><i id="pMeter"></i></div></div>
     <ul><li>All Code9 coaches working as one</li><li>Human review at every phase</li><li>Focus sessions picked for you by Michael when your training needs them</li><li>Every set you log, seen by your coach (offline too)</li></ul>
-    <a class="btn" data-tier="premium" href="/onboarding?tier=Premium">Join the OG 33</a>
+    <a class="btn" data-tier="premium" href="code9-onboarding.html?tier=premium">Join the OG 33</a>
   </article>
 </section>
 <p class="note" id="pNote">All prices in euros, including BTW. Premium is one payment for the full 9 weeks.</p>
@@ -279,5 +279,51 @@ body{margin:0;background:var(--c9-cream)}
 })();
 </script>
 <script>/* c9me */(function(){ if(location.protocol === 'file:') return; fetch('/api/c9/me', {credentials:'same-origin', cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ var a = document.getElementById('c9acct'); if(a && j.loggedIn){ a.textContent = 'My account'; a.href = 'code9-account.html'; } }).catch(function(){}); })();</script>
+
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
 </body>
 </html>

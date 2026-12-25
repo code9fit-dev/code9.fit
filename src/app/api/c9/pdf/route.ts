@@ -26,7 +26,7 @@ function printable(text: string, font: PDFFont): string {
 export async function GET(req: NextRequest) {
   const id = req.nextUrl.searchParams.get('program') || '';
   if (!PROGRAMS[id]) return NextResponse.json({ error: 'Unknown program' }, { status: 404 });
-  const admin = adminFrom(req);
+  const admin = (await adminFrom(req));
   const lic = admin ? { name: 'Michael Moller (admin copy)' } : await pdfLicense(req, id);
   if (!lic) return NextResponse.json({ error: 'The PDF comes with a One-Time purchase of this program. Subscription and Premium are tracked online — log in on your program page (it works offline too).' }, { status: 403 });
 

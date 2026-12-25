@@ -2,9 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<base href="/">
+\g<0>
 <title>Code9 Essentials — Code9 Fitness</title>
 <meta name="description" content="Code9 Essentials: a 9-week plan for busy weeks — two or three full-body gym sessions of about 40 minutes, built on the big lifts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +17,7 @@
    Example (paste before this page's script, or have your platform inject it):
    window.C9_CONFIG = { access:"member", clientId:"C9-042", webhookUrl:"https://hooks.example.com/c9" };
 ============================================================================ */
-window.C9_CONFIG = Object.assign(window.C9_CONFIG || {}, {access:"member", role:"admin", loggedIn:true, tier:"premium", pdf:true, appUrl:"#", purchaseUrl:"#", subscribeUrl:"#", loginUrl:"#"});
+window.C9_CONFIG = Object.assign(window.C9_CONFIG || {}, {access:"member", role:"admin", loggedIn:true, tier:"premium", pdf:true, appUrl:"#", purchaseUrl:"#", subscribeUrl:"#", loginUrl:"#", gifBase:"code9-exercise-gifs/"});
 window.c9Gif = (k, label) => `<span class="c9-anim" data-anim="${k}" data-label="${label}"></span>`;
 window.c9GifFail = img => { const sp = document.createElement("span"); sp.className = "c9-anim"; sp.dataset.anim = img.dataset.k; sp.dataset.label = img.dataset.label || ""; img.replaceWith(sp); if(window.C9Anim) C9Anim.scan(sp.parentNode); };
 </script>
@@ -815,7 +813,7 @@ window.c9ApplyPlan = function(){ var ot = window.c9OneTime(), root = document.qu
 
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="#c9-top">CODE<b>9</b> FITNESS</a>
+    <a class="logo" href="/">CODE<b>9</b> FITNESS</a>
     <nav aria-label="Sections">
       <a href="#overview">Overview</a>
       <a href="#nutrition">Nutrition</a>
@@ -976,12 +974,12 @@ window.c9ApplyPlan = function(){ var ot = window.c9OneTime(), root = document.qu
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#c9-top" style="font-size:18px">CODE<b>9</b> FITNESS</a>
+    <a class="logo" href="/" style="font-size:18px">CODE<b>9</b> FITNESS</a>
     <span>Code9 Essentials · <a href="code9-warm-up.html" style="color:inherit">The Warm-Up</a> · <a href="code9-terms.html" style="color:inherit">Terms</a> · <a href="code9-privacy.html" style="color:inherit">Privacy</a></span>
   </div>
 </footer>
 <div class="c9adm" role="note"><b>Admin view</b><span>Full program · all weeks unlocked</span><a href="/code9-admin.html">All programs</a></div>
-<div class="demo" id="demo" role="dialog" aria-modal="true" aria-label="Exercise demo" hidden>
+\1 role="dialog" aria-modal="true" aria-label="Exercise demo" hidden>
   <div class="dmcard"><button type="button" class="dmclose" aria-label="Close">✕</button>
     <div class="dmanim"></div>
     <div class="dmtxt"><small>Exercise demo</small><h3 class="dmname"></h3><span class="dmtarget"></span><p class="dmnote"></p><div class="dmcues" hidden><small>Coaching cues</small><ol></ol></div><div class="dminfo" hidden></div><a class="dmlib" href="code9-exercise-library.html">Open the exercise library →</a></div>
@@ -1032,6 +1030,7 @@ const EX = {
    {hip:[83,150],phi:0,arms:{far:H(66,126),near:H(70,126)},legs:{far:K(130,175),near:K(134,175)}}]},
  calf:{dur:2, toeGround:true, f:[P({}), P({hip:[95,96],legs:{far:K(90,167),near:K(100,167)}})]},
  heelBounce:{dur:.75, toeGround:true, f:[P({}), P({hip:[95,97],legs:{far:K(90,168),near:K(100,168)}})]},
+ heelDrop:{dur:2.4, toeGround:true, f:[P({}), P({hip:[95,96.5],legs:{far:K(90,167.5),near:K(100,167.5)}}), P({hip:[95,96],legs:{far:K(90,167),near:K(100,167)}}), P({hip:[95,96],legs:{far:K(90,167),near:K(100,167)}}), P({}), P({})]},
  sideRaise:{dur:2.4, front:true, f:[
    {hip:[100,104],phi:0,arms:{far:{t:[82,102],b:1},near:{t:[118,102],b:-1}},legs:{far:{t:[92,175],b:1},near:{t:[108,175],b:-1}}},
    {hip:[97,104],phi:-6,arms:{far:{t:[80,102],b:1},near:{t:[116,100],b:-1}},legs:{far:{t:[90,175],b:1},near:{t:[156,148],b:-1}}}]},
@@ -1128,9 +1127,6 @@ const EX = {
  steadyRun:{dur:.9, f:[
    P({hip:[98,102],phi:8,arms:{far:{t:[124,80],b:1},near:{t:[80,104],b:1}},legs:{near:K(124,170),far:K(72,172)}}),
    P({hip:[98,102],phi:8,arms:{far:{t:[80,104],b:1},near:{t:[124,80],b:1}},legs:{near:K(72,172),far:K(124,170)}})]},
- deadHang:{dur:3, props:['pullbar','noGround'], f:[
-   {hip:[98,112],phi:2,arms:{far:{t:[94,10],b:1},near:{t:[102,10],b:1}},legs:{far:K(90,180),near:K(94,182)}},
-   {hip:[98,107],phi:3,arms:{far:{t:[94,10],b:1},near:{t:[102,10],b:1}},legs:{far:K(90,176),near:K(94,178)}}]},
  skiErg:{dur:1.8, f:[
    P({hip:[95,104],phi:-2,arms:{far:H(106,12),near:H(110,10)},legs:{far:K(90,175),near:K(100,175)}}),
    {hip:[84,113],phi:42,arms:{far:H(110,118),near:H(114,116)},legs:{far:K(90,175),near:K(100,175)}}]},
@@ -1149,9 +1145,30 @@ const EX = {
    {hip:[80,166],phi:92,arms:{far:H(150,174),near:H(152,174)},legs:{far:K(12,172),near:{t:[64,128],b:-1}}},
    {hip:[80,170],phi:90,arms:{far:H(150,174),near:H(152,174)},legs:{far:K(12,172),near:K(10,172)}},
    {hip:[80,166],phi:92,arms:{far:H(150,174),near:H(152,174)},legs:{far:{t:[64,128],b:-1},near:K(10,172)}}]},
- torsoSwing:{dur:2.4, front:true, trail:['near.hand'], f:[
-   {hip:[101,106],phi:2,yaw:30,arms:{far:{t:[136,74],b:1},near:{t:[140,70],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}},
-   {hip:[99,106],phi:-2,yaw:30,arms:{far:{t:[60,70],b:1},near:{t:[64,74],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}}]},
+ rockBack:{dur:3.2, freeTorso:true, f:[
+   {hip:[85,140],phi:75,arms:{far:H(121,175),near:H(126,175)},legs:{far:K(58,175),near:K(58,175)}},
+   {hip:[62,160],phi:54,arms:{far:H(121,175),near:H(126,175)},legs:{far:K(58,175),near:K(58,175)}}]},
+ threadNeedle:{dur:4, freeTorso:true, trail:['near.hand'], f:[
+   {hip:[85,140],phi:75,arms:{far:H(125,175),near:H(126,175)},legs:{far:K(54,175),near:K(50,175)}},
+   {hip:[82,143],phi:77,arms:{far:H(125,175),near:{t:[98,164],b:1}},legs:{far:K(54,175),near:K(50,175)}},
+   {hip:[85,140],phi:75,arms:{far:H(125,175),near:H(126,175)},legs:{far:K(54,175),near:K(50,175)}},
+   {hip:[86,139],phi:71,arms:{far:H(125,175),near:{t:[133,69],b:1}},legs:{far:K(54,175),near:K(50,175)}}]},
+ inchworm:{dur:6.4, f:[
+   {hip:[60,104],phi:0,arms:{far:{t:[58,152],b:1},near:{t:[62,152],b:1}},legs:{far:K(56,175),near:K(64,175)}},
+   {hip:[48,106],phi:124,arms:{far:H(78,174),near:H(82,174)},legs:{far:K(56,175),near:K(64,175)}},
+   {hip:[88,120],phi:104,arms:{far:H(138,174),near:H(142,174)},legs:{far:K(57,175),near:K(63,175)}},
+   {hip:[122,150],phi:80,arms:{far:H(188,174),near:H(192,174)},legs:{far:K(60,174),near:K(58,174)}},
+   {hip:[88,120],phi:104,arms:{far:H(138,174),near:H(142,174)},legs:{far:K(57,175),near:K(63,175)}},
+   {hip:[48,106],phi:124,arms:{far:H(78,174),near:H(82,174)},legs:{far:K(56,175),near:K(64,175)}}]},
+ legSwing:{dur:1.6, trail:['near.toe'], f:[
+   {hip:[96,104],phi:-2,arms:{far:{t:[140,96],b:1},near:{t:[100,150],b:1}},legs:{far:K(92,175),near:{t:[161,134],b:-1}}},
+   {hip:[98,104],phi:4,arms:{far:{t:[140,96],b:1},near:{t:[100,150],b:1}},legs:{far:K(92,175),near:{t:[44,152],b:-1}}}]},
+ deadHang:{dur:3.2, front:true, props:['pullbar','noGround'], f:[
+   {hip:[100,106],phi:0,arms:{far:{t:[82,10],b:1},near:{t:[118,10],b:-1}},legs:{far:{t:[97,177],b:1},near:{t:[103,177],b:-1}}},
+   {hip:[100,103],phi:0,arms:{far:{t:[82,10],b:1},near:{t:[118,10],b:-1}},legs:{far:{t:[97,174],b:1},near:{t:[103,174],b:-1}}}]},
+ torsoSwing:{dur:2.2, front:true, trail:['near.hand'], f:[
+   {hip:[103,106],phi:3,yaw:25,arms:{far:{t:[140,116],b:1},near:{t:[144,112],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}},
+   {hip:[97,106],phi:-3,yaw:25,arms:{far:{t:[56,84],b:1},near:{t:[60,80],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}}]},
  kbSwing:{dur:1.5, props:['kettlebell'], f:[
    {hip:[80,112],phi:58,arms:{far:H(98,136),near:H(100,134)},legs:{far:K(92,175),near:K(100,175)}},
    {hip:[95,104],phi:-4,arms:{far:H(144,62),near:H(146,60)},legs:{far:K(92,175),near:K(100,175)}}]},
@@ -1976,7 +1993,7 @@ function guardReach(ex){
     const knees = ex.f.map(F => solve(Object.assign({}, F, {yaw: F.yaw || 0}), ex).limbs.near.kn);
     if(knees.every(k => k[1] >= FLOOR - 1.5)){
       const k0 = knees[0];
-      ex.f.forEach(F => { const d = nrm([F.hip[0]-k0[0], F.hip[1]-k0[1]]); F.hip = [k0[0] + d[0]*(L.th - .01), k0[1] + d[1]*(L.th - .01)]; if(Math.abs(F.phi) >= 45 && !(ex.props || []).includes('wheel')) F.phi = Math.atan2(d[0], -d[1]) * 180/Math.PI; });
+      ex.f.forEach(F => { const d = nrm([F.hip[0]-k0[0], F.hip[1]-k0[1]]); F.hip = [k0[0] + d[0]*(L.th - .01), k0[1] + d[1]*(L.th - .01)]; if(Math.abs(F.phi) >= 45 && !(ex.props || []).includes('wheel') && !ex.freeTorso) F.phi = Math.atan2(d[0], -d[1]) * 180/Math.PI; });
       ex.kneeling = true; ex.pivot = {c: k0, r: L.th - .01};
     }
   }
@@ -2271,7 +2288,7 @@ addEventListener('scroll',()=>{ top.classList.toggle('show', scrollY > 700); let
 };
 </script>
 </div>
-<script>if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ window.C9_BOOT(); }); else window.C9_BOOT();</script>
+<script>window.C9_BOOT();</script>
 <script>/* START NOW: member → full plan + coaching · logged in → pay · not logged in → log in */
 (function(){ function go(){ var b = document.getElementById('c9start'); if(!b) return;
   var C = window.C9_CONFIG || {}, q = new URLSearchParams(location.search), id = (typeof PROGRAM !== 'undefined' && PROGRAM.id) || '';
@@ -2909,5 +2926,51 @@ render();
 })();
 </script>
 <script src="code9-focus.js"></script>
+
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
 </body>
 </html>

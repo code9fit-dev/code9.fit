@@ -29,6 +29,8 @@ function memCmd(c: Cmd): any {
     case 'HGETALL': { const m = M.get(k); return m instanceof Map ? [...m.entries()].flat() : []; }
     case 'HDEL': { const m = M.get(k); let n = 0; if (m instanceof Map) a.forEach((f) => { if (m.delete(f)) n++; }); return n; }
     case 'HLEN': { const m = M.get(k); return m instanceof Map ? m.size : 0; }
+    case 'SCARD': { const st = M.get(k); return st instanceof Set ? st.size : 0; }
+    case 'SISMEMBER': { const st = M.get(k); return st instanceof Set && st.has(a[0]) ? 1 : 0; }
     case 'SADD': { const st = s(); a.forEach((x) => st.add(x)); return 1; }
     case 'SREM': { const st = M.get(k); let n = 0; if (st instanceof Set) a.forEach((x) => { if (st.delete(x)) n++; }); return n; }
     case 'SMEMBERS': { const st = M.get(k); return st instanceof Set ? [...st] : []; }

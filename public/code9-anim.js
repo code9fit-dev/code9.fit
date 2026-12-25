@@ -38,6 +38,7 @@ const EX = {
    {hip:[83,150],phi:0,arms:{far:H(66,126),near:H(70,126)},legs:{far:K(130,175),near:K(134,175)}}]},
  calf:{dur:2, toeGround:true, f:[P({}), P({hip:[95,96],legs:{far:K(90,167),near:K(100,167)}})]},
  heelBounce:{dur:.75, toeGround:true, f:[P({}), P({hip:[95,97],legs:{far:K(90,168),near:K(100,168)}})]},
+ heelDrop:{dur:2.4, toeGround:true, f:[P({}), P({hip:[95,96.5],legs:{far:K(90,167.5),near:K(100,167.5)}}), P({hip:[95,96],legs:{far:K(90,167),near:K(100,167)}}), P({hip:[95,96],legs:{far:K(90,167),near:K(100,167)}}), P({}), P({})]},
  sideRaise:{dur:2.4, front:true, f:[
    {hip:[100,104],phi:0,arms:{far:{t:[82,102],b:1},near:{t:[118,102],b:-1}},legs:{far:{t:[92,175],b:1},near:{t:[108,175],b:-1}}},
    {hip:[97,104],phi:-6,arms:{far:{t:[80,102],b:1},near:{t:[116,100],b:-1}},legs:{far:{t:[90,175],b:1},near:{t:[156,148],b:-1}}}]},
@@ -134,9 +135,6 @@ const EX = {
  steadyRun:{dur:.9, f:[
    P({hip:[98,102],phi:8,arms:{far:{t:[124,80],b:1},near:{t:[80,104],b:1}},legs:{near:K(124,170),far:K(72,172)}}),
    P({hip:[98,102],phi:8,arms:{far:{t:[80,104],b:1},near:{t:[124,80],b:1}},legs:{near:K(72,172),far:K(124,170)}})]},
- deadHang:{dur:3, props:['pullbar','noGround'], f:[
-   {hip:[98,112],phi:2,arms:{far:{t:[94,10],b:1},near:{t:[102,10],b:1}},legs:{far:K(90,180),near:K(94,182)}},
-   {hip:[98,107],phi:3,arms:{far:{t:[94,10],b:1},near:{t:[102,10],b:1}},legs:{far:K(90,176),near:K(94,178)}}]},
  skiErg:{dur:1.8, f:[
    P({hip:[95,104],phi:-2,arms:{far:H(106,12),near:H(110,10)},legs:{far:K(90,175),near:K(100,175)}}),
    {hip:[84,113],phi:42,arms:{far:H(110,118),near:H(114,116)},legs:{far:K(90,175),near:K(100,175)}}]},
@@ -155,9 +153,30 @@ const EX = {
    {hip:[80,166],phi:92,arms:{far:H(150,174),near:H(152,174)},legs:{far:K(12,172),near:{t:[64,128],b:-1}}},
    {hip:[80,170],phi:90,arms:{far:H(150,174),near:H(152,174)},legs:{far:K(12,172),near:K(10,172)}},
    {hip:[80,166],phi:92,arms:{far:H(150,174),near:H(152,174)},legs:{far:{t:[64,128],b:-1},near:K(10,172)}}]},
- torsoSwing:{dur:2.4, front:true, trail:['near.hand'], f:[
-   {hip:[101,106],phi:2,yaw:30,arms:{far:{t:[136,74],b:1},near:{t:[140,70],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}},
-   {hip:[99,106],phi:-2,yaw:30,arms:{far:{t:[60,70],b:1},near:{t:[64,74],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}}]},
+ rockBack:{dur:3.2, freeTorso:true, f:[
+   {hip:[85,140],phi:75,arms:{far:H(121,175),near:H(126,175)},legs:{far:K(58,175),near:K(58,175)}},
+   {hip:[62,160],phi:54,arms:{far:H(121,175),near:H(126,175)},legs:{far:K(58,175),near:K(58,175)}}]},
+ threadNeedle:{dur:4, freeTorso:true, trail:['near.hand'], f:[
+   {hip:[85,140],phi:75,arms:{far:H(125,175),near:H(126,175)},legs:{far:K(54,175),near:K(50,175)}},
+   {hip:[82,143],phi:77,arms:{far:H(125,175),near:{t:[98,164],b:1}},legs:{far:K(54,175),near:K(50,175)}},
+   {hip:[85,140],phi:75,arms:{far:H(125,175),near:H(126,175)},legs:{far:K(54,175),near:K(50,175)}},
+   {hip:[86,139],phi:71,arms:{far:H(125,175),near:{t:[133,69],b:1}},legs:{far:K(54,175),near:K(50,175)}}]},
+ inchworm:{dur:6.4, f:[
+   {hip:[60,104],phi:0,arms:{far:{t:[58,152],b:1},near:{t:[62,152],b:1}},legs:{far:K(56,175),near:K(64,175)}},
+   {hip:[48,106],phi:124,arms:{far:H(78,174),near:H(82,174)},legs:{far:K(56,175),near:K(64,175)}},
+   {hip:[88,120],phi:104,arms:{far:H(138,174),near:H(142,174)},legs:{far:K(57,175),near:K(63,175)}},
+   {hip:[122,150],phi:80,arms:{far:H(188,174),near:H(192,174)},legs:{far:K(60,174),near:K(58,174)}},
+   {hip:[88,120],phi:104,arms:{far:H(138,174),near:H(142,174)},legs:{far:K(57,175),near:K(63,175)}},
+   {hip:[48,106],phi:124,arms:{far:H(78,174),near:H(82,174)},legs:{far:K(56,175),near:K(64,175)}}]},
+ legSwing:{dur:1.6, trail:['near.toe'], f:[
+   {hip:[96,104],phi:-2,arms:{far:{t:[140,96],b:1},near:{t:[100,150],b:1}},legs:{far:K(92,175),near:{t:[161,134],b:-1}}},
+   {hip:[98,104],phi:4,arms:{far:{t:[140,96],b:1},near:{t:[100,150],b:1}},legs:{far:K(92,175),near:{t:[44,152],b:-1}}}]},
+ deadHang:{dur:3.2, front:true, props:['pullbar','noGround'], f:[
+   {hip:[100,106],phi:0,arms:{far:{t:[82,10],b:1},near:{t:[118,10],b:-1}},legs:{far:{t:[97,177],b:1},near:{t:[103,177],b:-1}}},
+   {hip:[100,103],phi:0,arms:{far:{t:[82,10],b:1},near:{t:[118,10],b:-1}},legs:{far:{t:[97,174],b:1},near:{t:[103,174],b:-1}}}]},
+ torsoSwing:{dur:2.2, front:true, trail:['near.hand'], f:[
+   {hip:[103,106],phi:3,yaw:25,arms:{far:{t:[140,116],b:1},near:{t:[144,112],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}},
+   {hip:[97,106],phi:-3,yaw:25,arms:{far:{t:[56,84],b:1},near:{t:[60,80],b:-1}},legs:{far:{t:[76,175],b:1},near:{t:[124,175],b:-1}}}]},
  kbSwing:{dur:1.5, props:['kettlebell'], f:[
    {hip:[80,112],phi:58,arms:{far:H(98,136),near:H(100,134)},legs:{far:K(92,175),near:K(100,175)}},
    {hip:[95,104],phi:-4,arms:{far:H(144,62),near:H(146,60)},legs:{far:K(92,175),near:K(100,175)}}]},
@@ -982,7 +1001,7 @@ function guardReach(ex){
     const knees = ex.f.map(F => solve(Object.assign({}, F, {yaw: F.yaw || 0}), ex).limbs.near.kn);
     if(knees.every(k => k[1] >= FLOOR - 1.5)){
       const k0 = knees[0];
-      ex.f.forEach(F => { const d = nrm([F.hip[0]-k0[0], F.hip[1]-k0[1]]); F.hip = [k0[0] + d[0]*(L.th - .01), k0[1] + d[1]*(L.th - .01)]; if(Math.abs(F.phi) >= 45 && !(ex.props || []).includes('wheel')) F.phi = Math.atan2(d[0], -d[1]) * 180/Math.PI; });
+      ex.f.forEach(F => { const d = nrm([F.hip[0]-k0[0], F.hip[1]-k0[1]]); F.hip = [k0[0] + d[0]*(L.th - .01), k0[1] + d[1]*(L.th - .01)]; if(Math.abs(F.phi) >= 45 && !(ex.props || []).includes('wheel') && !ex.freeTorso) F.phi = Math.atan2(d[0], -d[1]) * 180/Math.PI; });
       ex.kneeling = true; ex.pivot = {c: k0, r: L.th - .01};
     }
   }

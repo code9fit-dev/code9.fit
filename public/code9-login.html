@@ -72,19 +72,34 @@ body{margin:0;background:var(--c9-cream)}
 .c9 table{width:100%;border-collapse:collapse;font-size:14px}
 .c9 td,.c9 th{text-align:left;padding:10px 8px;border-top:1px solid var(--c9-line);vertical-align:top;color:var(--c9-ink)}
 .c9 th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c9-gold-d);border-top:0}
+.c9 .pwform{display:grid;gap:8px}.c9 .pwform label{font-weight:600;color:var(--c9-ink);font-size:15px;margin-top:6px}
+.c9 .pwform input{min-height:48px;padding:10px 14px;border:1px solid #CFC7B8;border-radius:12px;font:inherit;width:100%;box-sizing:border-box}
+.c9 .pwform button[type=submit]{margin-top:10px;min-height:50px;border:0;border-radius:99px;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:700;cursor:pointer}
+.c9 .pwrap{position:relative}.c9 .pwrap input{padding-right:76px}
+.c9 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border:0;background:transparent;color:var(--c9-gold-d);font:inherit;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="c9">
-<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a><a class="back" href="code9-find-your-program.html">All programs</a></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="/">CODE<b>9</b> FITNESS</a><a class="back" href="code9-find-your-program.html">All programs</a></div></header>
 <main class="wrap">
   <div class="eyebrow">Your account</div>
   <h1>Log in.</h1>
 
-  <div class="card" id="s1">
-    <p class="muted" style="margin-top:0">No password: we email you a 6-digit code.</p>
+  <div class="card" id="s0">
+    <form id="f0" class="pwform">
+      <label for="em0">Email</label><input id="em0" type="email" autocomplete="username" placeholder="you@example.com" required>
+      <label for="pw0">Password</label><div class="pwrap"><input id="pw0" type="password" autocomplete="current-password" required><button type="button" class="eye" id="eye0" aria-label="Show password">Show</button></div>
+      <button type="submit">Log in</button>
+    </form>
+    <p class="cmsg" id="m0" role="status" hidden></p>
+    <p class="muted" style="margin-bottom:0">No password yet, or forgot it? <button type="button" class="lnk" id="toCode">Email me a 6-digit code</button></p>
+  </div>
+  <div class="card" id="s1" hidden>
+    <p class="muted" style="margin-top:0">We email you a 6-digit code. After logging in you can set a new password in your account.</p>
     <form id="f1" class="crow"><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Send code</button></form>
     <p class="cmsg" id="m1" role="status" hidden></p>
+    <p class="muted" style="margin-bottom:0"><button type="button" class="lnk" id="toPw">Log in with your password instead</button></p>
   </div>
   <div class="card" id="s2" hidden>
     <p class="chead" id="sent">We emailed you a code.</p>
@@ -92,7 +107,7 @@ body{margin:0;background:var(--c9-cream)}
     <p class="cmsg" id="m2" role="status" hidden></p>
     <p class="muted"><button type="button" class="lnk" id="again">Use another email</button></p>
   </div>
-  <p class="fine">New here? Logging in creates your account. Buying a plan uses the same email.</p>
+  <p class="fine">New here? <a class="lnk" href="code9-onboarding.html">Start here</a>: you verify your email once and create your password.</p>
 </main>
 </div>
 <script>
@@ -101,18 +116,70 @@ var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, func
 function api(url, body){ return fetch(url, body === undefined ? {credentials:'same-origin', cache:'no-store'} : {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify(body)})
   .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.__ok = r.ok; j.__s = r.status; return j; }); }); }
 
-var q = new URLSearchParams(location.search), next = q.get('next') || 'code9-account.html';
-if (!/^\/(?!\/)|^code9-[\w-]+\.html/.test(next)) next = 'code9-account.html';   // only our own pages
+var q = new URLSearchParams(location.search), next = q.get('next') || 'code9-dashboard.html';
+if (!/^\/(?!\/)|^code9-[\w-]+\.html/.test(next)) next = 'code9-dashboard.html';   // only our own pages
 function msg(id, t){ var m = $(id); m.textContent = t || ''; m.hidden = !t; }
+$('f0').onsubmit = function(e){ e.preventDefault(); msg('m0');
+  api('/api/c9/login/password', {email: $('em0').value.trim(), password: $('pw0').value}).then(function(j){
+    if (!j.__ok) return msg('m0', j.error || 'Something went wrong.'); location.replace(next); }); };
+$('eye0').onclick = function(){ var i = $('pw0'), sh = i.type === 'password'; i.type = sh ? 'text' : 'password'; this.textContent = sh ? 'Hide' : 'Show'; this.setAttribute('aria-label', sh ? 'Hide password' : 'Show password'); };
+$('toCode').onclick = function(){ $('s0').hidden = true; $('s1').hidden = false; $('em').value = $('em0').value; $('em').focus(); };
+$('toPw').onclick = function(){ $('s1').hidden = true; $('s0').hidden = false; $('em0').focus(); };
 $('f1').onsubmit = function(e){ e.preventDefault(); var em = $('em').value.trim(); msg('m1');
   api('/api/c9/login/start', {email: em}).then(function(j){ if (!j.__ok) return msg('m1', j.error || 'Something went wrong.');
     $('s1').hidden = true; $('s2').hidden = false; $('sent').textContent = 'We emailed a 6-digit code to ' + em + '. Check your spam folder too.';
     if (j.devCode) $('cd').value = j.devCode; $('cd').focus(); }); };
 $('f2').onsubmit = function(e){ e.preventDefault(); msg('m2');
-  api('/api/c9/login/verify', {code: $('cd').value}).then(function(j){ if (!j.__ok) return msg('m2', j.error || 'Something went wrong.'); location.href = next; }); };
-$('again').onclick = function(){ $('s2').hidden = true; $('s1').hidden = false; $('em').focus(); };
-api('/api/c9/me').then(function(j){ if (j.loggedIn && !q.get('switch')) location.href = next; });
+  api('/api/c9/login/verify', {code: $('cd').value, email: $('em').value.trim()}).then(function(j){ if (!j.__ok) return msg('m2', j.error || 'Something went wrong.'); location.replace(next); }); };
+$('again').onclick = function(){ $('s2').hidden = true; $('s0').hidden = false; $('em0').focus(); };
+api('/api/c9/me').then(function(j){ if (j.loggedIn && !q.get('switch')) location.replace(next); });
 
 </script>
+
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
 </body>
 </html>

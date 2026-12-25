@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   if (text.length > 200_000) return NextResponse.json({ error: 'too large' }, { status: 413 });
   let ev: any; try { ev = JSON.parse(text); } catch { return NextResponse.json({ error: 'bad json' }, { status: 400 }); }
   const plan = await programPlan(req, String(ev?.programId || ''));
-  if (plan !== 'online' && !adminFrom(req)) return NextResponse.json({ error: 'not tracked on this plan' }, { status: 403 });
+  if (plan !== 'online' && !(await adminFrom(req))) return NextResponse.json({ error: 'not tracked on this plan' }, { status: 403 });
   const r = await storeEvent(c, ev, req.nextUrl.origin);
   return NextResponse.json(r, { status: r.ok ? 200 : 400 });
 }

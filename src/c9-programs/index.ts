@@ -38,4 +38,7 @@ export const PROGRAMS: Record<string, () => Promise<{ default: unknown }>> = {
   'peachy-sculpt': () => import('./peachy-sculpt.json'),
   'peachy-pump': () => import('./peachy-pump.json'),
   'strong-40': () => import('./strong-40.json'),
+  'menopause-strong-4': () => import('./menopause-strong-4.json'),
+  'menopause-strong-2': () => import('./menopause-strong-2.json'),
+  'menopause-strong-3': () => import('./menopause-strong-3.json'),
 };

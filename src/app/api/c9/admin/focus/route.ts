@@ -20,7 +20,7 @@ async function onlinePrograms(id: string): Promise<string[]> {   // Premium only
 }
 
 export async function GET(req: NextRequest) {
-  if (!adminFrom(req)) return no('admin only', 401);
+  if (!(await adminFrom(req))) return no('admin only', 401);
   const id = req.nextUrl.searchParams.get('client') || ''; if (!id) return no('client missing');
   const progs = await onlinePrograms(id), out = [];
   for (const p of progs) {
@@ -38,7 +38,7 @@ Pick the best of its top 3 (or say "none this week" if the notes suggest rest), 
 }
 
 export async function POST(req: NextRequest) {
-  const by = adminFrom(req); if (!by) return no('admin only', 401);
+  const by = (await adminFrom(req)); if (!by) return no('admin only', 401);
   const b = await req.json().catch(() => ({} as any));
   const client = String(b.client || ''), program = String(b.program || ''), week = Number(b.week), day = Number(b.day);
   if (!/^c9_[a-f0-9]+$/.test(client) || !findProgram(program) || !(week >= 1 && week <= 10) || !(day >= 1 && day <= 7)) return no('Client, program, week or day not valid.');

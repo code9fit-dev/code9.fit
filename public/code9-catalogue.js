@@ -35,5 +35,8 @@ window.C9_CATALOGUE = {
   "build-athletic": {name: "Athletic Build", series: "Build", weeks: 9},
   "build-ppl-6": {name: "Push · Pull · Legs ×6", series: "Build", weeks: 9},
   "essentials": {name: "Code9 Essentials", series: "Life fit", weeks: 9},
-  "strong-40": {name: "Strong 40+", series: "Life fit", weeks: 9}
+  "strong-40": {name: "Strong 40+", series: "Life fit", weeks: 9},
+  "menopause-strong-2": {name: "Strong Through Menopause · 2 days", series: "Life fit", weeks: 9},
+  "menopause-strong-3": {name: "Strong Through Menopause · 3 days", series: "Life fit", weeks: 9},
+  "menopause-strong-4": {name: "Strong Through Menopause · 4 days", series: "Life fit", weeks: 9},
 };

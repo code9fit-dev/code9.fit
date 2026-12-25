@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const file = req.nextUrl.searchParams.get('file') || '';
   if (!/^code9-[a-z0-9-]+\.html$/.test(file)) return NextResponse.json({ error: 'Unknown program' }, { status: 404 });
-  if (!adminFrom(req)) return NextResponse.redirect(new URL('/code9-admin.html', req.url));
+  if (!(await adminFrom(req))) return NextResponse.redirect(new URL('/code9-admin.html', req.url));
   let html: string;
   try { html = await readFile(path.join(process.cwd(), 'src', 'c9-admin-pages', file), 'utf8'); }
   catch { return NextResponse.json({ error: 'Unknown program' }, { status: 404 }); }

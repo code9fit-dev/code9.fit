@@ -6,11 +6,13 @@ import { type Client, sendMail, mailShell, touchClient } from './c9-client';
 import { type CartLine } from './c9-pricing';
 import { findProgram } from './c9-catalogue';
 import { grant, getSub, saveSub, addDays, addMonth, premiumIncrement, PREMIUM_ONLINE_DAYS, type Sub } from './c9-entitlements';
+import { redeemPromo } from './c9-promo';
 import { createPayment, createCustomer, createSubscription, getPayment, siteUrl, type MolliePayment } from './c9-mollie';
 import { redeemStudentCode } from './c9-student';
 
 export type Order = {
   id: string; clientId: string; email: string; line: CartLine; student?: string | null;
+  promo?: { code: string; subscription: 'once' | 'every' } | null;
   status: 'open' | 'paid' | 'failed' | 'canceled' | 'expired'; createdAt: string; paidAt?: string; paymentId?: string;
   consent: { terms: boolean; waiver: boolean; health?: boolean; data?: boolean; at: string };
 };
@@ -27,10 +29,10 @@ const FILES: Record<string, string> = { 'fat-to-fit-base': 'fat-to-fit', 'fat-to
 export const fileFor = (id: string) => FILES[id] || id;
 
 /** Creates the order + Mollie payment and returns the checkout URL to send the client to. */
-export async function startCheckout(c: Client, line: CartLine, opts: { origin: string; student?: string | null; consent: { terms: boolean; waiver: boolean; health?: boolean; data?: boolean } }): Promise<{ checkoutUrl: string; orderId: string }> {
+export async function startCheckout(c: Client, line: CartLine, opts: { origin: string; student?: string | null; promo?: Order['promo']; consent: { terms: boolean; waiver: boolean; health?: boolean; data?: boolean } }): Promise<{ checkoutUrl: string; orderId: string }> {
   const base = siteUrl(opts.origin);
   const id = 'o_' + randomBytes(9).toString('base64url');
-  const order: Order = { id, clientId: c.id, email: c.email, line, student: opts.student || null, status: 'open', createdAt: new Date().toISOString(),
+  const order: Order = { id, clientId: c.id, email: c.email, line, student: opts.student || null, promo: opts.promo || null, status: 'open', createdAt: new Date().toISOString(),
     consent: { ...opts.consent, at: new Date().toISOString() } };
   await saveOrder(order);
   await redis(['SADD', 'c9:orders:' + c.id, id]);
@@ -99,13 +101,15 @@ export async function handlePayment(paymentId: string, origin: string): Promise<
     const sub = (await getSub(order.clientId)) || ({ status: 'pending', coaches: L.coaches || 1 } as Sub);
     const customerId = pay.customerId || sub.customerId!;
     const start = new Date(); start.setUTCMonth(start.getUTCMonth() + 1);
-    const ms = await createSubscription(customerId, { cents: L.cents, description: `${L.title} · ${order.id}`, startDate: start.toISOString().slice(0, 10),
+    const monthly = order.promo && order.promo.subscription === 'once' && L.listCents ? L.listCents : L.cents;   // first-month-only promos go back to the normal price
+    const ms = await createSubscription(customerId, { cents: monthly, description: `${L.title} · ${order.id}`, startDate: start.toISOString().slice(0, 10),
       webhookUrl: `${base}/api/c9/mollie/webhook`, metadata: { clientId: order.clientId, orderId: order.id }, mandateId: pay.mandateId });
     await saveSub(order.clientId, { ...sub, status: 'active', coaches: L.coaches || 1, program: L.programId, customerId, mandateId: pay.mandateId,
-      subscriptionId: ms.id, startedAt: now, paidUntil: addMonth(now), cents: L.cents });
+      subscriptionId: ms.id, startedAt: now, paidUntil: addMonth(now), cents: monthly });
     what = `Your Code9 Subscription (${L.coaches === 1 ? '1 coach' : L.coaches + ' coaches'}) is active: every 9-week program online, tracked with you. Billed monthly, cancel anytime from your account.`;
   }
   if (order.student) await redeemStudentCode(order.student).catch(() => {});
+  if (order.promo) await redeemPromo(order.promo.code, order.clientId).catch(() => {});
   const link = programLink(base, L.programId);
   await sendMail(order.email, 'Welcome to Code9 — you’re in', mailShell('welcome', `<p>${what}</p><p><a href="${link}" style="display:inline-block;background:#13201C;color:#F5F1EA;padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:700">Open my program</a></p><p>Log in with this email address (we send you a 6-digit code). Paid: €${(L.cents / 100).toFixed(2)}${L.billing === 'monthly' ? ' per month' : ''}.</p>`));
   await sendMail(admin(), `Code9 · new ${L.tier} · ${order.email}`, mailShell('new client', `<p><b>${order.email}</b> bought <b>${L.title}</b> for €${(L.cents / 100).toFixed(2)}${L.billing === 'monthly' ? '/month' : ''}${order.student ? ' (student price)' : ''}.</p>`));

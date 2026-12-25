@@ -50,3 +50,39 @@
   window.addEventListener('c9:view', function(e){ show(e.detail); });
   if(window.C9_VIEW) show(window.C9_VIEW);
 })();
+
+/* Code9 · Notes from your coach + paused notice (program pages).
+   Data comes from /api/c9/access (C9_CONFIG.messages, C9_CONFIG.paused). Shown above the Workout Tracker;
+   "Got it" hides the card until the coach writes something new. */
+(function(){
+  var css = '.c9 .c9msg{margin:0 0 18px;border:1px solid var(--c9-line,#E3DDD2);border-left:4px solid var(--c9-gold,#B8915A);border-radius:16px;background:#fff;padding:14px 18px}'
+    + '.c9 .c9msg .mh{display:flex;align-items:center;gap:12px}.c9 .c9msg .mb{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c9-gold-d,#94703F)}'
+    + '.c9 .c9msg .nw{font-size:11px;font-weight:700;background:var(--c9-gold,#B8915A);color:#fff;border-radius:99px;padding:2px 8px;letter-spacing:.06em}'
+    + '.c9 .c9msg button{margin-left:auto;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--c9-line,#E3DDD2);background:#fff;font:inherit;font-weight:600;font-size:13.5px;color:var(--c9-ink,#13201C);cursor:pointer}'
+    + '.c9 .c9msg ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.c9 .c9msg li{font-size:15px;color:var(--c9-ink,#13201C);white-space:pre-line;line-height:1.5}'
+    + '.c9 .c9msg li small{display:block;font-size:12.5px;color:var(--c9-muted,#5C605B);margin-top:2px}'
+    + '.c9 .c9pause{margin:16px auto;max-width:1120px;border-radius:16px;background:#13201C;color:#F5F1EA;padding:16px 20px;font-size:15px}.c9 .c9pause b{color:#B8915A}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
+  var KEY = 'c9-msg-seen';
+  function seen(){ try { return localStorage.getItem(KEY) || ''; } catch(e){ return ''; } }
+  function when(d){ try { return new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'long'}); } catch(e){ return ''; } }
+  function draw(){
+    var C = window.C9_CONFIG || {};
+    if (C.paused && !document.querySelector('.c9pause')) {
+      var p = document.createElement('div'); p.className = 'c9pause'; p.setAttribute('role', 'status');
+      p.innerHTML = '<b>Your access is paused.</b> ' + (C.pausedNote ? esc(C.pausedNote) + ' ' : '') + 'Questions? Email <a href="mailto:code9.fit@proton.me" style="color:#F5F1EA">code9.fit@proton.me</a>.';
+      var main = document.querySelector('.c9 main') || document.querySelector('.c9'); if (main) main.insertBefore(p, main.firstChild);
+    }
+    var M = C.messages || []; var tr = document.getElementById('tracker');
+    var box = document.querySelector('.c9msg');
+    if (!M.length || !tr) { if (box) box.remove(); return; }
+    var newest = M[0].id, fresh = seen() !== newest;
+    if (!fresh) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement('section'); box.className = 'c9msg'; box.setAttribute('aria-label', 'From your coach'); var w = tr.querySelector('.wrap') || tr; w.insertBefore(box, w.firstChild); }
+    box.innerHTML = '<div class="mh"><span class="mb">From your coach</span><span class="nw">New</span><button type="button">Got it</button></div><ul>'
+      + M.slice(0, 3).map(function(m){ return '<li>' + esc(m.text) + '<small>' + when(m.at) + '</small></li>'; }).join('') + '</ul>';
+    box.querySelector('button').onclick = function(){ try { localStorage.setItem(KEY, newest); } catch(e){} box.remove(); };
+  }
+  window.addEventListener('c9:access', draw);
+})();

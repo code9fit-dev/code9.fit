@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cartLine, applyStudent } from "@/lib/c9-pricing";
 import { isStudentCode, studentFrom, hasRedeemed } from "@/lib/c9-student";
+import { checkPromo } from "@/lib/c9-promo";
+import { clientFrom } from "@/lib/c9-client";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +20,11 @@ export async function GET(req: NextRequest) {
   if (raw) {
     const c = isStudentCode(raw);
     const student = studentFrom(req);
-    if (!c) code = { status: "invalid", message: "That code isn’t valid." };
+    if (!c) {                                            // not the student code → a promotion code?
+      const r = await checkPromo(raw, line, clientFrom(req));
+      if (r.ok) { line = r.line; code = { status: "applied", message: r.promo.label + " applied." }; }
+      else code = { status: r.status, message: r.message };
+    }
     else if (!student) code = { status: "needs_student", message: "This code is for students. Confirm your student email to use it." };
     else if (await hasRedeemed(student)) code = { status: "used", message: "This student email has already used the code." };
     else {

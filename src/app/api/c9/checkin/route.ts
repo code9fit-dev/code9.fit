@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   const id = req.nextUrl.searchParams.get('program') || '';
   const load = PROGRAMS[id];
   if (!load) return json({ error: 'Unknown program.' }, 404);
-  const admin = adminFrom(req);
+  const admin = (await adminFrom(req));
   if (ONE_TIME_ONLY.has(id)) return json({ error: 'The 4-week Starters are self-guided One-Time programs, so there are no check-ins.' }, 403);
   if (!admin && (await programPlan(req, id)) !== 'online') return json({ error: 'Importing a PDF log is for Subscription and Premium members who upgraded from One-Time.' }, 403);
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Warm-Up — Code9 Fitness</title>
-<meta name="description" content="The Code9 Warm-Up: a free, easy 8-minute flow — torso swings, cossack squats, world’s greatest stretch, 90/90s, scorpions and a dead hang — with original Code9 demos.">
+<title>The Warm-Up Flow — Code9 Fitness</title>
+<meta name="description" content="The Code9 Warm-Up Flow: a free 14-minute full-body warm-up — unlock, floor, all fours, standing, bar — with original Code9 demos, a follow-along mode and the hang ladder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
@@ -45,118 +45,254 @@ body{margin:0;background:var(--c9-cream)}
 .c9 section.block{padding:88px 0 0}
 .c9 .shead{display:flex;align-items:flex-end;gap:22px;margin-bottom:14px}
 
-
-.c9 .hero{padding:64px 0 8px}
+.c9 .hero{padding:60px 0 6px}
 .c9 .hero h1{font-size:clamp(40px,6vw,64px);line-height:1;margin:14px 0 14px;letter-spacing:-.02em}
-.c9 .hero p{font-size:18px;max-width:640px}
+.c9 .hero p{font-size:18px;max-width:660px}
 .c9 .facts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 .c9 .facts span{background:#fff;border:1px solid var(--c9-line);border-radius:99px;padding:6px 14px;font-size:13.5px;color:var(--c9-ink)}
-.c9 .go{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:0;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;margin-top:22px}
+.c9 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.c9 .go{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:0;background:var(--c9-ink);color:var(--c9-cream);font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;text-decoration:none}
 .c9 .go:hover{background:var(--c9-ink-2)}
-.c9 .flow{display:grid;gap:14px;padding:34px 0 10px;counter-reset:st}
-.c9 .st{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:16px;align-items:center}
-@media (max-width:640px){.c9 .st{grid-template-columns:1fr}}
-.c9 .st .g{aspect-ratio:1/1;border-radius:12px;background:var(--c9-cream-2);position:relative;overflow:hidden}
-.c9 .st .g .c9-anim,.c9 .st .g svg{position:absolute;inset:0;width:100%;height:100%}
-.c9 .st .n{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c9-gold-d)}
-.c9 .st h3{font-size:22px;margin:4px 0 6px}
-.c9 .st .dose{display:inline-block;background:var(--c9-gold-soft);color:var(--c9-gold-d);font-weight:600;font-size:14px;border-radius:8px;padding:3px 10px;margin-bottom:8px}
-.c9 .st ul{margin:0 0 8px;padding-left:18px}
-.c9 .st li{margin:2px 0}
-.c9 .st .ez{font-size:14px;margin:0}
-.c9 .st .ez b{color:var(--c9-ink)}
-.c9 h2{font-size:clamp(26px,3.4vw,34px);margin:64px 0 8px}
+.c9 .go.ghost{background:#fff;color:var(--c9-ink);border:1px solid var(--c9-line)}
+.c9 .map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:34px 0 0}
+@media (max-width:900px){.c9 .map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c9 .map a{display:block;background:#fff;border:1px solid var(--c9-line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;position:relative}
+.c9 .map a b{display:block;font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);font-size:18px}
+.c9 .map a small{font-size:13px;display:block;white-space:normal}
+.c9 .map a i{font-style:normal;position:absolute;top:12px;right:14px;font-size:12.5px;color:var(--c9-gold-d);font-weight:600}
+.c9 .map a span{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--c9-gold-d);font-weight:600}
+.c9 .tabs{display:inline-flex;background:#fff;border:1px solid var(--c9-line);border-radius:99px;padding:4px;margin:30px 0 0}
+.c9 .tabs button{border:0;background:none;border-radius:99px;min-height:40px;padding:0 18px;font:inherit;font-weight:600;font-size:14.5px;color:var(--c9-muted);cursor:pointer}
+.c9 .tabs button.on{background:var(--c9-ink);color:var(--c9-cream)}
+.c9 .stage{margin:46px 0 0;scroll-margin-top:80px}
+.c9 .sh{display:flex;align-items:flex-end;gap:18px;margin:0 0 14px}
+.c9 .sh .no{font-family:"Space Grotesk",Arial,sans-serif;font-size:64px;line-height:.8;color:var(--c9-gold);font-weight:700}
+.c9 .sh h2{font-size:clamp(26px,3.4vw,34px);margin:0}
+.c9 .sh p{margin:4px 0 0;font-size:15px}
+.c9 .sh .tm{margin-left:auto;font-size:13.5px;color:var(--c9-gold-d);font-weight:600;white-space:nowrap}
+.c9 .mv{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 20px;align-items:start;margin:0 0 12px}
+.c9 .mv .bn{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;color:var(--c9-gold)}
+@media (max-width:640px){.c9 .mv{grid-template-columns:32px 1fr;gap:10px;padding:16px}.c9 .mv .bn{font-size:22px}.c9 .sh .tm{display:none}}
+.c9 .mv .g{aspect-ratio:1/1;border-radius:12px;background:var(--c9-cream-2);position:relative;overflow:hidden}
+.c9 .vw{position:absolute;left:8px;bottom:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c9-gold-d);font-weight:600}
+.c9 .stp{list-style:none;counter-reset:s;margin:6px 0 8px;padding:0;display:grid;gap:4px}
+.c9 .stp li{counter-increment:s;padding-left:28px;position:relative}
+.c9 .stp li::before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--c9-ink);color:var(--c9-cream);font-size:12px;font-weight:600;display:grid;place-items:center}
+.c9 .mv .g .fx,.c9 .mv .g svg{position:absolute;inset:0;width:100%;height:100%}
+.c9 .mv .n{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--c9-gold-d)}
+.c9 .mv h3{font-size:22px;margin:4px 0 6px}
+.c9 .mv h3 small{font-weight:500;font-size:15px;color:var(--c9-muted);font-family:"IBM Plex Sans",Arial,sans-serif}
+.c9 .dose{display:inline-block;background:var(--c9-gold-soft);color:var(--c9-gold-d);font-weight:600;font-size:14px;border-radius:8px;padding:3px 10px;margin-bottom:8px}
+.c9 .mv ul{margin:0 0 8px;padding-left:18px}.c9 .mv li{margin:2px 0}
+.c9 .mv .fl{font-size:14.5px;margin:0 0 4px}.c9 .mv .fl b,.c9 .mv .ez b{color:var(--c9-ink)}
+.c9 .mv .ez{font-size:14px;margin:0}
+.c9 .nx{display:flex;align-items:center;gap:10px;margin:-2px 0 14px 16px;font-size:13.5px;color:var(--c9-muted)}
+.c9 .nx::before{content:"";width:2px;height:22px;background:var(--c9-gold);border-radius:2px}
+.c9 .ex[hidden],.c9 .full[hidden]{display:none}
+.c9 .card.pad{padding:22px 24px}
+.c9 .xl{counter-reset:x;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.c9 .xl li{counter-increment:x;background:#fff;border:1px solid var(--c9-line);border-radius:12px;padding:12px 16px 12px 52px;position:relative;color:var(--c9-ink);font-weight:500}
+.c9 .xl li::before{content:counter(x);position:absolute;left:16px;top:10px;font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;color:var(--c9-gold);font-size:18px}
+.c9 h2.sec{font-size:clamp(26px,3.4vw,34px);margin:60px 0 8px}
 .c9 .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
 @media (max-width:820px){.c9 .ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .c9 .rung{padding:14px}
 .c9 .rung small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--c9-gold)}
 .c9 .rung b{display:block;font-family:"Space Grotesk",Arial,sans-serif;color:var(--c9-ink);font-size:19px;margin:4px 0 2px}
 .c9 .rung span{font-size:13.5px}
-.c9 .note{padding:18px 20px;margin:18px 0 0;font-size:14.5px}
-.c9 .note b{color:var(--c9-ink)}
+.c9 .adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:760px){.c9 .adds{grid-template-columns:1fr}}
+.c9 .adds div{background:#fff;border:1px solid var(--c9-line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.c9 .adds b{display:block;color:var(--c9-ink);font-family:"Space Grotesk",Arial,sans-serif;font-size:17px;margin-bottom:4px}
+.c9 .prime{background:var(--c9-ink);color:#D9D2C4;border-radius:16px;padding:18px 22px;margin-top:14px;font-size:15px}
+.c9 .prime b{color:var(--c9-cream)}
+.c9 .note{padding:18px 20px;margin:22px 0 0;font-size:14.5px}.c9 .note b{color:var(--c9-ink)}
 .c9 footer{border-top:1px solid var(--c9-line);margin-top:70px;padding:28px 0 40px;background:rgba(245,241,234,.9)}
 .c9 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
-/* follow-along player */
-.c9 .play{position:fixed;inset:0;z-index:50;background:rgba(19,32,28,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+/* follow-along */
+.c9 .play{position:fixed;inset:0;z-index:50;background:rgba(19,32,28,.62);display:flex;align-items:center;justify-content:center;padding:16px}
 .c9 .play[hidden]{display:none}
-.c9 .pcard{background:var(--c9-cream);border-radius:22px;max-width:460px;width:100%;padding:20px;text-align:center;position:relative}
-.c9 .pcard .g{aspect-ratio:1/1;max-width:300px;margin:0 auto;border-radius:16px;background:#fff;position:relative;overflow:hidden}
-.c9 .pcard .g .c9-anim,.c9 .pcard .g svg{position:absolute;inset:0;width:100%;height:100%}
-.c9 .pcard h3{font-size:24px;margin:14px 0 4px}
-.c9 .pcard .dose{font-weight:600;color:var(--c9-gold-d)}
-.c9 .pcard .cue{font-size:15px;margin:8px 0 0;min-height:48px}
-.c9 .pcard .clock{font-family:"Space Grotesk",Arial,sans-serif;font-size:44px;color:var(--c9-ink);margin:6px 0 0;min-height:56px}
-.c9 .prog{height:4px;background:var(--c9-line);border-radius:4px;overflow:hidden;margin:0 0 14px}
+.c9 .pcard{background:var(--c9-cream);border-radius:22px;max-width:470px;width:100%;padding:20px;text-align:center;position:relative;max-height:calc(100vh - 32px);overflow:auto}
+.c9 .pcard .st{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--c9-gold-d);font-weight:600;margin:2px 0 10px}
+.c9 .pcard .g{aspect-ratio:1/1;max-width:270px;margin:0 auto;border-radius:16px;background:#fff;position:relative;overflow:hidden}
+.c9 .pcard .g .fx,.c9 .pcard .g svg{position:absolute;inset:0;width:100%;height:100%}
+.c9 .pcard h3{font-size:24px;margin:12px 0 4px}
+.c9 .pcard .ds{font-weight:600;color:var(--c9-gold-d)}
+.c9 .pcard .cue{font-size:15.5px;margin:12px 0 0;color:var(--c9-ink);text-align:left}
+.c9 .pcl{margin:0;padding-left:20px;display:grid;gap:6px}
+.c9 .pcard .clock{font-family:"Space Grotesk",Arial,sans-serif;font-size:42px;color:var(--c9-ink);margin:4px 0 0;min-height:50px}
+.c9 .pcard .up{font-size:13px;margin:4px 0 0}
+.c9 .prog{height:4px;background:var(--c9-line);border-radius:4px;overflow:hidden;margin:0 0 6px}
 .c9 .prog i{display:block;height:100%;background:var(--c9-gold);transition:width .3s}
-.c9 .pbtn{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.c9 .pbtn{display:flex;gap:10px;justify-content:center;margin-top:12px}
 .c9 .pbtn button{min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--c9-line);background:#fff;font:inherit;font-weight:600;color:var(--c9-ink);cursor:pointer}
 .c9 .pbtn button.p{background:var(--c9-ink);border-color:var(--c9-ink);color:var(--c9-cream)}
+.c9 .pbtn button[hidden]{display:none}
 .c9 .pclose{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--c9-ink)}
-
 </style>
 </head>
 <body>
 <div class="c9" id="c9-top">
-<header class="bar"><div class="wrap"><a class="logo" href="code9-find-your-program.html">CODE<b>9</b> FITNESS</a>
+<header class="bar"><div class="wrap"><a class="logo" href="/">CODE<b>9</b> FITNESS</a>
 <nav aria-label="Sections"><a href="code9-find-your-program.html">Programs</a><a href="code9-exercise-library.html">Exercise library</a><a class="on" href="code9-warm-up.html">The Warm-Up</a><a href="code9-pricing.html">Pricing</a></nav></div></header>
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">Free Code9 resource</div>
-    <h1>The Warm-Up</h1>
-    <p>Six moves, about eight minutes, one smooth flow from standing to the floor to the bar. It isn’t a workout — it should feel easy. Move slowly, breathe, and arrive at your first set loose, warm and ready.</p>
-    <div class="facts"><span>≈ 8 minutes</span><span>No equipment · a bar for the hang</span><span>Before every session</span></div>
-    <button type="button" class="go" id="start">▶ Follow along</button>
+    <h1>The Warm-Up Flow</h1>
+    <p>One smooth flow, never up and down twice: unlock the fascia with a ball and roller, then floor, all fours, standing and the bar. About fourteen minutes (twelve without the optional unlock) — and it should feel easy: move slowly, breathe, and arrive at your first set loose, warm and switched on.</p>
+    <div class="facts"><span>≈ 14 minutes · Express 5</span><span>Unlock → floor → standing → bar</span><span>Ball, roller, band, bar — all optional</span><span>Before every session</span></div>
+    <div class="acts"><button type="button" class="go" id="start">▶ Follow along</button><a class="go ghost" href="code9-the-warm-up.pdf" download>Download the PDF</a></div>
   </section>
-  <div class="flow">
-<article class="card st"><div class="g"><span class="c9-anim" data-anim="torsoSwing" data-label="Torso Swings"></span></div><div><span class="n">Step 1</span><h3>Torso Swings <small style="font-weight:500;font-size:15px;color:var(--c9-muted)">“golf swings”</small></h3><span class="dose">20 swings</span><ul><li>Feet wide, soft knees</li><li>Let the arms swing loose around you, like a golf swing</li><li>Turn from the hips and upper back — let the back heel lift</li></ul><p class="ez"><b>Go gently:</b> start with small swings and let them grow.</p></div></article>
-<article class="card st"><div class="g"><span class="c9-anim" data-anim="lateralLunge" data-label="Cossack Squats"></span></div><div><span class="n">Step 2</span><h3>Cossack Squats</h3><span class="dose">5 each side</span><ul><li>Wide stance, sit into one hip</li><li>Other leg straight, toes to the ceiling</li><li>Chest up, heel of the bent leg stays down</li></ul><p class="ez"><b>Easier:</b> only go as deep as feels good — hold a rack for balance. <b>Harder:</b> hold a light plate or kettlebell at your chest (weighted cossack).</p></div></article>
-<article class="card st"><div class="g"><span class="c9-anim" data-anim="spiralLunge" data-label="Lunge into World’s Greatest Stretch"></span></div><div><span class="n">Step 3</span><h3>Lunge into World’s Greatest Stretch</h3><span class="dose">3 each side</span><ul><li>Step forward into a long lunge</li><li>Inside elbow down to the instep, then rotate that arm to the ceiling</li><li>Follow your hand with your eyes, then step through to the other side</li></ul><p class="ez"><b>Easier:</b> put the back knee down and skip the elbow drop.</p></div></article>
-<article class="card st"><div class="g"><span class="c9-anim" data-anim="ninetyNinety" data-label="90/90 Hip Switches"></span></div><div><span class="n">Step 4</span><h3>90/90 Hip Switches</h3><span class="dose">6 switches</span><ul><li>Sit tall, both knees bent to 90°</li><li>Rotate both knees to the other side, slow and controlled</li><li>Chest stays up — hands behind you if you need them</li></ul><p class="ez"><b>Easier:</b> lean back on your hands. <b>Harder:</b> arms forward, no hands.</p></div></article>
-<article class="card st"><div class="g"><span class="c9-anim" data-anim="scorpion" data-label="Scorpions"></span></div><div><span class="n">Step 5</span><h3>Scorpions <small style="font-weight:500;font-size:15px;color:var(--c9-muted)">lower-back leg cross-over</small></h3><span class="dose">5 each side</span><ul><li>Lie face down, arms out wide</li><li>Bend one knee and reach that heel across toward the opposite hand</li><li>Chest and arms stay on the floor — move slowly</li></ul><p class="ez"><b>Easier:</b> a smaller reach; it opens the hips and front of the body.</p></div></article>
-<article class="card st"><div class="g"><span class="c9-anim" data-anim="deadHang" data-label="Dead Hang"></span></div><div><span class="n">Step 6</span><h3>Dead Hang</h3><span class="dose">3 × 30 sec</span><ul><li>Full grip, arms straight, shoulders gently pulled down</li><li>Breathe slowly and let the spine lengthen</li><li>Step down before your grip fails — no dropping</li></ul><p class="ez"><b>Easier:</b> keep your toes on a box. <b>Progress:</b> follow the hang ladder below.</p></div></article>
+  <nav class="map" aria-label="The four stages"><a href="#st-unlock"><span>Stage 0</span><b>Unlock</b><small>Release the fascia — optional, 2 minutes</small><i>≈ 2 min</i></a><a href="#st-floor"><span>Stage 1</span><b>Floor</b><small>Wake up the hips and spine</small><i>≈ 3 min</i></a><a href="#st-fours"><span>Stage 2</span><b>All fours</b><small>Open the back, switch on the core</small><i>≈ 3 min</i></a><a href="#st-stand"><span>Stage 3</span><b>Standing</b><small>Swing, open and load every joint</small><i>≈ 4 min</i></a><a href="#st-bar"><span>Stage 4</span><b>Bar</b><small>Decompress, grip — then go</small><i>≈ 2 min</i></a></nav>
+  <div class="tabs" role="tablist" aria-label="Version"><button type="button" class="on" data-v="full" role="tab" aria-selected="true">Full flow · 14 min</button><button type="button" data-v="ex" role="tab" aria-selected="false">Express · 5 min</button></div>
+  <div class="full">
+<section class="stage" id="st-unlock"><div class="sh"><span class="no">0</span><div><h2>Unlock</h2><p>Release the fascia — optional, 2 minutes · Got a ball and a foam roller? Start here. Slow pressure, slow breathing — pause on tender spots, never on bone or a sore joint.</p></div><span class="tm">≈ 2 min</span></div>
+<article class="card mv"><span class="bn">1</span><div><span class="n">Unlock · optional</span><h3>Foot Roll <small>ball under the arch</small></h3><span class="dose">30–45 s each foot</span><ul><li>Stand tall, hold something for balance</li><li>Slow pressure from heel to toes along the arch</li><li>Pause and breathe on any tender spot</li></ul><p class="fl"><b>You should feel:</b> The sole of the foot softening — the start of the whole back line of the body.</p><p class="ez"><b>No ball?</b> A tennis ball or a water bottle works.</p></div></article>
+<div class="nx">Next → Lie back over the roller.</div>
+<article class="card mv"><span class="bn">2</span><div><span class="n">Unlock · optional</span><h3>Upper-Back Roller</h3><span class="dose">6 slow extensions · 2 spots</span><ul><li>Roller under the shoulder blades, hands support your head</li><li>Hips down, breathe out and arch back over the roller</li><li>Move the roller a few centimetres up and repeat</li></ul><p class="fl"><b>You should feel:</b> The upper back opening — a stiff mid-back is the most common blocker for presses, pulls and overhead work.</p><p class="ez"><b>Never</b> roll the lower back or the neck.</p></div></article>
+<div class="nx">Next → Turn over onto your forearms.</div>
+<article class="card mv"><span class="bn">3</span><div><span class="n">Unlock · optional</span><h3>Quad & Hip-Flexor Roll</h3><span class="dose">30–45 s each leg</span><ul><li>Forearms down, roller under the thighs</li><li>Roll slowly from just above the knee to the front of the hip</li><li>Turn slightly out to reach the outer thigh</li></ul><p class="fl"><b>You should feel:</b> The front of the hips and thighs letting go — your hips will extend more freely.</p><p class="ez"><b>Easier:</b> one leg at a time takes less pressure.</p></div></article>
+<div class="nx">Next → Roll onto your back for the bridge.</div>
+</section>
+<section class="stage" id="st-floor"><div class="sh"><span class="no">1</span><div><h2>Floor</h2><p>Wake up the hips and spine · Start on your back. Slow, easy, breathing through the nose — nothing here should feel like work.</p></div><span class="tm">≈ 3 min</span></div>
+<article class="card mv"><span class="bn">4</span><div><span class="n">Floor</span><h3>Glute Bridge</h3><span class="dose">10 slow reps</span><ul><li>Feet flat, close to your hips</li><li>Press through the heels, squeeze the glutes at the top</li><li>Ribs down — no arching the lower back</li></ul><p class="fl"><b>You should feel:</b> Glutes switching on, hips waking up.</p><p class="ez"><b>Harder:</b> hold 3 s at the top, or march one foot at a time.</p></div></article>
+<div class="nx">Next → Roll onto your front.</div>
+<article class="card mv"><span class="bn">5</span><div><span class="n">Floor</span><h3>Scorpions <small>lower-back leg cross-over</small></h3><span class="dose">5 each side</span><ul><li>Face down, arms out wide like a T</li><li>Bend one knee and reach that heel across toward the opposite hand</li><li>Chest and arms stay heavy on the floor</li></ul><p class="fl"><b>You should feel:</b> A stretch across the front of the hip and through the lower back.</p><p class="ez"><b>Easier:</b> a smaller reach — it still opens the hips.</p></div></article>
+<div class="nx">Next → Press up and sit back for the 90/90.</div>
+<article class="card mv"><span class="bn">6</span><div><span class="n">Floor</span><h3>90/90 Hip Openers</h3><span class="dose">6 switches · then 3 breaths each side</span><ul><li>Sit tall, both knees bent to 90° — one in front, one to the side</li><li>Rotate both knees to the other side, slow and controlled</li><li>On the last switch, lean your chest over the front shin and breathe</li></ul><p class="fl"><b>You should feel:</b> Both hips rotating — in and out.</p><p class="ez"><b>Easier:</b> lean back on your hands. <b>Harder:</b> arms forward, no hands.</p></div></article>
+<div class="nx">Next → Come onto all fours.</div>
+</section>
+<section class="stage" id="st-fours"><div class="sh"><span class="no">2</span><div><h2>All fours</h2><p>Open the back, switch on the core · Hands under shoulders, knees under hips. Move with your breath.</p></div><span class="tm">≈ 3 min</span></div>
+<article class="card mv"><span class="bn">7</span><div><span class="n">All fours</span><h3>Rock-Backs</h3><span class="dose">8 slow rocks</span><ul><li>Hands under shoulders, knees under hips</li><li>Breathe out and sit your hips back toward your heels</li><li>Breathe in and rock forward over your hands</li></ul><p class="fl"><b>You should feel:</b> Hips and lower back loosening — add a cat-cow at each end if it feels good.</p><p class="ez"><b>Easier:</b> a smaller rock.</p></div></article>
+<div class="nx">Next → Stay on all fours.</div>
+<article class="card mv"><span class="bn">8</span><div><span class="n">All fours</span><h3>Thread the Needle</h3><span class="dose">4 each side</span><ul><li>Reach one arm under your body, shoulder toward the floor</li><li>Then sweep it open to the ceiling — eyes follow the hand</li><li>Hips stay still; the upper back turns</li></ul><p class="fl"><b>You should feel:</b> The upper back rotating — great before any pressing or pulling.</p><p class="ez"><b>Easier:</b> stop the reach at shoulder height.</p></div></article>
+<div class="nx">Next → Stay on all fours.</div>
+<article class="card mv"><span class="bn">9</span><div><span class="n">All fours</span><h3>Bird Dog</h3><span class="dose">5 each side</span><ul><li>Reach opposite arm and leg long — like you’re being pulled apart</li><li>Hips level, like a glass of water on your back</li><li>Pause 2 s, then switch</li></ul><p class="fl"><b>You should feel:</b> Deep core and glutes working together.</p><p class="ez"><b>Easier:</b> arm only, then leg only.</p></div></article>
+<div class="nx">Next → Tuck your toes, lift into a plank.</div>
+<article class="card mv"><span class="bn">10</span><div><span class="n">All fours</span><h3>Inchworm</h3><span class="dose">4 walk-outs · finish standing</span><ul><li>From standing, fold and put your hands down — soft knees are fine</li><li>Walk the hands out to a plank, then walk them back to your feet</li><li>Roll up tall — on the last one, stay standing</li></ul><p class="fl"><b>You should feel:</b> Hamstrings, shoulders and core — the bridge from floor to standing.</p><p class="ez"><b>Easier:</b> bend the knees more and walk out halfway.</p></div></article>
+<div class="nx">Next → Stand tall, feet wide.</div>
+</section>
+<section class="stage" id="st-stand"><div class="sh"><span class="no">3</span><div><h2>Standing</h2><p>Swing, open and load every joint · Now the body is warm — bigger, rhythmic moves. Let them grow rep by rep.</p></div><span class="tm">≈ 4 min</span></div>
+<article class="card mv"><span class="bn">11</span><div><span class="n">Standing</span><h3>Body Swings <small>“golf swings”</small></h3><span class="dose">20 swings</span><ul><li>Feet wide, soft knees, arms loose</li><li>Swing the arms around you like a golf swing, side to side</li><li>Turn from the hips and upper back — let the back heel lift</li></ul><p class="fl"><b>You should feel:</b> The whole spine waking up, loose and easy.</p><p class="ez"><b>Go gently:</b> start small and let each swing grow.</p></div></article>
+<div class="nx">Next → Hold a wall or rack with one hand.</div>
+<article class="card mv"><span class="bn">12</span><div><span class="n">Standing</span><h3>Leg Swings</h3><span class="dose">10 front–back + 10 side-to-side · each leg</span><ul><li>Stand tall, one hand on a wall</li><li>Swing one leg forward and back like a pendulum — relaxed, not kicked</li><li>Then turn to face the wall and swing across your body</li></ul><p class="fl"><b>You should feel:</b> Hips opening in every direction.</p><p class="ez"><b>Easier:</b> smaller swings first, let them grow.</p></div></article>
+<div class="nx">Next → Step your feet wide.</div>
+<article class="card mv"><span class="bn">13</span><div><span class="n">Standing</span><h3>Cossack Squats</h3><span class="dose">5 each side</span><ul><li>Wide stance, sit into one hip</li><li>Other leg straight, toes to the ceiling</li><li>Chest up, heel of the bent leg stays down</li></ul><p class="fl"><b>You should feel:</b> Inner thighs and hips — your squat depth will thank you.</p><p class="ez"><b>Easier:</b> only as deep as feels good, hold a rack. <b>Harder:</b> hold a plate or kettlebell at your chest (weighted cossack).</p></div></article>
+<div class="nx">Next → Feet together for the lunge.</div>
+<article class="card mv"><span class="bn">14</span><div><span class="n">Standing</span><h3>Lunge into World’s Greatest Stretch</h3><span class="dose">3 each side</span><ol class="stp"><li>Long lunge, front foot flat — both hands down inside the front foot</li><li>Drop the inside elbow toward the front instep, back leg long</li><li>Rotate: the same hand sweeps up to the ceiling, chest opens, eyes follow</li><li>Hands down, shift the hips back and straighten the front leg, toes up — then switch sides</li></ol><p class="fl"><b>You should feel:</b> Everything at once — hip flexor, hamstring, groin, upper back.</p><p class="ez"><b>Easier:</b> back knee down, and stop the elbow wherever it gets to.</p></div></article>
+<div class="nx">Next → Grab a band — or just use your arms.</div>
+<article class="card mv"><span class="bn">15</span><div><span class="n">Standing</span><h3>Band Pull-Aparts</h3><span class="dose">15 reps</span><ul><li>Arms straight at shoulder height</li><li>Pull the band apart until it touches your chest</li><li>Squeeze the shoulder blades, control it back</li></ul><p class="fl"><b>You should feel:</b> The back of the shoulders and upper back switching on.</p><p class="ez"><b>No band?</b> 10 big arm circles forward and back.</p></div></article>
+<div class="nx">Next → Walk to the pull-up bar.</div>
+</section>
+<section class="stage" id="st-bar"><div class="sh"><span class="no">4</span><div><h2>Bar</h2><p>Decompress, grip — then go · Finish hanging: long spine, open shoulders, strong grip.</p></div><span class="tm">≈ 2 min</span></div>
+<article class="card mv"><span class="bn">16</span><div><span class="n">Bar</span><h3>Dead Hang</h3><span class="dose">3 × 30 s — then follow the hang ladder</span><ul><li>Full grip, arms straight, shoulders gently pulled down</li><li>Breathe slowly and let the spine lengthen</li><li>Step down before your grip fails — no dropping</li></ul><p class="fl"><b>You should feel:</b> Long spine, open shoulders, a strong grip.</p><p class="ez"><b>Easier:</b> keep your toes on a box. <b>Progress:</b> the hang ladder.</p></div></article>
+</section>
   </div>
-  <h2>The hang ladder</h2>
-  <p>Hanging builds grip, decompresses the spine and keeps the shoulders healthy. Stay on a level until all three hangs feel easy, then move up one. Hold a dumbbell between your feet or wear a dip belt for the added weight.</p>
+  <section class="ex" hidden>
+    <h2 class="sec">Express · 5 minutes</h2>
+    <p>Short on time? Same flow, fewer reps. Never skip the warm-up — shorten it.</p>
+    <ol class="xl"><li>Scorpions · 3 each side</li><li>90/90 Hip Openers · 4 switches</li><li>Inchworm · 3</li><li>Body Swings · 15</li><li>Cossack Squats · 3 each side</li><li>World’s Greatest Stretch · 2 each side</li><li>Dead Hang · 1 × 30 s</li></ol>
+  </section>
+  <h2 class="sec" id="ladder">The hang ladder</h2>
+  <p>Hanging builds grip, decompresses the spine and keeps the shoulders healthy. Stay on a level until all three hangs feel easy, then move up one. For the added weight, hold a dumbbell between your feet or wear a dip belt.</p>
   <div class="ladder"><div class="card rung"><small>Level 1</small><b>3 × 30 s</b><span>Bodyweight</span></div><div class="card rung"><small>Level 2</small><b>3 × 1 min</b><span>Bodyweight</span></div><div class="card rung"><small>Level 3</small><b>3 × 30 s</b><span>+5 kg</span></div><div class="card rung"><small>Level 4</small><b>3 × 1 min</b><span>+5 kg</span></div><div class="card rung"><small>Level 5</small><b>3 × 30 s</b><span>+10 kg</span></div><div class="card rung"><small>Level 6</small><b>3 × 1 min</b><span>+10 kg</span></div><div class="card rung"><small>Level 7</small><b>3 × 1:30</b><span>Bodyweight</span></div><div class="card rung"><small>Level 8</small><b>3 × 2:00</b><span>Bodyweight</span></div></div>
+  <h2 class="sec">Make it fit today</h2>
+  <p>The flow covers the whole body. Add one of these for the session you’re about to do:</p>
+  <div class="adds"><div><b>+ Leg day</b>One more round of Cossack Squats and World’s Greatest Stretch, then 10 slow bodyweight squats.</div><div><b>+ Upper day</b>15 more Band Pull-Aparts and 10 slow push-ups (knees are fine).</div><div><b>+ Run or HIIT day</b>2 × 20 s of quick pogo hops on the balls of your feet, then 2 relaxed strides.</div></div>
+  <div class="prime"><b>Ready?</b> Then prime: 2 light sets of your first exercise — about 50% and 70% of your working weight — and start your session.</div>
   <div class="card note"><b>Listen to your body.</b> Every move should feel good — a stretch, never pain. Go smaller if something pinches, skip anything that hurts, and check with a doctor or physio if you have an injury. The longer hangs (levels 5–8) can also finish your session instead of starting it. See the <a href="code9-terms.html">terms</a> for health &amp; safety.</div>
 </main>
-<footer><div class="wrap"><a class="logo" href="code9-find-your-program.html" style="font-size:18px">CODE<b>9</b> FITNESS</a><span>The Warm-Up · <a href="code9-find-your-program.html">Find your program</a> · <a href="code9-terms.html">Terms</a> · <a href="code9-privacy.html">Privacy</a> · © Michael Moller - Code9Fitness</span></div></footer>
+<footer><div class="wrap"><a class="logo" href="/" style="font-size:18px">CODE<b>9</b> FITNESS</a><span>The Warm-Up · <a href="code9-find-your-program.html">Find your program</a> · <a href="code9-terms.html">Terms</a> · <a href="code9-privacy.html">Privacy</a> · © Michael Moller - Code9Fitness</span></div></footer>
 <div class="play" id="play" role="dialog" aria-modal="true" aria-labelledby="pn" hidden>
   <div class="pcard"><button type="button" class="pclose" aria-label="Close">✕</button>
-    <div class="prog"><i id="pbar"></i></div>
-    <div class="g" id="pg"></div>
-    <h3 id="pn"></h3><div class="dose" id="pd"></div>
+    <div class="prog"><i id="pbar"></i></div><div class="st" id="pst"></div>
+    <h3 id="pn"></h3><div class="ds" id="pd"></div>
     <p class="cue" id="pc"></p><div class="clock" id="pt" aria-live="polite"></div>
+    <p class="up" id="pu"></p>
     <div class="pbtn"><button type="button" id="pb">Back</button><button type="button" id="ptm">Start timer</button><button type="button" class="p" id="pnx">Next</button></div>
   </div>
 </div>
 </div>
-<script src="code9-anim.js"></script>
 <script>
 (function(){
-const S = [{"k": "torsoSwing", "n": "Torso Swings", "dose": "20 swings", "sec": 40, "cues": ["Feet wide, soft knees", "Let the arms swing loose around you, like a golf swing", "Turn from the hips and upper back — let the back heel lift"]}, {"k": "lateralLunge", "n": "Cossack Squats", "dose": "5 each side", "sec": 0, "cues": ["Wide stance, sit into one hip", "Other leg straight, toes to the ceiling", "Chest up, heel of the bent leg stays down"]}, {"k": "spiralLunge", "n": "Lunge into World’s Greatest Stretch", "dose": "3 each side", "sec": 0, "cues": ["Step forward into a long lunge", "Inside elbow down to the instep, then rotate that arm to the ceiling", "Follow your hand with your eyes, then step through to the other side"]}, {"k": "ninetyNinety", "n": "90/90 Hip Switches", "dose": "6 switches", "sec": 0, "cues": ["Sit tall, both knees bent to 90°", "Rotate both knees to the other side, slow and controlled", "Chest stays up — hands behind you if you need them"]}, {"k": "scorpion", "n": "Scorpions", "dose": "5 each side", "sec": 0, "cues": ["Lie face down, arms out wide", "Bend one knee and reach that heel across toward the opposite hand", "Chest and arms stay on the floor — move slowly"]}, {"k": "deadHang", "n": "Dead Hang", "dose": "3 × 30 sec", "sec": 30, "cues": ["Full grip, arms straight, shoulders gently pulled down", "Breathe slowly and let the spine lengthen", "Step down before your grip fails — no dropping"]}];
+const FULL = [{"k": "footRoll", "n": "Foot Roll", "dose": "30–45 s each foot", "sec": 40, "cues": ["Stand tall, hold something for balance", "Slow pressure from heel to toes along the arch", "Pause and breathe on any tender spot"], "stage": "Stage 0 · Unlock", "next": "Lie back over the roller."}, {"k": "tspine", "n": "Upper-Back Roller", "dose": "6 slow extensions · 2 spots", "sec": 0, "cues": ["Roller under the shoulder blades, hands support your head", "Hips down, breathe out and arch back over the roller", "Move the roller a few centimetres up and repeat"], "stage": "Stage 0 · Unlock", "next": "Turn over onto your forearms."}, {"k": "quadRoll", "n": "Quad & Hip-Flexor Roll", "dose": "30–45 s each leg", "sec": 40, "cues": ["Forearms down, roller under the thighs", "Roll slowly from just above the knee to the front of the hip", "Turn slightly out to reach the outer thigh"], "stage": "Stage 0 · Unlock", "next": "Roll onto your back for the bridge."}, {"k": "bridge", "n": "Glute Bridge", "dose": "10 slow reps", "sec": 0, "cues": ["Feet flat, close to your hips", "Press through the heels, squeeze the glutes at the top", "Ribs down — no arching the lower back"], "stage": "Stage 1 · Floor", "next": "Roll onto your front."}, {"k": "scorpion", "n": "Scorpions", "dose": "5 each side", "sec": 0, "cues": ["Face down, arms out wide like a T", "Bend one knee and reach that heel across toward the opposite hand", "Chest and arms stay heavy on the floor"], "stage": "Stage 1 · Floor", "next": "Press up and sit back for the 90/90."}, {"k": "ninety", "n": "90/90 Hip Openers", "dose": "6 switches · then 3 breaths each side", "sec": 0, "cues": ["Sit tall, both knees bent to 90° — one in front, one to the side", "Rotate both knees to the other side, slow and controlled", "On the last switch, lean your chest over the front shin and breathe"], "stage": "Stage 1 · Floor", "next": "Come onto all fours."}, {"k": "rockBack", "n": "Rock-Backs", "dose": "8 slow rocks", "sec": 0, "cues": ["Hands under shoulders, knees under hips", "Breathe out and sit your hips back toward your heels", "Breathe in and rock forward over your hands"], "stage": "Stage 2 · All fours", "next": "Stay on all fours."}, {"k": "thread", "n": "Thread the Needle", "dose": "4 each side", "sec": 0, "cues": ["Reach one arm under your body, shoulder toward the floor", "Then sweep it open to the ceiling — eyes follow the hand", "Hips stay still; the upper back turns"], "stage": "Stage 2 · All fours", "next": "Stay on all fours."}, {"k": "birdDog", "n": "Bird Dog", "dose": "5 each side", "sec": 0, "cues": ["Reach opposite arm and leg long — like you’re being pulled apart", "Hips level, like a glass of water on your back", "Pause 2 s, then switch"], "stage": "Stage 2 · All fours", "next": "Tuck your toes, lift into a plank."}, {"k": "inchworm", "n": "Inchworm", "dose": "4 walk-outs · finish standing", "sec": 0, "cues": ["From standing, fold and put your hands down — soft knees are fine", "Walk the hands out to a plank, then walk them back to your feet", "Roll up tall — on the last one, stay standing"], "stage": "Stage 2 · All fours", "next": "Stand tall, feet wide."}, {"k": "swings", "n": "Body Swings", "dose": "20 swings", "sec": 30, "cues": ["Feet wide, soft knees, arms loose", "Swing the arms around you like a golf swing, side to side", "Turn from the hips and upper back — let the back heel lift"], "stage": "Stage 3 · Standing", "next": "Hold a wall or rack with one hand."}, {"k": "legSwing", "n": "Leg Swings", "dose": "10 front–back + 10 side-to-side · each leg", "sec": 0, "cues": ["Stand tall, one hand on a wall", "Swing one leg forward and back like a pendulum — relaxed, not kicked", "Then turn to face the wall and swing across your body"], "stage": "Stage 3 · Standing", "next": "Step your feet wide."}, {"k": "cossack", "n": "Cossack Squats", "dose": "5 each side", "sec": 0, "cues": ["Wide stance, sit into one hip", "Other leg straight, toes to the ceiling", "Chest up, heel of the bent leg stays down"], "stage": "Stage 3 · Standing", "next": "Feet together for the lunge."}, {"k": "wgs", "n": "Lunge into World’s Greatest Stretch", "dose": "3 each side", "sec": 0, "cues": ["Long lunge, front foot flat — both hands down inside the front foot", "Drop the inside elbow toward the front instep, back leg long", "Rotate: the same hand sweeps up to the ceiling, chest opens, eyes follow", "Hands down, shift the hips back and straighten the front leg, toes up — then switch sides"], "stage": "Stage 3 · Standing", "next": "Grab a band — or just use your arms."}, {"k": "pullApart", "n": "Band Pull-Aparts", "dose": "15 reps", "sec": 0, "cues": ["Arms straight at shoulder height", "Pull the band apart until it touches your chest", "Squeeze the shoulder blades, control it back"], "stage": "Stage 3 · Standing", "next": "Walk to the pull-up bar."}, {"k": "hang", "n": "Dead Hang", "dose": "3 × 30 s — then follow the hang ladder", "sec": 30, "cues": ["Full grip, arms straight, shoulders gently pulled down", "Breathe slowly and let the spine lengthen", "Step down before your grip fails — no dropping"], "stage": "Stage 4 · Bar", "next": ""}];
+const EXP = [{"k": "scorpion", "n": "Scorpions", "dose": "3 each side", "sec": 0, "cues": ["Face down, arms out wide like a T", "Bend one knee and reach that heel across toward the opposite hand", "Chest and arms stay heavy on the floor"], "stage": "Stage 1 · Floor", "next": "Press up and sit back for the 90/90."}, {"k": "ninety", "n": "90/90 Hip Openers", "dose": "4 switches", "sec": 0, "cues": ["Sit tall, both knees bent to 90° — one in front, one to the side", "Rotate both knees to the other side, slow and controlled", "On the last switch, lean your chest over the front shin and breathe"], "stage": "Stage 1 · Floor", "next": "Come onto all fours."}, {"k": "inchworm", "n": "Inchworm", "dose": "3 walk-outs", "sec": 0, "cues": ["From standing, fold and put your hands down — soft knees are fine", "Walk the hands out to a plank, then walk them back to your feet", "Roll up tall — on the last one, stay standing"], "stage": "Stage 2 · All fours", "next": "Stand tall, feet wide."}, {"k": "swings", "n": "Body Swings", "dose": "15 swings", "sec": 30, "cues": ["Feet wide, soft knees, arms loose", "Swing the arms around you like a golf swing, side to side", "Turn from the hips and upper back — let the back heel lift"], "stage": "Stage 3 · Standing", "next": "Hold a wall or rack with one hand."}, {"k": "cossack", "n": "Cossack Squats", "dose": "3 each side", "sec": 0, "cues": ["Wide stance, sit into one hip", "Other leg straight, toes to the ceiling", "Chest up, heel of the bent leg stays down"], "stage": "Stage 3 · Standing", "next": "Feet together for the lunge."}, {"k": "wgs", "n": "Lunge into World’s Greatest Stretch", "dose": "2 each side", "sec": 0, "cues": ["Long lunge, front foot flat — both hands down inside the front foot", "Drop the inside elbow toward the front instep, back leg long", "Rotate: the same hand sweeps up to the ceiling, chest opens, eyes follow", "Hands down, shift the hips back and straighten the front leg, toes up — then switch sides"], "stage": "Stage 3 · Standing", "next": "Grab a band — or just use your arms."}, {"k": "hang", "n": "Dead Hang", "dose": "1 × 30 s", "sec": 30, "cues": ["Full grip, arms straight, shoulders gently pulled down", "Breathe slowly and let the spine lengthen", "Step down before your grip fails — no dropping"], "stage": "Stage 4 · Bar", "next": ""}];
 const $ = id => document.getElementById(id), play = $('play');
-let i = 0, cue = 0, cueT = null, clk = null, left = 0;
+let S = FULL, i = 0, cue = 0, cueT = null, clk = null, left = 0, mode = 'full';
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  mode = b.dataset.v; document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  document.querySelector('.full').hidden = mode !== 'full'; document.querySelector('.ex').hidden = mode !== 'ex';
+  document.querySelector('.map').hidden = mode !== 'full'; $('start').textContent = mode === 'full' ? '▶ Follow along' : '▶ Follow along · Express';
+});
 function stopClock(){ clearInterval(clk); clk = null; }
 function show(){
   stopClock(); clearInterval(cueT);
-  if(i >= S.length){ $('pg').innerHTML = ''; $('pn').textContent = 'You’re ready.'; $('pd').textContent = 'Warm-up done — go and own your first set.'; $('pc').textContent = ''; $('pt').textContent = '✓'; $('ptm').hidden = true; $('pnx').textContent = 'Close'; $('pbar').style.width = '100%'; return; }
+  if(i >= S.length){ $('pst').textContent = 'Done'; $('pn').textContent = 'You’re warm. Go.'; $('pd').textContent = '';
+    $('pc').textContent = "Then prime: 2 light sets of your first exercise — about 50% and 70% of your working weight — and start your session."; $('pt').textContent = '✓'; $('pu').textContent = ''; $('ptm').hidden = true; $('pnx').textContent = 'Close'; $('pbar').style.width = '100%'; return; }
   const s = S[i]; cue = 0;
-  $('pg').innerHTML = `<span class="c9-anim" data-anim="${s.k}" data-label="${s.n}"></span>`; if(window.C9Anim) C9Anim.scan($('pg'));
-  $('pn').textContent = `${i+1}. ${s.n}`; $('pd').textContent = s.dose; $('pc').textContent = s.cues[0];
-  cueT = setInterval(() => { cue = (cue + 1) % s.cues.length; $('pc').textContent = s.cues[cue]; }, 4000);
-  $('pt').textContent = ''; $('ptm').hidden = !s.sec; $('ptm').textContent = 'Start ' + (s.sec >= 60 ? s.sec/60 + ' min' : s.sec + ' s');
+  $('pst').textContent = s.stage + ' · ' + (i + 1) + ' of ' + S.length;
+  $('pn').textContent = s.n; $('pd').textContent = s.dose;
+  $('pc').innerHTML = '<ul class="pcl">' + s.cues.map(c => '<li>' + c + '</li>').join('') + '</ul>';
+  $('pt').textContent = ''; $('ptm').hidden = !s.sec; $('ptm').textContent = 'Start ' + s.sec + ' s';
+  $('pu').textContent = i < S.length - 1 ? 'Next: ' + S[i + 1].n + (s.next ? ' — ' + s.next.toLowerCase() : '') : 'Last move';
   $('pb').disabled = i === 0; $('pnx').textContent = i === S.length - 1 ? 'Finish' : 'Next';
   $('pbar').style.width = (i / S.length * 100) + '%';
 }
-$('ptm').onclick = () => { const s = S[i]; stopClock(); left = s.sec; $('pt').textContent = left; clk = setInterval(() => { left--; $('pt').textContent = left > 0 ? left : 'Done'; if(left <= 0){ stopClock(); try{ navigator.vibrate && navigator.vibrate(200); }catch(e){} } }, 1000); };
+$('ptm').onclick = () => { const s = S[i]; stopClock(); left = s.sec; $('pt').textContent = left;
+  clk = setInterval(() => { left--; $('pt').textContent = left > 0 ? left : 'Done'; if(left <= 0){ stopClock(); try{ navigator.vibrate && navigator.vibrate(200); }catch(e){} } }, 1000); };
 $('pnx').onclick = () => { if(i >= S.length) return close(); i++; show(); };
 $('pb').onclick = () => { if(i > 0){ i--; show(); } };
-function close(){ stopClock(); clearInterval(cueT); play.hidden = true; $('pg').innerHTML = ''; $('start').focus(); }
-$('start').onclick = () => { i = 0; $('ptm').hidden = false; play.hidden = false; show(); $('pnx').focus(); };
+function close(){ stopClock(); clearInterval(cueT); play.hidden = true; $('start').focus(); }
+$('start').onclick = () => { S = mode === 'full' ? FULL : EXP; i = 0; $('ptm').hidden = false; play.hidden = false; show(); $('pnx').focus(); };
 play.addEventListener('click', ev => { if(ev.target === play || ev.target.closest('.pclose')) close(); });
 addEventListener('keydown', ev => { if(ev.key === 'Escape' && !play.hidden) close(); });
 })();
 </script>
+
+<!--c9nav--><style>
+.c9brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.c9back{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #E4DDD1;background:transparent;color:#13201C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.c9back:hover,.c9back:focus-visible{border-color:#B8915A;color:#94703F;background:rgba(184,145,90,.08);outline:none}
+.c9back svg{width:16px;height:16px}
+@media (max-width:460px){.c9brand{gap:7px}.c9back{width:30px;height:30px}.c9back svg{width:14px;height:14px}.c9 .c9brand .logo{font-size:18px}}
+@media (max-width:370px){.c9 .c9brand .logo{font-size:16px}}
+@media print{.c9back{display:none}}
+</style>
+<script>(function(){
+  var HOME = window.C9_HOME || "/";
+  function sameSite(u){ try { return new URL(u, location.href).origin === location.origin; } catch(e){ return false; } }
+  function goBack(){
+    var ref = document.referrer, here = location.href.split('#')[0];
+    if(ref && sameSite(ref) && ref.split('#')[0] !== here && history.length > 1){ history.back(); return; }
+    location.href = HOME;
+  }
+  function init(){
+    // 1. logo = home, everywhere
+    document.querySelectorAll('a.logo').forEach(function(a){ a.setAttribute('href', HOME); a.setAttribute('aria-label', 'Code9 Fitness — home'); });
+    // 2. back button next to the header logo
+    var logo = document.querySelector('header a.logo');
+    if(logo && !document.querySelector('.c9back')){
+      var wrap = document.createElement('span'); wrap.className = 'c9brand';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'c9back'; b.setAttribute('aria-label', 'Back'); b.title = 'Back';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      b.addEventListener('click', goBack);
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    }
+  }
+  // 3. in-page links scroll without piling up history entries
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;                                   // href="#" = a JS button, leave it alone
+    var t = document.getElementById(id);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    try { history.replaceState(history.state, '', '#' + id); } catch(err){}
+  });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();</script><!--/c9nav-->
 </body>
 </html>
