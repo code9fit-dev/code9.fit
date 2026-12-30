@@ -2200,11 +2200,19 @@ function openDemo(e){
   dm.querySelector('.dmtarget').textContent = fmt(e);
   dm.querySelector('.dmnote').textContent = e[1] || ''; setCues(e[0], animFor(e)); c9Info(animFor(e));
   const box = dm.querySelector('.dmanim'); box.innerHTML = `<div class="gifwrap">${c9Gif(animFor(e) + '3D', e[0])}</div>`;
-  dm.hidden = false; if(window.C9Anim) C9Anim.scan(box); dm.querySelector('.dmclose').focus();
+  dm.hidden = false; if(window.C9Anim) C9Anim.scan(box); dm.querySelector('.dmclose').focus(); c93d(box, e[0]);
 }
 window.c9OpenDemo = openDemo;
-dm.addEventListener('click', ev => { if(ev.target === dm || ev.target.closest('.dmclose')) dm.hidden = true; });
-addEventListener('keydown', ev => { if(ev.key === 'Escape') dm.hidden = true; });
+dm.addEventListener('click', ev => { if(ev.target === dm || ev.target.closest('.dmclose')) { dm.hidden = true; if(window.C9_3D) C9_3D.stop(); } });
+addEventListener('keydown', ev => { if(ev.key === 'Escape') { dm.hidden = true; if(window.C9_3D) C9_3D.stop(); } });
+/* -------- 3D demo (TalktoFit 3D Exercises, MIT · /c9-3d/LICENSES.txt) · c9-3d -------- */
+function c93d(box, name){
+  const go = () => window.C9_3D && C9_3D.mount(box, name, {sex: /menopause/.test(location.pathname) ? 'female' : undefined}).catch(() => false);
+  if(window.C9_3D) return go();
+  if(!window.__c93dLoading){ window.__c93dLoading = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/c9-3d/c9-3d.js'; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  window.__c93dLoading.then(() => { if(!dm.hidden && dm.querySelector('.dmname').textContent === name) go(); }).catch(() => {});
+}
+
 
 /* -------- side panel -------- */
 const rpe = document.getElementById('rpe');

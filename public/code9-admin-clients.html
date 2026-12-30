@@ -189,6 +189,7 @@ function draw(){ var C = ALL.filter(match);
   $('out').innerHTML = h; var cb = $('fxai'); if (cb) { cb.checked = !!FX.ai; cb.onchange = function(){ FX.ai = cb.checked; }; }
   Object.keys(OPEN).forEach(function(id){ if ($('mg-' + id)) manage(id); }); }
 $('q').oninput = draw; $('qf').onchange = draw;
+try { var Q0 = new URLSearchParams(location.search).get('q'); if (Q0) $('q').value = Q0; } catch (e) {}
 
 /* ---------- Add a client ---------- */
 $('add').onsubmit = function(e){ e.preventDefault(); var m = $('am'), email = $('ae').value, prog = $('ap').value, plan = $('ak').value, wk = Math.max(1, +$('aw').value || 10);

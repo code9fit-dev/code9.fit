@@ -49,6 +49,9 @@ import { buildHomeDb } from "./build-home-db";
 import { buildUpperLower } from "./build-upper-lower";
 import { buildAthletic } from "./build-athletic";
 import { buildPpl6 } from "./build-ppl-6";
+import { menopauseStrong2 } from "./menopause-strong-2";
+import { menopauseStrong3 } from "./menopause-strong-3";
+import { menopauseStrong4 } from "./menopause-strong-4";
 export const library: Program[] = [
   // 3-day/week series (C9F) — one per training-goal category
   // 4-day/week series (C9F) — one per training-goal category
@@ -92,6 +95,9 @@ export const library: Program[] = [
   buildUpperLower,
   buildAthletic,
   buildPpl6,
+  menopauseStrong2,
+  menopauseStrong3,
+  menopauseStrong4,
 ];
 
 export function getProgram(id: string): Program | undefined {
